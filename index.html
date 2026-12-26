@@ -342,6 +342,9 @@ async function pull(){
   const owner=ls(OWNER),mine=!owner||owner===user.id;
   if(data){
     const add=mine&&ls(UNSYNCED)==='1';
+    // this browser has ticks or stars the account doesn't: keep a copy here before they are replaced
+    if(!add){const d=[...done].filter(x=>!(data.done||[]).includes(x)),r=[...rev].filter(x=>!(data.revision||[]).includes(x));
+      if(d.length||r.length)ls('a2z-copy-'+Date.now(),JSON.stringify({owner,done:d,revision:r}))}
     done=new Set([...(data.done||[]),...(add?done:[])]);rev=new Set([...(data.revision||[]),...(add?rev:[])]);
     synced=true;ls(OWNER,user.id);saveLocal();render();
     if(add)await flush();else setSync('✓ Synced across devices');
