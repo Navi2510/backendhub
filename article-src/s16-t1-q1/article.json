@@ -1,0 +1,116 @@
+{
+ "type": "topic",
+ "title": "Dynamic Programming Introduction",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Dynamic+Programming+Introduction"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What is Dynamic Programming?",
+    "hi": "Dynamic Programming kya hai?"
+   },
+   "body": {
+    "en": "DP = **recursion + remembering answers**. It applies when a problem has:\n- **Overlapping subproblems:** the same smaller problem is solved again and again.\n- **Optimal substructure:** the answer is built from answers of smaller problems.\n\nFibonacci is the classic example: f(n) = f(n−1) + f(n−2), f(0) = 0, f(1) = 1.\n```\n f(5) needs f(4) and f(3)\n f(4) needs f(3) and f(2)   ← f(3) again!\n```\nThe four ways below solve the same thing, each better than the last.",
+    "hi": "DP = **recursion + answers yaad rakhna**. Ye tab lagta hai jab problem me:\n- **Overlapping subproblems:** same chhota problem baar-baar solve hota hai.\n- **Optimal substructure:** answer chhote problems ke answers se banta hai.\n\nFibonacci classic example: f(n) = f(n−1) + f(n−2), f(0) = 0, f(1) = 1.\n```\n f(5) ko f(4) aur f(3) chahiye\n f(4) ko f(3) aur f(2)   ← f(3) phir se!\n```\nNeeche ke chaar tareeke same cheez solve karte, har ek pichhle se behtar."
+   }
+  },
+  {
+   "h": {
+    "en": "1. Recursion — O(2ⁿ)",
+    "hi": "1. Recursion — O(2ⁿ)"
+   },
+   "body": {
+    "en": "Write the recurrence directly. The dry run draws the whole recursion tree for f(5): f(3) is computed 2 times, f(2) 3 times. The tree has ~2ⁿ nodes → O(2ⁿ) time, O(n) stack.",
+    "hi": "Recurrence seedha likho. Dry run me f(5) ka poora recursion tree: f(3) 2 baar, f(2) 3 baar nikalta. Tree me ~2ⁿ nodes → O(2ⁿ) time, O(n) stack."
+   },
+   "codeKey": "rec",
+   "output": "fib(5) = 5"
+  },
+  {
+   "h": {
+    "en": "2. Memoization (top-down) — O(n)",
+    "hi": "2. Memoization (top-down) — O(n)"
+   },
+   "body": {
+    "en": "Keep a dp array of size n+1 filled with −1. Before computing f(n), check dp[n]; after computing, store it. In the tree every repeated call becomes a ⚡ hit that returns instantly. Time O(n), space O(n) dp + O(n) stack.",
+    "hi": "n+1 size ka dp array −1 se bharo. f(n) nikaalne se pehle dp[n] check, nikaal ke store. Tree me har repeated call ⚡ hit ban jaati jo turant return karti. Time O(n), space O(n) dp + O(n) stack."
+   },
+   "codeKey": "memo",
+   "output": "fib(5) = 5"
+  },
+  {
+   "h": {
+    "en": "3. Tabulation (bottom-up) — O(n)",
+    "hi": "3. Tabulation (bottom-up) — O(n)"
+   },
+   "body": {
+    "en": "Turn the recursion inside out. Recipe:\n```\n 1. declare dp of the same size\n 2. write the base cases: dp[0] = 0, dp[1] = 1\n 3. loop in the opposite direction of the recursion (small → big)\n 4. copy the recurrence: dp[i] = dp[i-1] + dp[i-2]\n```\nNo recursion stack at all.",
+    "hi": "Recursion ko ulta karo. Recipe:\n```\n 1. same size ka dp banao\n 2. base cases likho: dp[0] = 0, dp[1] = 1\n 3. recursion ki ulti direction me loop (chhota → bada)\n 4. recurrence copy: dp[i] = dp[i-1] + dp[i-2]\n```\nRecursion stack bilkul nahi."
+   },
+   "codeKey": "tab",
+   "output": "fib(5) = 5"
+  },
+  {
+   "h": {
+    "en": "4. Space optimization — O(1) space",
+    "hi": "4. Space optimization — O(1) space"
+   },
+   "body": {
+    "en": "dp[i] only looks at dp[i−1] and dp[i−2]. Keep just two variables `prev` and `prev2` and slide them forward. Whenever a row/index depends only on the previous one or two, this trick applies.",
+    "hi": "dp[i] sirf dp[i−1] aur dp[i−2] dekhta. Bas do variables `prev` aur `prev2` rakho aur aage khiskao. Jab bhi koi row/index sirf pichhle ek-do pe depend kare, ye trick lagti hai."
+   },
+   "codeKey": "space",
+   "output": "fib(5) = 5"
+  },
+  {
+   "h": {
+    "en": "How to write any recursion for DP (Striver's 3 steps)",
+    "hi": "Kisi bhi DP ke liye recursion kaise likhein (Striver ke 3 steps)"
+   },
+   "body": {
+    "en": "```\n 1. express the problem in terms of an index (or indices)\n 2. do all possible stuff on that index (every choice)\n 3. return what the question asks: sum of ways / min / max\n```\n| Approach | Time | Space |\n|---|---|---|\n| Recursion | O(2ⁿ) | O(n) stack |\n| Memoization | O(n) | O(n) + O(n) stack |\n| Tabulation | O(n) | O(n) |\n| Space optimized | O(n) | O(1) |",
+    "hi": "```\n 1. problem ko index (ya indices) me likho\n 2. us index pe saari possible cheezein karo (har choice)\n 3. jo question pooche wo return: ways ka sum / min / max\n```\n| Approach | Time | Space |\n|---|---|---|\n| Recursion | O(2ⁿ) | O(n) stack |\n| Memoization | O(n) | O(n) + O(n) stack |\n| Tabulation | O(n) | O(n) |\n| Space optimized | O(n) | O(1) |"
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "DP = overlapping subproblems + optimal substructure.",
+   "Recursion → memoization → tabulation → space optimization.",
+   "Tabulation: base cases, loop opposite to recursion, copy the recurrence.",
+   "Space: keep only the rows/values the recurrence looks at."
+  ],
+  "hi": [
+   "DP = overlapping subproblems + optimal substructure.",
+   "Recursion → memoization → tabulation → space optimization.",
+   "Tabulation: base cases, recursion ka ulta loop, recurrence copy.",
+   "Space: sirf wahi rows/values rakho jo recurrence dekhta."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Initialising dp with 0 when 0 is a valid answer",
+    "hi": "dp ko 0 se bharna jab 0 valid answer ho"
+   },
+   "f": {
+    "en": "Use −1 (or another impossible value) for 'not computed'.",
+    "hi": "'Nahi nikala' ke liye −1 (ya koi impossible value)."
+   }
+  },
+  {
+   "m": {
+    "en": "Tabulating in the wrong order",
+    "hi": "Galat order me tabulate"
+   },
+   "f": {
+    "en": "A cell must be filled after every cell it reads.",
+    "hi": "Cell tab bharo jab wo jinhe padhta wo bhar chuke hon."
+   }
+  }
+ ]
+}

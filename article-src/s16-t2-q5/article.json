@@ -1,0 +1,325 @@
+{
+ "title": "House Robber",
+ "links": [
+  {
+   "name": "LeetCode 213",
+   "url": "https://leetcode.com/problems/house-robber-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Same as non-adjacent max sum, but houses are in a **circle**: the first and last house are neighbours too.",
+  "hi": "Non-adjacent max sum jaisa, par ghar **circle** me: pehla aur aakhri ghar bhi padosi."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 3, 2]",
+   "output": "3",
+   "explain": {
+    "en": "2 + 2 is not allowed (first and last touch); best is 3.",
+    "hi": "2 + 2 allowed nahi (pehla aur aakhri jude); best 3."
+   }
+  },
+  {
+   "input": "nums = [2, 3, 2, 4]",
+   "output": "7",
+   "explain": {
+    "en": "3 + 4 = 7 (indices 1, 3).",
+    "hi": "3 + 4 = 7 (indices 1, 3)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n first and last can't both be taken, so the answer is one of:\n   best without the last house  → robber on nums[0 .. n-2]\n   best without the first house → robber on nums[1 .. n-1]\n answer = max of the two (n = 1 → nums[0])\n```",
+  "hi": "```\n pehla aur aakhri dono nahi le sakte, to answer inme se ek:\n   aakhri ghar ke bina best → nums[0 .. n-2] pe robber\n   pehle ghar ke bina best  → nums[1 .. n-1] pe robber\n answer = dono ka max (n = 1 → nums[0])\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion on both ranges",
+    "hi": "Dono ranges pe recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Run the pick / not-pick recursion of House Robber I twice: once on indices 0..n−2 and once on 1..n−1. Return the max.",
+    "hi": "House Robber I ka pick / not-pick recursion do baar: 0..n−2 pe aur 1..n−1 pe. Max return."
+   },
+   "algo": {
+    "en": [
+     "n == 1 → nums[0].",
+     "A = f on [0..n−2], B = f on [1..n−1].",
+     "Return max(A, B)."
+    ],
+    "hi": [
+     "n == 1 → nums[0].",
+     "A = [0..n−2] pe f, B = [1..n−1] pe f.",
+     "max(A, B) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Break the circle into two lines.",
+    "hi": "Circle ko do lines me todo."
+   },
+   "pseudo": "f(i, lo):\n    if i == lo: return a[lo]\n    if i < lo: return 0\n    return max(a[i] + f(i-2, lo), f(i-1, lo))\nanswer = max(f(n-2, 0), f(n-1, 1))",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Exponential per range.",
+     "hi": "Har range exponential."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "circle → do lines",
+     "steps": [
+      [
+       "SPLIT",
+       "drop the last OR the first house"
+      ],
+      [
+       "SOLVE",
+       "pick / not-pick on each range"
+      ],
+      [
+       "MAX",
+       "max of the two"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "circle → do lines",
+     "steps": [
+      [
+       "SPLIT",
+       "aakhri YA pehla ghar hatao"
+      ],
+      [
+       "SOLVE",
+       "har range pe pick / not-pick"
+      ],
+      [
+       "MAX",
+       "dono ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization per range",
+    "hi": "Har range ka memo"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Same, with a separate dp array for each range.",
+    "hi": "Wahi, har range ka alag dp."
+   },
+   "algo": {
+    "en": [
+     "dp1, dp2 = −1.",
+     "Memoized f on each range.",
+     "Return max."
+    ],
+    "hi": [
+     "dp1, dp2 = −1.",
+     "Har range pe memo f.",
+     "max return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Two memoized robbers.",
+    "hi": "Do memo robbers."
+   },
+   "pseudo": "same as brute + dp check / store (separate dp per range)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "2n states.",
+     "hi": "2n states."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "do memo robbers",
+     "steps": [
+      [
+       "SPLIT",
+       "ranges [0..n−2], [1..n−1]"
+      ],
+      [
+       "MEMO",
+       "separate dp per range"
+      ],
+      [
+       "MAX",
+       "max of the two"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do memo robbers",
+     "steps": [
+      [
+       "SPLIT",
+       "ranges [0..n−2], [1..n−1]"
+      ],
+      [
+       "MEMO",
+       "har range ka alag dp"
+      ],
+      [
+       "MAX",
+       "dono ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two space-optimized linear robbers",
+    "hi": "Do space-optimized linear robbers"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Use the O(1)-space House Robber I on nums[1..n−1] and on nums[0..n−2]; answer is the larger.",
+    "hi": "O(1)-space House Robber I ko nums[1..n−1] aur nums[0..n−2] pe chalao; bada answer."
+   },
+   "algo": {
+    "en": [
+     "n == 1 → nums[0].",
+     "linear(lo, hi): prev = a[lo], prev2 = 0; slide cur = max(a[i] + prev2, prev).",
+     "Return max(linear(1, n−1), linear(0, n−2))."
+    ],
+    "hi": [
+     "n == 1 → nums[0].",
+     "linear(lo, hi): prev = a[lo], prev2 = 0; cur = max(a[i] + prev2, prev) khiskao.",
+     "max(linear(1, n−1), linear(0, n−2)) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Skip first or skip last.",
+    "hi": "Pehla chhodo ya aakhri."
+   },
+   "pseudo": "if n == 1: return a[0]\nreturn max(linear(1, n-1), linear(0, n-2))\nlinear(lo, hi):\n    prev = a[lo]; prev2 = 0\n    for i in lo+1..hi: cur = max(a[i] + prev2, prev); prev2 = prev; prev = cur\n    return prev",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two passes.",
+     "hi": "Do pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Variables only.",
+     "hi": "Sirf variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "do O(1) robbers",
+     "steps": [
+      [
+       "SPLIT",
+       "linear(1, n−1), linear(0, n−2)"
+      ],
+      [
+       "SLIDE",
+       "cur = max(a[i] + prev2, prev)"
+      ],
+      [
+       "MAX",
+       "max of the two"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do O(1) robbers",
+     "steps": [
+      [
+       "SPLIT",
+       "linear(1, n−1), linear(0, n−2)"
+      ],
+      [
+       "SLIDE",
+       "cur = max(a[i] + prev2, prev)"
+      ],
+      [
+       "MAX",
+       "dono ka max"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Single house",
+    "hi": "Ek ghar"
+   },
+   "f": {
+    "en": "n = 1: both ranges are empty — return nums[0] directly.",
+    "hi": "n = 1: dono ranges khaali — seedha nums[0]."
+   }
+  },
+  {
+   "m": {
+    "en": "Excluding both ends at once",
+    "hi": "Dono end ek saath hataana"
+   },
+   "f": {
+    "en": "Too strict: 'first but not last' is allowed.",
+    "hi": "Bahut strict: 'pehla par aakhri nahi' allowed hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Circle → two linear problems.",
+   "answer = max(rob[0..n−2], rob[1..n−1]).",
+   "O(n) time, O(1) space."
+  ],
+  "hi": [
+   "Circle → do linear problems.",
+   "answer = max(rob[0..n−2], rob[1..n−1]).",
+   "O(n) time, O(1) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[2, 3, 2, 4]** in a circle.\n1. **What do we want?** Max sum, no neighbours, and house 0 and house 3 are neighbours.\n2. **Any valid pick either avoids house 3 or avoids house 0** (it can't contain both).\n3. **Avoid house 3:** robber on [2, 3, 2] → max(2+2, 3) = 4.\n4. **Avoid house 0:** robber on [3, 2, 4] → 3 + 4 = 7.\n5. **Answer max(4, 7) = 7.** Two linear runs → O(n) time, O(1) space.",
+  "hi": "**[2, 3, 2, 4]** circle me lo.\n1. **Chahiye kya?** Max sum, padosi nahi, aur ghar 0 aur ghar 3 padosi.\n2. **Har valid pick ya to ghar 3 chhodta ya ghar 0** (dono nahi le sakta).\n3. **Ghar 3 chhodo:** [2, 3, 2] pe robber → max(2+2, 3) = 4.\n4. **Ghar 0 chhodo:** [3, 2, 4] pe robber → 3 + 4 = 7.\n5. **Answer max(4, 7) = 7.** Do linear runs → O(n) time, O(1) space."
+ }
+}

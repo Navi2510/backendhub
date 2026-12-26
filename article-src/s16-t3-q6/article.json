@@ -1,0 +1,410 @@
+{
+ "title": "Minimum/Maximum Falling Path Sum",
+ "links": [
+  {
+   "name": "LeetCode 931",
+   "url": "https://leetcode.com/problems/minimum-falling-path-sum/"
+  }
+ ],
+ "problem": {
+  "en": "n × n matrix. A falling path starts at any cell of the first row and, from (i, j), moves to (i+1, j−1), (i+1, j) or (i+1, j+1). Return the minimum falling path sum (the maximum version is identical with max).\n\n```graph\n[{\"grid\": {\"vals\": [[2, 1, 3], [6, 5, 4], [7, 8, 9]], \"name\": \"matrix\"}}]\n```",
+  "hi": "n × n matrix. Falling path pehli row ki kisi bhi cell se shuru, (i, j) se (i+1, j−1), (i+1, j) ya (i+1, j+1). Minimum falling path sum (maximum version same, max ke saath).\n\n```graph\n[{\"grid\": {\"vals\": [[2, 1, 3], [6, 5, 4], [7, 8, 9]], \"name\": \"matrix\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "matrix = [[2,1,3],[6,5,4],[7,8,9]]",
+   "output": "13",
+   "explain": {
+    "en": "1 → 4 → 8 = 13 (or 1 → 5 → 7).",
+    "hi": "1 → 4 → 8 = 13 (ya 1 → 5 → 7)."
+   }
+  },
+  {
+   "input": "matrix = [[-19,57],[-40,-5]]",
+   "output": "-59",
+   "explain": {
+    "en": "-19 + (-40).",
+    "hi": "-19 + (-40)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n start AND end are both variable\n define f(i, j) = best sum of a path ending at (i, j)\n f(i, j) = a[i][j] + min( f(i-1, j-1), f(i-1, j), f(i-1, j+1) )\n answer = min over the last row of f(n-1, j)\n```",
+  "hi": "```\n start AUR end dono variable\n f(i, j) = (i, j) pe khatam hone wale path ka best sum\n f(i, j) = a[i][j] + min( f(i-1, j-1), f(i-1, j), f(i-1, j+1) )\n answer = last row ke f(n-1, j) ka min\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(3ⁿ)",
+    "hi": "O(3ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = minimum falling sum of a path that ends at (i, j)**. f(i, j) = a[i][j] + min of the three cells above (up-left, up, up-right). Base case: row 0: f(0, j) = a[0][j]; column outside → 1e9. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = (i, j) pe khatam path ka minimum falling sum** define karo. f(i, j) = a[i][j] + upar ki teen cells (up-left, up, up-right) ka min. Base case: row 0: f(0, j) = a[0][j]; column bahar → 1e9. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Column outside → 1e9; row 0 → a[0][j].",
+     "Return a[i][j] + min of the three above.",
+     "Answer: min over the last row."
+    ],
+    "hi": [
+     "Column bahar → 1e9; row 0 → a[0][j].",
+     "a[i][j] + upar ke teen ka min return.",
+     "Answer: last row ka min."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j):\n    if j < 0 or j >= m: return 1e9\n    if i == 0: return a[0][j]\n    return a[i][j] + min(f(i-1, j-1), f(i-1, j), f(i-1, j+1))\nanswer = min over j of f(n-1, j)",
+   "tc": {
+    "v": "O(3ⁿ)",
+    "why": {
+     "en": "Three branches per row.",
+     "hi": "Har row 3 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = min sum ending at (i, j)"
+      ],
+      [
+       "CHOICES",
+       "a[i][j] + min(↖, ↑, ↗)"
+      ],
+      [
+       "BASE",
+       "row 0 = a[0][j], outside ∞"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = (i, j) pe khatam min sum"
+      ],
+      [
+       "CHOICES",
+       "a[i][j] + min(↖, ↑, ↗)"
+      ],
+      [
+       "BASE",
+       "row 0 = a[0][j], bahar ∞"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp table n × m initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp table (n × m) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j] check / store",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp table n × m iteratively. Start from the base case, then go row by row from the top, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp table (n × m) loop se bharo. Base case se shuru, phir upar se row by row, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp row 0 = matrix row 0.",
+     "Each cell: value + min of three above.",
+     "Return min of the last row."
+    ],
+    "hi": [
+     "dp row 0 = matrix row 0.",
+     "Har cell: value + upar ke teen ka min.",
+     "Last row ka min return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0][j] = a[0][j]\nfor i in 1..n-1:\n    for j in 0..m-1:\n        dp[i][j] = a[i][j] + min(dp[i-1][j-1], dp[i-1][j], dp[i-1][j+1])   (outside = 1e9)\nreturn min(dp[n-1])",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "row 0 = a[0][j], outside ∞"
+      ],
+      [
+       "ORDER",
+       "row 1 → n−1; answer min of last row"
+      ],
+      [
+       "FILL",
+       "a[i][j] + min(↖, ↑, ↗)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "row 0 = a[0][j], bahar ∞"
+      ],
+      [
+       "ORDER",
+       "row 1 → n−1; answer last row ka min"
+      ],
+      [
+       "FILL",
+       "a[i][j] + min(↖, ↑, ↗)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = row 0.",
+     "cur from prev.",
+     "Return min(prev)."
+    ],
+    "hi": [
+     "prev = row 0.",
+     "prev se cur.",
+     "min(prev) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = a[0]\nfor i in 1..n-1: cur[j] = a[i][j] + min(prev[j-1], prev[j], prev[j+1]); prev = cur\nreturn min(prev)",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(m)",
+    "why": {
+     "en": "One row.",
+     "hi": "Ek row."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Memo sentinel −1",
+    "hi": "Memo sentinel −1"
+   },
+   "f": {
+    "en": "Values can be negative (so a real answer can be −1); use a value outside the range, e.g. INT_MIN.",
+    "hi": "Values negative ho sakti (real answer −1 ho sakta); range ke bahar wali value, jaise INT_MIN."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning dp[n−1][0]",
+    "hi": "dp[n−1][0] return"
+   },
+   "f": {
+    "en": "The path can end in any column; take the min of the whole last row.",
+    "hi": "Path kisi bhi column pe khatam ho sakta; poori last row ka min."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Variable start and end: end at (i,j), min over the last row.",
+   "Three parents per cell.",
+   "Space: one row."
+  ],
+  "hi": [
+   "Start aur end variable: (i,j) pe end, last row ka min.",
+   "Har cell ke teen parents.",
+   "Space: ek row."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[[2,1,3],[6,5,4],[7,8,9]]**.\n1. **What do we want?** Start anywhere on top, fall one row at a time (column can shift by −1, 0, +1), min sum.\n2. **Both ends are free** → let best(i,j) be the cheapest path ending at (i,j); the answer is the min of the last row.\n3. **Row 0:** 2, 1, 3. **Row 1:** 6+min(2,1) = 7, 5+min(2,1,3) = 6, 4+min(1,3) = 5.\n4. **Row 2:** 7+min(7,6) = 13, 8+min(7,6,5) = 13, 9+min(6,5) = 14 → **13**.\n5. **Each cell reads three cells above** → O(n·m), one row of memory.",
+  "hi": "**[[2,1,3],[6,5,4],[7,8,9]]** lo.\n1. **Chahiye kya?** Top pe kahin se shuru, ek-ek row giro (column −1, 0, +1 shift), min sum.\n2. **Dono end free** → best(i,j) = (i,j) pe khatam sabse sasta; answer last row ka min.\n3. **Row 0:** 2, 1, 3. **Row 1:** 6+min(2,1) = 7, 5+min(2,1,3) = 6, 4+min(1,3) = 5.\n4. **Row 2:** 7+min(7,6) = 13, 8+min(7,6,5) = 13, 9+min(6,5) = 14 → **13**.\n5. **Har cell upar ki teen padhti** → O(n·m), ek row memory."
+ }
+}

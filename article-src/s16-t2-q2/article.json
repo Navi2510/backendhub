@@ -1,0 +1,410 @@
+{
+ "title": "Frog Jump",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Frog+Jump"
+  }
+ ],
+ "problem": {
+  "en": "A frog is on stair 0 of n stairs with heights `heights[]`. From stair i it can jump to i+1 or i+2; the energy cost is |heights[i] − heights[j]|. Find the **minimum total energy** to reach stair n−1.",
+  "hi": "Frog n stairs me se stair 0 pe hai, heights `heights[]`. Stair i se i+1 ya i+2 pe jump; energy = |heights[i] − heights[j]|. Stair n−1 tak **minimum total energy**."
+ },
+ "examples": [
+  {
+   "input": "heights = [10, 20, 30, 10]",
+   "output": "20",
+   "explain": {
+    "en": "0 → 1 (10) → 3 (10) = 20. Going 0 → 2 → 3 costs 20 + 20 = 40.",
+    "hi": "0 → 1 (10) → 3 (10) = 20. 0 → 2 → 3 = 20 + 20 = 40."
+   }
+  },
+  {
+   "input": "heights = [10, 50, 10]",
+   "output": "0",
+   "explain": {
+    "en": "Jump straight 0 → 2: |10 − 10| = 0.",
+    "hi": "Seedha 0 → 2: |10 − 10| = 0."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n greedy fails: always taking the cheaper next jump is not always best\n   [30, 10, 60, 10, 60, 50]: greedy 0→1→3→5 = 20+0+40 = 60, best 0→2→4→5 = 30+0+10 = 40\n so try BOTH jumps at every stair → recursion → DP\n f(i) = min( f(i-1) + |h[i]-h[i-1]| ,  f(i-2) + |h[i]-h[i-2]| )\n```",
+  "hi": "```\n greedy fail: har baar sasta agla jump lena hamesha best nahi\n   [30, 10, 60, 10, 60, 50]: greedy 0→1→3→5 = 20+0+40 = 60, best 0→2→4→5 = 30+0+10 = 40\n to har stair pe DONO jumps try → recursion → DP\n f(i) = min( f(i-1) + |h[i]-h[i-1]| ,  f(i-2) + |h[i]-h[i-2]| )\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i) = minimum energy to reach stair i from stair 0**. We arrived at i from i−1 or i−2: f(i) = min(f(i−1) + |h[i] − h[i−1]|, f(i−2) + |h[i] − h[i−2]|) (second only if i > 1). Base case: f(0) = 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i) = stair 0 se stair i tak minimum energy** define karo. i pe i−1 ya i−2 se aaye: f(i) = min(f(i−1) + |h[i] − h[i−1]|, f(i−2) + |h[i] − h[i−2]|) (doosra sirf i > 1 pe). Base case: f(0) = 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "If i == 0 return 0.",
+     "one = f(i−1) + cost; two = f(i−2) + cost if i > 1.",
+     "Return min(one, two)."
+    ],
+    "hi": [
+     "i == 0 → 0.",
+     "one = f(i−1) + cost; two = f(i−2) + cost agar i > 1.",
+     "min(one, two) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i):\n    if i == 0: return 0\n    one = f(i-1) + |h[i]-h[i-1]|\n    two = i > 1 ? f(i-2) + |h[i]-h[i-2]| : ∞\n    return min(one, two)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Two branches per call.",
+     "hi": "Har call 2 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i) = min energy to stair i"
+      ],
+      [
+       "CHOICES",
+       "min(1-jump, 2-jump)"
+      ],
+      [
+       "BASE",
+       "f(0) = 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i) = stair i tak min energy"
+      ],
+      [
+       "CHOICES",
+       "min(1-jump, 2-jump)"
+      ],
+      [
+       "BASE",
+       "f(0) = 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp array of size n initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp array (size n) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "f(i):\n    if i == 0: return 0\n    if dp[i] != -1: return dp[i]\n    return dp[i] = min(f(i-1) + |h[i]-h[i-1]|, f(i-2) + |h[i]-h[i-2]|)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each stair once.",
+     "hi": "Har stair ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp array of size n iteratively. Start from the base case, then go from i = 1 to n−1, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp array (size n) loop se bharo. Base case se shuru, phir i = 1 se n−1 tak, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[0] = 0.",
+     "for i = 1..n−1: dp[i] = min of the two jumps.",
+     "Return dp[n−1]."
+    ],
+    "hi": [
+     "dp[0] = 0.",
+     "i = 1..n−1: dp[i] = dono jumps ka min.",
+     "dp[n−1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0] = 0\nfor i in 1..n-1:\n    dp[i] = min(dp[i-1] + |h[i]-h[i-1]|, i > 1 ? dp[i-2] + |h[i]-h[i-2]| : ∞)\nreturn dp[n-1]",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0) = 0"
+      ],
+      [
+       "ORDER",
+       "i = 1 → n−1"
+      ],
+      [
+       "FILL",
+       "min(1-jump, 2-jump)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0) = 0"
+      ],
+      [
+       "ORDER",
+       "i = 1 → n−1"
+      ],
+      [
+       "FILL",
+       "min(1-jump, 2-jump)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: dp[i] needs only dp[i−1] and dp[i−2]. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: dp[i] ko sirf dp[i−1] aur dp[i−2] chahiye. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = prev2 = 0.",
+     "for i = 1..n−1: cur = min(two jumps using prev, prev2).",
+     "prev2 = prev; prev = cur. Return prev."
+    ],
+    "hi": [
+     "prev = prev2 = 0.",
+     "i = 1..n−1: cur = prev, prev2 se dono jumps ka min.",
+     "prev2 = prev; prev = cur. prev return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = prev2 = 0\nfor i in 1..n-1:\n    cur = min(prev + |h[i]-h[i-1]|, i > 1 ? prev2 + |h[i]-h[i-2]| : ∞)\n    prev2 = prev; prev = cur\nreturn prev",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev, prev2"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev, prev2"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Greedy cheaper jump",
+    "hi": "Greedy sasta jump"
+   },
+   "f": {
+    "en": "A cheap jump now can force an expensive one later; try both.",
+    "hi": "Abhi ka sasta jump baad me mehenga jump karwa sakta; dono try."
+   }
+  },
+  {
+   "m": {
+    "en": "Using i−2 at i = 1",
+    "hi": "i = 1 pe i−2"
+   },
+   "f": {
+    "en": "Only one jump is possible from stair 0 to stair 1.",
+    "hi": "Stair 0 se stair 1 tak sirf ek jump."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Try both jumps; take the min.",
+   "f(i) depends on f(i−1), f(i−2) only.",
+   "O(n) time, O(1) space."
+  ],
+  "hi": [
+   "Dono jumps try; min lo.",
+   "f(i) sirf f(i−1), f(i−2) pe.",
+   "O(n) time, O(1) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **heights = [10, 20, 30, 10]**.\n1. **What do we want?** The cheapest way to reach stair 3.\n2. **Stair 3 is entered from stair 2 (cost |10−30| = 20) or stair 1 (cost |10−20| = 10).** So best(3) = min(best(2) + 20, best(1) + 10).\n3. **best(1) = 10** (only from 0). **best(2) = min(best(1) + 10, best(0) + 20) = 20.**\n4. **best(3) = min(20 + 20, 10 + 10) = 20.**\n5. **Greedy doesn't work** (shown above), so we try both every time; storing each best(i) makes it O(n).",
+  "hi": "**heights = [10, 20, 30, 10]** lo.\n1. **Chahiye kya?** Stair 3 tak sabse sasta raasta.\n2. **Stair 3 me stair 2 se (cost |10−30| = 20) ya stair 1 se (cost |10−20| = 10).** To best(3) = min(best(2) + 20, best(1) + 10).\n3. **best(1) = 10** (sirf 0 se). **best(2) = min(best(1) + 10, best(0) + 20) = 20.**\n4. **best(3) = min(20 + 20, 10 + 10) = 20.**\n5. **Greedy nahi chalta** (upar dikhaya), to har baar dono try; har best(i) store karke O(n)."
+ }
+}

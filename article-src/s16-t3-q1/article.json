@@ -1,0 +1,410 @@
+{
+ "title": "Ninja's Training",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Ninja's+Training"
+  }
+ ],
+ "problem": {
+  "en": "For n days the ninja does exactly one of 3 tasks each day; `points[day][task]` is the merit. He **can't do the same task on two consecutive days**. Maximise total points.",
+  "hi": "n din, har din 3 me se ek task; `points[day][task]` merit. **Lagatar do din same task nahi.** Total points maximum."
+ },
+ "examples": [
+  {
+   "input": "points = [[10,40,70],[20,50,80],[30,60,90]]",
+   "output": "210",
+   "explain": {
+    "en": "70 (task 2) + 50 (task 1) + 90 (task 2) = 210.",
+    "hi": "70 (task 2) + 50 (task 1) + 90 (task 2) = 210."
+   }
+  },
+  {
+   "input": "points = [[1,2,5],[3,1,1],[3,3,3]]",
+   "output": "11",
+   "explain": {
+    "en": "5 + 3 + 3.",
+    "hi": "5 + 3 + 3."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n greedy (biggest each day) fails: [[10,50,1],[5,100,11]] → greedy 50 + 11 = 61, best 10 + 100 = 110\n state needs the DAY and the task done the day after ('last')\n f(day, last) = max over task != last of  points[day][task] + f(day-1, task)\n start with last = 3 ('nothing forbidden')\n```",
+  "hi": "```\n greedy (har din sabse bada) fail: [[10,50,1],[5,100,11]] → greedy 50 + 11 = 61, best 10 + 100 = 110\n state me DIN aur agle din wala task ('last') chahiye\n f(day, last) = max (task != last) of  points[day][task] + f(day-1, task)\n shuru last = 3 ('kuch mana nahi')\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ·3)",
+    "hi": "O(2ⁿ·3)"
+   },
+   "intuition": {
+    "en": "Define **f(day, last) = max points for days 0..day when task 'last' was done on day+1**. Try every task t ≠ last today: points[day][t] + f(day−1, t); take the max. Base case: f(0, last) = max of points[0][t] for t ≠ last. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(day, last) = din 0..day ke max points jab day+1 pe 'last' task kiya** define karo. Aaj har task t ≠ last try: points[day][t] + f(day−1, t); max lo. Base case: f(0, last) = points[0][t] (t ≠ last) ka max. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Base day 0: best task ≠ last.",
+     "For t ≠ last: points[day][t] + f(day−1, t).",
+     "Return max; answer f(n−1, 3)."
+    ],
+    "hi": [
+     "Base day 0: last ke alawa best task.",
+     "t ≠ last: points[day][t] + f(day−1, t).",
+     "max return; answer f(n−1, 3)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(day, last):\n    if day == 0: return max(points[0][t] for t != last)\n    best = 0\n    for t in 0..2: if t != last: best = max(best, points[day][t] + f(day-1, t))\n    return best\nanswer = f(n-1, 3)",
+   "tc": {
+    "v": "O(2ⁿ·3)",
+    "why": {
+     "en": "Each day branches into 2–3 tasks.",
+     "hi": "Har din 2–3 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(day, last)"
+      ],
+      [
+       "CHOICES",
+       "max over t ≠ last of p[day][t] + f(day−1, t)"
+      ],
+      [
+       "BASE",
+       "day 0: best task ≠ last"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(day, last)"
+      ],
+      [
+       "CHOICES",
+       "t ≠ last: p[day][t] + f(day−1, t) ka max"
+      ],
+      [
+       "BASE",
+       "day 0: last ke alawa best"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·4·3)",
+    "hi": "O(n·4·3)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp table n × 4 initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp table (n × 4) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[day][last] check / store",
+   "tc": {
+    "v": "O(n·4·3)",
+    "why": {
+     "en": "n·4 states × 3 tasks.",
+     "hi": "n·4 states × 3 tasks."
+    }
+   },
+   "sc": {
+    "v": "O(n·4) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·4·3)",
+    "hi": "O(n·4·3)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp table n × 4 iteratively. Start from the base case, then go day by day from 1 to n−1, every last 0..3, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp table (n × 4) loop se bharo. Base case se shuru, phir din 1 se n−1 tak, har last 0..3, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Fill row 0 for last = 0..3.",
+     "For each day and last: max over t ≠ last.",
+     "Return dp[n−1][3]."
+    ],
+    "hi": [
+     "last = 0..3 ke liye row 0 bharo.",
+     "Har day aur last: t ≠ last ka max.",
+     "dp[n−1][3] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0][last] = max(points[0][t], t != last)  for last 0..3\nfor day in 1..n-1:\n    for last in 0..3:\n        dp[day][last] = max over t != last of points[day][t] + dp[day-1][t]\nreturn dp[n-1][3]",
+   "tc": {
+    "v": "O(n·4·3)",
+    "why": {
+     "en": "Three loops.",
+     "hi": "Teen loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·4)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "day 0: best task ≠ last"
+      ],
+      [
+       "ORDER",
+       "day 1 → n−1, last 0..3"
+      ],
+      [
+       "FILL",
+       "max over t ≠ last of p[day][t] + f(day−1, t)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "day 0: last ke alawa best"
+      ],
+      [
+       "ORDER",
+       "day 1 → n−1, last 0..3"
+      ],
+      [
+       "FILL",
+       "t ≠ last: p[day][t] + f(day−1, t) ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·4·3)",
+    "hi": "O(n·4·3)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row 'day' only reads row 'day−1'. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row 'day' sirf row 'day−1' padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row (size 4).",
+     "For each day build temp from prev.",
+     "prev = temp; return prev[3]."
+    ],
+    "hi": [
+     "prev = base row (size 4).",
+     "Har day prev se temp banao.",
+     "prev = temp; prev[3] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev[last] = base row\nfor day in 1..n-1:\n    temp[last] = max over t != last of points[day][t] + prev[t]\n    prev = temp\nreturn prev[3]",
+   "tc": {
+    "v": "O(n·4·3)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(4)",
+    "why": {
+     "en": "Two rows of 4.",
+     "hi": "4 ki do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev[4]"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev[4]"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Greedy max each day",
+    "hi": "Har din greedy max"
+   },
+   "f": {
+    "en": "Taking today's best can block a much bigger task tomorrow.",
+    "hi": "Aaj ka best kal ka bada task rok sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting last = 3",
+    "hi": "last = 3 bhoolna"
+   },
+   "f": {
+    "en": "On the final day nothing is forbidden; index 3 means 'no restriction'.",
+    "hi": "Aakhri din kuch mana nahi; index 3 = 'koi rok nahi'."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "2D state (day, last task).",
+   "max over the other tasks.",
+   "Space: one row of 4."
+  ],
+  "hi": [
+   "2D state (day, last task).",
+   "Baaki tasks ka max.",
+   "Space: 4 ki ek row."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[[10,40,70],[20,50,80],[30,60,90]]**.\n1. **What do we want?** Pick one task per day, no repeats on consecutive days, max sum.\n2. **Last day, nothing forbidden:** try task 0 (30), 1 (60), 2 (90); each forbids that task on day 1.\n3. **Day 1 when task 2 is forbidden:** best of 20 + …, 50 + … ; we need day 0's best when task 0 or 1 is forbidden.\n4. **Day 0 bases:** forbid 0 → 70, forbid 1 → 70, forbid 2 → 40. Then day 1: forbid 2 → max(20+70, 50+70) = 120; final: 90 + 120 = 210.\n5. **The state (day, forbidden task) has only n·4 values** → DP in O(n·12), space one row of 4.",
+  "hi": "**[[10,40,70],[20,50,80],[30,60,90]]** lo.\n1. **Chahiye kya?** Har din ek task, lagatar repeat nahi, max sum.\n2. **Aakhri din kuch mana nahi:** task 0 (30), 1 (60), 2 (90) try; har ek din 1 pe wahi task mana karta.\n3. **Din 1 jab task 2 mana:** 20 + …, 50 + … me best; din 0 ka best chahiye jab task 0 ya 1 mana.\n4. **Din 0 base:** 0 mana → 70, 1 mana → 70, 2 mana → 40. Phir din 1: 2 mana → max(20+70, 50+70) = 120; final: 90 + 120 = 210.\n5. **State (day, mana task) ke sirf n·4 values** → DP O(n·12), space 4 ki ek row."
+ }
+}

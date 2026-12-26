@@ -386,7 +386,20 @@
   "s15-t5-q11",
   "s15-t6-q1",
   "s15-t6-q2",
-  "s15-t6-q3"
+  "s15-t6-q3",
+  "s16-t1-q1",
+  "s16-t2-q1",
+  "s16-t2-q2",
+  "s16-t2-q3",
+  "s16-t2-q4",
+  "s16-t2-q5",
+  "s16-t3-q1",
+  "s16-t3-q2",
+  "s16-t3-q3",
+  "s16-t3-q4",
+  "s16-t3-q5",
+  "s16-t3-q6",
+  "s16-t3-q7"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -775,6 +788,19 @@
   "s15-t5-q11": "Swim in rising water",
   "s15-t6-q1": "Bridges in Graph",
   "s15-t6-q2": "Articulation Point",
-  "s15-t6-q3": "Kosaraju's Algorithm"
+  "s15-t6-q3": "Kosaraju's Algorithm",
+  "s16-t1-q1": "Dynamic Programming Introduction",
+  "s16-t2-q1": "Climbing Stairs",
+  "s16-t2-q2": "Frog Jump",
+  "s16-t2-q3": "Frog Jump with k distances",
+  "s16-t2-q4": "Maximum sum of non-adjacent elements",
+  "s16-t2-q5": "House Robber",
+  "s16-t3-q1": "Ninja's Training",
+  "s16-t3-q2": "Grid Unique Paths",
+  "s16-t3-q3": "Grid Unique Paths 2",
+  "s16-t3-q4": "Minimum path sum in Grid",
+  "s16-t3-q5": "Minimum path sum in Triangular Grid",
+  "s16-t3-q6": "Minimum/Maximum Falling Path Sum",
+  "s16-t3-q7": "Cherry Pickup"
  }
 }

@@ -1,0 +1,420 @@
+{
+ "title": "Cherry Pickup",
+ "links": [
+  {
+   "name": "LeetCode 1463",
+   "url": "https://leetcode.com/problems/cherry-pickup-ii/"
+  }
+ ],
+ "problem": {
+  "en": "`grid[i][j]` = cherries. Robot Alice starts at (0, 0), Bob at (0, m−1). Each step both move to the next row, column changing by −1, 0 or +1. A cell visited by both is counted once. Maximise the cherries collected when both reach the last row. (Striver's 'Chocolates Pickup' / LeetCode Cherry Pickup II.)\n\n```graph\n[{\"grid\": {\"vals\": [[3, 1, 1], [2, 5, 1]], \"name\": \"grid\"}}]\n```",
+  "hi": "`grid[i][j]` = cherries. Alice (0, 0) se, Bob (0, m−1) se. Har step dono agli row, column −1, 0 ya +1. Dono ek hi cell pe aaye to ek baar gino. Last row tak max cherries. (Striver ka 'Chocolates Pickup' / LeetCode Cherry Pickup II.)\n\n```graph\n[{\"grid\": {\"vals\": [[3, 1, 1], [2, 5, 1]], \"name\": \"grid\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid = [[3,1,1],[2,5,1]]",
+   "output": "11",
+   "explain": {
+    "en": "Row 0: 3 + 1 = 4. Row 1: Alice → col 0 (2), Bob → col 1 (5): 7. Total 11.",
+    "hi": "Row 0: 3 + 1 = 4. Row 1: Alice → col 0 (2), Bob → col 1 (5): 7. Total 11."
+   }
+  },
+  {
+   "input": "grid = [[3,1,1],[2,5,1],[1,5,5],[2,1,1]]",
+   "output": "24",
+   "explain": {
+    "en": "LeetCode example.",
+    "hi": "LeetCode example."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n both robots move down together → one shared row index i\n state = (i, j1, j2)   → 3D DP\n here = grid[i][j1] + grid[i][j2]   (once if j1 == j2)\n f(i, j1, j2) = here + max over 9 moves (d1, d2 ∈ {-1, 0, +1}) of f(i+1, j1+d1, j2+d2)\n base: last row → here;   column outside → -∞\n```",
+  "hi": "```\n dono robot saath neeche → ek shared row index i\n state = (i, j1, j2)   → 3D DP\n here = grid[i][j1] + grid[i][j2]   (j1 == j2 ho to ek baar)\n f(i, j1, j2) = here + max (9 moves, d1, d2 ∈ {-1, 0, +1}) of f(i+1, j1+d1, j2+d2)\n base: last row → here;   column bahar → -∞\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(9ⁿ)",
+    "hi": "O(9ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j1, j2) = max cherries from row i down, Alice at column j1, Bob at j2**. Collect this row (once if same cell), then try all 3 × 3 moves for the two robots and take the max. Base case: last row → cherries of this row; any column outside → −1e8. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j1, j2) = row i se neeche tak max cherries, Alice column j1, Bob j2** define karo. Ye row collect (same cell ho to ek baar), phir dono robots ke 3 × 3 moves try, max lo. Base case: last row → is row ke cherries; column bahar → −1e8. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Outside → −1e8.",
+     "here = this row (once if same cell).",
+     "Last row → here; else here + max of 9 moves."
+    ],
+    "hi": [
+     "Bahar → −1e8.",
+     "here = ye row (same cell ho to ek baar).",
+     "Last row → here; warna here + 9 moves ka max."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j1, j2):\n    if j1 or j2 outside: return -1e8\n    here = j1 == j2 ? g[i][j1] : g[i][j1] + g[i][j2]\n    if i == n-1: return here\n    return here + max over d1, d2 in {-1,0,1} of f(i+1, j1+d1, j2+d2)\nanswer = f(0, 0, m-1)",
+   "tc": {
+    "v": "O(9ⁿ)",
+    "why": {
+     "en": "9 branches per row.",
+     "hi": "Har row 9 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j1, j2)"
+      ],
+      [
+       "CHOICES",
+       "here + max of 9 moves"
+      ],
+      [
+       "BASE",
+       "last row = here; outside −∞"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j1, j2)"
+      ],
+      [
+       "CHOICES",
+       "here + 9 moves ka max"
+      ],
+      [
+       "BASE",
+       "last row = here; bahar −∞"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·m²·9)",
+    "hi": "O(n·m²·9)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp 3D table n × m × m initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp 3D table (n × m × m) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j1][j2] check / store",
+   "tc": {
+    "v": "O(n·m²·9)",
+    "why": {
+     "en": "n·m² states × 9 moves.",
+     "hi": "n·m² states × 9 moves."
+    }
+   },
+   "sc": {
+    "v": "O(n·m²) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m²·9)",
+    "hi": "O(n·m²·9)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp 3D table n × m × m iteratively. Start from the base case, then go from the last row upward, every (j1, j2), so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp 3D table (n × m × m) loop se bharo. Base case se shuru, phir last row se upar, har (j1, j2), taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[n−1][j1][j2] = here.",
+     "Rows upward: here + best of 9 valid moves.",
+     "Return dp[0][0][m−1]."
+    ],
+    "hi": [
+     "dp[n−1][j1][j2] = here.",
+     "Upar ki rows: here + 9 valid moves ka best.",
+     "dp[0][0][m−1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[n-1][j1][j2] = here(n-1, j1, j2)\nfor i in n-2..0:\n    for j1, j2:\n        dp[i][j1][j2] = here + max over 9 moves of dp[i+1][j1+d1][j2+d2] (valid only)\nreturn dp[0][0][m-1]",
+   "tc": {
+    "v": "O(n·m²·9)",
+    "why": {
+     "en": "Loops.",
+     "hi": "Loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m²)",
+    "why": {
+     "en": "3D dp.",
+     "hi": "3D dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "last row = here; outside −∞"
+      ],
+      [
+       "ORDER",
+       "i = n−2 → 0, all (j1, j2)"
+      ],
+      [
+       "FILL",
+       "here + max of 9 moves"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "last row = here; bahar −∞"
+      ],
+      [
+       "ORDER",
+       "i = n−2 → 0, saare (j1, j2)"
+      ],
+      [
+       "FILL",
+       "here + 9 moves ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m²·9)",
+    "hi": "O(n·m²·9)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i+1's m × m table. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i+1 ki m × m table padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "front = last-row table.",
+     "cur from front for each row upward.",
+     "Return front[0][m−1]."
+    ],
+    "hi": [
+     "front = last-row table.",
+     "Har row upar ke liye front se cur.",
+     "front[0][m−1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "front = last-row m×m table\nfor i in n-2..0: cur[j1][j2] = here + max over 9 moves of front[..][..]; front = cur\nreturn front[0][m-1]",
+   "tc": {
+    "v": "O(n·m²·9)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(m²)",
+    "why": {
+     "en": "Two m × m tables.",
+     "hi": "Do m × m tables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "front m × m table"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "front m × m table"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting a shared cell twice",
+    "hi": "Shared cell do baar ginna"
+   },
+   "f": {
+    "en": "If j1 == j2 add grid[i][j1] once.",
+    "hi": "j1 == j2 ho to grid[i][j1] ek baar."
+   }
+  },
+  {
+   "m": {
+    "en": "Separate DPs for the two robots",
+    "hi": "Do robots ki alag DP"
+   },
+   "f": {
+    "en": "Their paths interact (shared cells), so the state must hold both columns.",
+    "hi": "Paths interact karte (shared cells), isliye state me dono columns."
+   }
+  },
+  {
+   "m": {
+    "en": "Outside returning 0",
+    "hi": "Bahar 0 return"
+   },
+   "f": {
+    "en": "Use −1e8 so an invalid move is never chosen.",
+    "hi": "−1e8 use karo taaki invalid move kabhi na chuna jaaye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Move both robots together: state (i, j1, j2).",
+   "9 transitions per state.",
+   "Space: one m × m table."
+  ],
+  "hi": [
+   "Dono robots saath: state (i, j1, j2).",
+   "Har state 9 transitions.",
+   "Space: ek m × m table."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[[3,1,1],[2,5,1]]**, Alice at column 0, Bob at column 2.\n1. **What do we want?** Max cherries for both robots together; a shared cell counts once.\n2. **They always move down together**, so one row index is enough; we also need both columns → state (row, j1, j2).\n3. **Row 0:** they collect 3 + 1 = 4.\n4. **Row 1 options:** Alice can go to col 0 or 1, Bob to col 1 or 2. Pairs: (0,1) → 2+5 = 7, (1,2) → 5+1 = 6, (0,2) → 2+1 = 3, (1,1) → 5 once = 5. Best 7.\n5. **Total 4 + 7 = 11.** n·m² states × 9 moves; only the row below's m × m table is needed.",
+  "hi": "**[[3,1,1],[2,5,1]]** lo, Alice column 0, Bob column 2.\n1. **Chahiye kya?** Dono robots milke max cherries; shared cell ek baar.\n2. **Dono hamesha saath neeche**, to ek row index kaafi; dono columns bhi chahiye → state (row, j1, j2).\n3. **Row 0:** 3 + 1 = 4.\n4. **Row 1 options:** Alice col 0 ya 1, Bob col 1 ya 2. Pairs: (0,1) → 2+5 = 7, (1,2) → 5+1 = 6, (0,2) → 2+1 = 3, (1,1) → 5 ek baar = 5. Best 7.\n5. **Total 4 + 7 = 11.** n·m² states × 9 moves; sirf neeche wali row ki m × m table chahiye."
+ }
+}

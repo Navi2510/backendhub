@@ -1,0 +1,408 @@
+{
+ "title": "Minimum path sum in Triangular Grid",
+ "links": [
+  {
+   "name": "LeetCode 120",
+   "url": "https://leetcode.com/problems/triangle/"
+  }
+ ],
+ "problem": {
+  "en": "Triangle array: from (i, j) you may move to (i+1, j) or (i+1, j+1). Find the minimum path sum from the top to the bottom row.",
+  "hi": "Triangle array: (i, j) se (i+1, j) ya (i+1, j+1). Top se bottom row tak minimum path sum."
+ },
+ "examples": [
+  {
+   "input": "triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]",
+   "output": "11",
+   "explain": {
+    "en": "2 → 3 → 5 → 1 = 11.",
+    "hi": "2 → 3 → 5 → 1 = 11."
+   }
+  },
+  {
+   "input": "triangle = [[-10]]",
+   "output": "-10",
+   "explain": {
+    "en": "Single row.",
+    "hi": "Ek row."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n the START is fixed (0,0) but the END can be any cell of the last row\n → recurse from the top: f(i, j) = t[i][j] + min( f(i+1, j), f(i+1, j+1) )\n base: last row → t[n-1][j]\n tabulation therefore goes bottom → top\n```",
+  "hi": "```\n START fixed (0,0) par END last row ka koi bhi cell\n → top se recursion: f(i, j) = t[i][j] + min( f(i+1, j), f(i+1, j+1) )\n base: last row → t[n-1][j]\n isliye tabulation neeche → upar\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = minimum sum from (i, j) down to the last row**. f(i, j) = t[i][j] + min(f(i+1, j), f(i+1, j+1)). Base case: last row: f(n−1, j) = t[n−1][j]. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = (i, j) se last row tak minimum sum** define karo. f(i, j) = t[i][j] + min(f(i+1, j), f(i+1, j+1)). Base case: last row: f(n−1, j) = t[n−1][j]. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Last row → t[i][j].",
+     "Return t[i][j] + min(down, diagonal)."
+    ],
+    "hi": [
+     "Last row → t[i][j].",
+     "t[i][j] + min(down, diagonal) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j):\n    if i == n-1: return t[i][j]\n    return t[i][j] + min(f(i+1, j), f(i+1, j+1))\nanswer = f(0, 0)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Two branches per row.",
+     "hi": "Har row 2 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = min sum from (i, j) down"
+      ],
+      [
+       "CHOICES",
+       "t[i][j] + min(↓, ↘)"
+      ],
+      [
+       "BASE",
+       "last row = t[n−1][j]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = (i, j) se neeche min sum"
+      ],
+      [
+       "CHOICES",
+       "t[i][j] + min(↓, ↘)"
+      ],
+      [
+       "BASE",
+       "last row = t[n−1][j]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp table n × n initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp table (n × n) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j] check / store",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Cells of the triangle.",
+     "hi": "Triangle ki cells."
+    }
+   },
+   "sc": {
+    "v": "O(n²) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp table n × n iteratively. Start from the base case, then go from the last row upward (i = n−2 down to 0), so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp table (n × n) loop se bharo. Base case se shuru, phir last row se upar (i = n−2 se 0 tak), taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp last row = t last row.",
+     "i from n−2 to 0: dp[i][j] = t[i][j] + min(dp[i+1][j], dp[i+1][j+1]).",
+     "Return dp[0][0]."
+    ],
+    "hi": [
+     "dp last row = t last row.",
+     "i = n−2 se 0: dp[i][j] = t[i][j] + min(dp[i+1][j], dp[i+1][j+1]).",
+     "dp[0][0] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[n-1][j] = t[n-1][j]\nfor i in n-2..0:\n    for j in 0..i:\n        dp[i][j] = t[i][j] + min(dp[i+1][j], dp[i+1][j+1])\nreturn dp[0][0]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "last row = t[n−1][j]"
+      ],
+      [
+       "ORDER",
+       "i = n−2 → 0"
+      ],
+      [
+       "FILL",
+       "t[i][j] + min(↓, ↘)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "last row = t[n−1][j]"
+      ],
+      [
+       "ORDER",
+       "i = n−2 → 0"
+      ],
+      [
+       "FILL",
+       "t[i][j] + min(↓, ↘)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i+1 (below). So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i+1 (neeche) padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "front = last row.",
+     "cur from front, row by row upward.",
+     "Return front[0]."
+    ],
+    "hi": [
+     "front = last row.",
+     "front se cur, upar ki taraf.",
+     "front[0] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "front = last row\nfor i in n-2..0:\n    cur[j] = t[i][j] + min(front[j], front[j+1])\n    front = cur\nreturn front[0]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One row.",
+     "hi": "Ek row."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "front (row below)"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "front (neeche wali row)"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Recursing from the bottom",
+    "hi": "Neeche se recursion"
+   },
+   "f": {
+    "en": "The end cell is variable; you'd have to try every bottom cell. Start at the fixed top.",
+    "hi": "End cell variable; har bottom cell try karni padegi. Fixed top se shuru."
+   }
+  },
+  {
+   "m": {
+    "en": "Greedy smaller child",
+    "hi": "Greedy chhota child"
+   },
+   "f": {
+    "en": "2 → 3 → 5 → 1 vs greedy may pick 4 → … ; DP compares full sums.",
+    "hi": "Greedy galat child chun sakta; DP poora sum compare karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Fixed start, variable end → recurse from the top.",
+   "Tabulate bottom-up.",
+   "Space: one row (front)."
+  ],
+  "hi": [
+   "Fixed start, variable end → top se recursion.",
+   "Bottom-up tabulate.",
+   "Space: ek row (front)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[[2],[3,4],[6,5,7],[4,1,8,3]]**.\n1. **What do we want?** Cheapest top-to-bottom walk, each step down or down-right.\n2. **The top is fixed, the bottom isn't** → define best(i,j) = cheapest from (i,j) down.\n3. **Bottom row:** best = 4, 1, 8, 3. **Row 2:** 6+min(4,1) = 7, 5+min(1,8) = 6, 7+min(8,3) = 10.\n4. **Row 1:** 3+min(7,6) = 9, 4+min(6,10) = 10. **Top:** 2+min(9,10) = 11.\n5. **Bottom-up needs only the row below** → O(n²) time, O(n) space.",
+  "hi": "**[[2],[3,4],[6,5,7],[4,1,8,3]]** lo.\n1. **Chahiye kya?** Top se bottom sabse sasta walk, har step down ya down-right.\n2. **Top fixed, bottom nahi** → best(i,j) = (i,j) se neeche tak sabse sasta.\n3. **Bottom row:** best = 4, 1, 8, 3. **Row 2:** 6+min(4,1) = 7, 5+min(1,8) = 6, 7+min(8,3) = 10.\n4. **Row 1:** 3+min(7,6) = 9, 4+min(6,10) = 10. **Top:** 2+min(9,10) = 11.\n5. **Bottom-up ko sirf neeche wali row chahiye** → O(n²) time, O(n) space."
+ }
+}

@@ -1,0 +1,412 @@
+{
+ "title": "Climbing Stairs",
+ "links": [
+  {
+   "name": "LeetCode 70",
+   "url": "https://leetcode.com/problems/climbing-stairs/"
+  }
+ ],
+ "problem": {
+  "en": "You are at step 0 and want to reach step n. Each move climbs **1 or 2** steps. In how many distinct ways can you reach the top?",
+  "hi": "Aap step 0 pe ho, step n tak jaana hai. Har move me **1 ya 2** steps. Kitne alag tareekon se top tak pahunch sakte ho?"
+ },
+ "examples": [
+  {
+   "input": "n = 3",
+   "output": "3",
+   "explain": {
+    "en": "1+1+1, 1+2, 2+1.",
+    "hi": "1+1+1, 1+2, 2+1."
+   }
+  },
+  {
+   "input": "n = 4",
+   "output": "5",
+   "explain": {
+    "en": "1111, 112, 121, 211, 22.",
+    "hi": "1111, 112, 121, 211, 22."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n to stand on step n, the LAST move was either 1 (from n-1) or 2 (from n-2)\n ways(n) = ways(n-1) + ways(n-2)     ← Fibonacci!\n ways(0) = 1 (stand still), ways(1) = 1\n```\n**Count pattern:** when the question asks 'how many ways', return the **sum** of the choices.",
+  "hi": "```\n step n pe khade hone ke liye AAKHRI move ya to 1 tha (n-1 se) ya 2 (n-2 se)\n ways(n) = ways(n-1) + ways(n-2)     ← Fibonacci!\n ways(0) = 1 (khade raho), ways(1) = 1\n```\n**Count pattern:** jab 'kitne tareeke' poocha jaaye, choices ka **sum** return karo."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(n) = number of ways to reach step n**. The last jump came from n−1 or n−2, so f(n) = f(n−1) + f(n−2). Base case: f(0) = f(1) = 1. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(n) = step n tak pahunchne ke tareeke** define karo. Aakhri jump n−1 ya n−2 se aaya, to f(n) = f(n−1) + f(n−2). Base case: f(0) = f(1) = 1. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "If n <= 1 return 1.",
+     "Return f(n−1) + f(n−2)."
+    ],
+    "hi": [
+     "n <= 1 → 1.",
+     "f(n−1) + f(n−2) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(n):\n    if n <= 1: return 1\n    return f(n-1) + f(n-2)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each call branches twice.",
+     "hi": "Har call do branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack depth n.",
+     "hi": "Stack depth n."
+    }
+   },
+   "formula": {
+    "en": "**Why sum:** the two groups 'last jump 1' and 'last jump 2' never overlap and together cover every way. For n = 4: ways ending with +1 = ways(3) = 3, ending with +2 = ways(2) = 2 → 5.",
+    "hi": "**Sum kyun:** 'aakhri jump 1' aur 'aakhri jump 2' wale groups kabhi overlap nahi karte aur milke saare tareeke cover karte. n = 4: +1 se khatam = ways(3) = 3, +2 se = ways(2) = 2 → 5."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(n) = ways to reach step n"
+      ],
+      [
+       "CHOICES",
+       "f(n−1) + f(n−2)"
+      ],
+      [
+       "BASE",
+       "f(0) = f(1) = 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(n) = step n ke tareeke"
+      ],
+      [
+       "CHOICES",
+       "f(n−1) + f(n−2)"
+      ],
+      [
+       "BASE",
+       "f(0) = f(1) = 1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp array of size n+1 initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp array (size n+1) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "f(n):\n    if n <= 1: return 1\n    if dp[n] != -1: return dp[n]\n    return dp[n] = f(n-1) + f(n-2)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "n states, each once.",
+     "hi": "n states, har ek ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp array of size n+1 iteratively. Start from the base case, then go from i = 2 up to n, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp array (size n+1) loop se bharo. Base case se shuru, phir i = 2 se n tak, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[0] = dp[1] = 1.",
+     "for i = 2..n: dp[i] = dp[i−1] + dp[i−2].",
+     "Return dp[n]."
+    ],
+    "hi": [
+     "dp[0] = dp[1] = 1.",
+     "i = 2..n: dp[i] = dp[i−1] + dp[i−2].",
+     "dp[n] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0] = dp[1] = 1\nfor i in 2..n: dp[i] = dp[i-1] + dp[i-2]\nreturn dp[n]",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp array.",
+     "hi": "dp array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0) = f(1) = 1"
+      ],
+      [
+       "ORDER",
+       "i = 2 → n"
+      ],
+      [
+       "FILL",
+       "f(n−1) + f(n−2)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0) = f(1) = 1"
+      ],
+      [
+       "ORDER",
+       "i = 2 → n"
+      ],
+      [
+       "FILL",
+       "f(n−1) + f(n−2)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: dp[i] needs only dp[i−1] and dp[i−2]. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: dp[i] ko sirf dp[i−1] aur dp[i−2] chahiye. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev2 = prev = 1.",
+     "for i = 2..n: cur = prev + prev2; prev2 = prev; prev = cur.",
+     "Return prev."
+    ],
+    "hi": [
+     "prev2 = prev = 1.",
+     "i = 2..n: cur = prev + prev2; prev2 = prev; prev = cur.",
+     "prev return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev2 = prev = 1\nfor i in 2..n:\n    cur = prev + prev2\n    prev2 = prev; prev = cur\nreturn prev",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev, prev2"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev, prev2"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Base f(0) = 0",
+    "hi": "Base f(0) = 0"
+   },
+   "f": {
+    "en": "Standing at 0 is one way (do nothing); f(0) = 1, else f(2) = 1 instead of 2.",
+    "hi": "0 pe khade rehna ek tareeka; f(0) = 1, warna f(2) = 1 aa jaayega 2 ki jagah."
+   }
+  },
+  {
+   "m": {
+    "en": "Plain recursion for n = 45",
+    "hi": "n = 45 pe simple recursion"
+   },
+   "f": {
+    "en": "≈ 2⁴⁵ calls → TLE; memoize or tabulate.",
+    "hi": "≈ 2⁴⁵ calls → TLE; memo ya tabulation."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Last move decides the split: f(n) = f(n−1) + f(n−2).",
+   "Same as Fibonacci shifted by one.",
+   "O(n) time, O(1) space."
+  ],
+  "hi": [
+   "Aakhri move split karta: f(n) = f(n−1) + f(n−2).",
+   "Fibonacci ek shift ke saath.",
+   "O(n) time, O(1) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **n = 4**.\n1. **What do we want?** Count sequences of 1s and 2s that add up to 4.\n2. **Look at the last move:** it was +1 (we came from step 3) or +2 (from step 2).\n3. **So ways(4) = ways(3) + ways(2).** Same idea for 3: ways(2) + ways(1). Bottom: ways(1) = 1, ways(0) = 1.\n4. **Fill upward:** 1, 1, 2, 3, 5 → **5**. That's Fibonacci.\n5. **Recursion recomputes ways(2) many times** → memoize / tabulate → O(n); only two previous values matter → O(1) space.",
+  "hi": "**n = 4** lo.\n1. **Chahiye kya?** 1 aur 2 ke kitne sequences ka sum 4.\n2. **Aakhri move dekho:** +1 tha (step 3 se aaye) ya +2 (step 2 se).\n3. **To ways(4) = ways(3) + ways(2).** 3 ke liye bhi: ways(2) + ways(1). Neeche: ways(1) = 1, ways(0) = 1.\n4. **Upar bharo:** 1, 1, 2, 3, 5 → **5**. Yahi Fibonacci.\n5. **Recursion ways(2) baar-baar nikaalta** → memo / tabulation → O(n); sirf pichhli do values chahiye → O(1) space."
+ }
+}

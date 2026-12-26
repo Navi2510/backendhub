@@ -1,0 +1,408 @@
+{
+ "title": "Grid Unique Paths 2",
+ "links": [
+  {
+   "name": "LeetCode 63",
+   "url": "https://leetcode.com/problems/unique-paths-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Same as Unique Paths, but some cells are obstacles (`1`). The robot can't step on them. Count the paths.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [0, 1, 0], [0, 0, 0]], \"name\": \"grid (1 = obstacle)\"}}]\n```",
+  "hi": "Unique Paths jaisa, par kuch cells obstacle (`1`). Robot unpe nahi ja sakta. Paths gino.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [0, 1, 0], [0, 0, 0]], \"name\": \"grid (1 = obstacle)\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid = [[0,0,0],[0,1,0],[0,0,0]]",
+   "output": "2",
+   "explain": {
+    "en": "Around the centre: RRDD and DDRR.",
+    "hi": "Centre ke bahar se: RRDD aur DDRR."
+   }
+  },
+  {
+   "input": "grid = [[0,1],[0,0]]",
+   "output": "1",
+   "explain": {
+    "en": "Only down then right.",
+    "hi": "Sirf down phir right."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n same recurrence, one extra case:\n   obstacle cell → 0 paths through it\n f(i, j) = 0 if grid[i][j] == 1, else f(i-1, j) + f(i, j-1)\n if the start itself is an obstacle → answer 0\n```",
+  "hi": "```\n wahi recurrence, ek extra case:\n   obstacle cell → usse 0 paths\n f(i, j) = 0 agar grid[i][j] == 1, warna f(i-1, j) + f(i, j-1)\n start hi obstacle → answer 0\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2^(m+n))",
+    "hi": "O(2^(m+n))"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = number of obstacle-free paths from (0,0) to (i,j)**. Obstacle → 0; else f(i−1, j) + f(i, j−1). Base case: outside or obstacle → 0; (0,0) → 1. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = (0,0) se (i,j) tak bina obstacle paths** define karo. Obstacle → 0; warna f(i−1, j) + f(i, j−1). Base case: bahar ya obstacle → 0; (0,0) → 1. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Outside / obstacle → 0; (0,0) → 1.",
+     "Return f(i−1, j) + f(i, j−1)."
+    ],
+    "hi": [
+     "Bahar / obstacle → 0; (0,0) → 1.",
+     "f(i−1, j) + f(i, j−1) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j):\n    if i < 0 or j < 0 or grid[i][j] == 1: return 0\n    if i == 0 and j == 0: return 1\n    return f(i-1, j) + f(i, j-1)",
+   "tc": {
+    "v": "O(2^(m+n))",
+    "why": {
+     "en": "Two branches per call.",
+     "hi": "Har call 2 branch."
+    }
+   },
+   "sc": {
+    "v": "O(m+n)",
+    "why": {
+     "en": "Path length = stack depth.",
+     "hi": "Path length = stack depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = paths to (i, j)"
+      ],
+      [
+       "CHOICES",
+       "obstacle → 0, else up + left"
+      ],
+      [
+       "BASE",
+       "f(0,0) = 1, outside 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = (i, j) tak paths"
+      ],
+      [
+       "CHOICES",
+       "obstacle → 0, warna up + left"
+      ],
+      [
+       "BASE",
+       "f(0,0) = 1, bahar 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(m·n)",
+    "hi": "O(m·n)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp table m × n initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp table (m × n) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j] check / store",
+   "tc": {
+    "v": "O(m·n)",
+    "why": {
+     "en": "Each cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(m·n) + O(m+n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(m·n)",
+    "hi": "O(m·n)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp table m × n iteratively. Start from the base case, then go row by row, left to right, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp table (m × n) loop se bharo. Base case se shuru, phir row by row, left se right, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Obstacle cells = 0.",
+     "dp[0][0] = 1 (if free).",
+     "Others: up + left."
+    ],
+    "hi": [
+     "Obstacle cells = 0.",
+     "dp[0][0] = 1 (agar free).",
+     "Baaki: up + left."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "for i in 0..m-1:\n    for j in 0..n-1:\n        if grid[i][j] == 1: dp[i][j] = 0; continue\n        if i == 0 and j == 0: dp = 1; continue\n        dp[i][j] = (i > 0 ? dp[i-1][j] : 0) + (j > 0 ? dp[i][j-1] : 0)\nreturn dp[m-1][n-1]",
+   "tc": {
+    "v": "O(m·n)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(m·n)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0,0) = 1, outside 0"
+      ],
+      [
+       "ORDER",
+       "row by row"
+      ],
+      [
+       "FILL",
+       "obstacle → 0, else up + left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "f(0,0) = 1, bahar 0"
+      ],
+      [
+       "ORDER",
+       "row by row"
+      ],
+      [
+       "FILL",
+       "obstacle → 0, warna up + left"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(m·n)",
+    "hi": "O(m·n)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: only the row above and the left cell are read. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: sirf upar wali row aur left cell padhi jaati. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = zeros.",
+     "cur[j] = 0 on obstacle else prev[j] + cur[j−1].",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = zeros.",
+     "Obstacle pe 0, warna prev[j] + cur[j−1].",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = row of size n\nfor i in 0..m-1:\n    cur = new row\n    for j: same as tabulation, but dp[i-1][j] → prev[j], dp[i][j-1] → cur[j-1]\n    prev = cur\nreturn prev[n-1]",
+   "tc": {
+    "v": "O(m·n)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "one row (prev)"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "ek row (prev)"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Checking the obstacle after the base case",
+    "hi": "Base ke baad obstacle check"
+   },
+   "f": {
+    "en": "If (0,0) is an obstacle you'd still return 1; check obstacles first.",
+    "hi": "(0,0) obstacle ho to bhi 1 aa jaayega; pehle obstacle check."
+   }
+  },
+  {
+   "m": {
+    "en": "Filling the first row with 1s blindly",
+    "hi": "Pehli row aankh band karke 1"
+   },
+   "f": {
+    "en": "After an obstacle in row 0 every cell to its right is 0.",
+    "hi": "Row 0 me obstacle ke baad right wali sab cells 0."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Obstacle → 0 ways.",
+   "Rest is Unique Paths.",
+   "Space: one row."
+  ],
+  "hi": [
+   "Obstacle → 0 tareeke.",
+   "Baaki Unique Paths.",
+   "Space: ek row."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 3 × 3 grid with an obstacle in the centre.\n1. **What do we want?** Right/down paths that never touch (1,1).\n2. **Same split as before:** paths(i,j) = paths(above) + paths(left), but a blocked cell contributes 0.\n3. **Row 0 and column 0 are all 1** (no obstacles there). paths(1,1) = 0 (blocked).\n4. **paths(1,2) = paths(0,2) + paths(1,1) = 1 + 0 = 1; paths(2,1) = 0 + 1 = 1; paths(2,2) = 1 + 1 = 2.**\n5. **One extra if** turns Unique Paths into this problem.",
+  "hi": "Centre me obstacle wala 3 × 3 grid lo.\n1. **Chahiye kya?** Right/down paths jo (1,1) ko kabhi na chhuein.\n2. **Pehle jaisa split:** paths(i,j) = paths(upar) + paths(left), par band cell 0 deti.\n3. **Row 0 aur column 0 sab 1** (wahan obstacle nahi). paths(1,1) = 0 (band).\n4. **paths(1,2) = paths(0,2) + paths(1,1) = 1 + 0 = 1; paths(2,1) = 0 + 1 = 1; paths(2,2) = 1 + 1 = 2.**\n5. **Ek extra if** se Unique Paths ye problem ban jaata."
+ }
+}
