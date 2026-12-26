@@ -51,3 +51,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 13 → Binary Trees → Traversals (13/13), Medium (12/12), Hard (14/14) — dry runs draw the full tree at every step
 - Step 14 → Binary Search Trees → Concepts (3/3), Practice (13/13)
 - Step 15 → Graphs → Learning (6/6), BFS/DFS (14/14), Topo Sort (7/7), Shortest Path (13/13), MST / Disjoint Set (11/11), Other (3/3) — dry runs draw the full graph at every step
+- Step 16 → Dynamic Programming → Intro (1/1), 1D (5/5), 2D/Grids (7/7), Subsequences (9/9), Strings (10/10), Stocks (6/6), LIS (7/7), MCM/Partition (7/7), Squares (2/2) — recursion tree, memo tree, tabulation fill and space-optimised steps

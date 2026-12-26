@@ -1,0 +1,159 @@
+{
+ "title": "Matrix Chain Multiplication | Bottom-Up",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Matrix+Chain+Multiplication"
+  }
+ ],
+ "problem": {
+  "en": "Same problem as before, solved with tabulation.",
+  "hi": "Pichhla problem hi, tabulation se."
+ },
+ "examples": [
+  {
+   "input": "arr = [10, 20, 30, 40, 30]",
+   "output": "30000",
+   "explain": {
+    "en": "((A1·A2)·A3)·A4.",
+    "hi": "((A1·A2)·A3)·A4."
+   }
+  },
+  {
+   "input": "arr = [40, 20, 30, 10, 30]",
+   "output": "26000",
+   "explain": {
+    "en": "(A1·(A2·A3))·A4.",
+    "hi": "(A1·(A2·A3))·A4."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n f(i, j) needs f(i, k) and f(k+1, j) — both SHORTER ranges inside (i, j)\n i goes n-1 → 1 (right to left), j goes i+1 → n-1\n → when (i, j) is filled, (i, k) (same row, left) and (k+1, j) (lower row) are ready\n```",
+  "hi": "```\n f(i, j) ko f(i, k) aur f(k+1, j) chahiye — dono (i, j) ke andar CHHOTE ranges\n i n-1 → 1 (right se left), j i+1 → n-1\n → (i, j) bharte waqt (i, k) (same row, left) aur (k+1, j) (neeche row) ready\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation",
+    "hi": "Tabulation"
+   },
+   "short": {
+    "en": "O(n³)",
+    "hi": "O(n³)"
+   },
+   "intuition": {
+    "en": "A range needs only shorter ranges inside it, so fill i from right to left and j from left to right — every inner range is ready when needed.",
+    "hi": "Range ko sirf andar ke chhote ranges chahiye, to i right se left, j left se right — har andar wali range pehle ready."
+   },
+   "algo": {
+    "en": [
+     "i from right to left, j from i to the right.",
+     "Same loop over k using dp cells.",
+     "Answer at the full range."
+    ],
+    "hi": [
+     "i right se left, j i se right.",
+     "dp cells se wahi k loop.",
+     "Answer poori range pe."
+    ]
+   },
+   "oneLiner": {
+    "en": "Short ranges first.",
+    "hi": "Chhote ranges pehle."
+   },
+   "pseudo": "dp[i][i] = 0\nfor i in n-1..1:\n    for j in i+1..n-1:\n        dp[i][j] = min over k in i..j-1 of arr[i-1]*arr[k]*arr[j] + dp[i][k] + dp[k+1][j]\nreturn dp[1][n-1]",
+   "tc": {
+    "v": "O(n³)",
+    "why": {
+     "en": "Three loops.",
+     "hi": "Teen loops."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Table, no stack.",
+     "hi": "Table, stack nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "chhote ranges pehle",
+     "steps": [
+      [
+       "BASE",
+       "single / empty range"
+      ],
+      [
+       "ORDER",
+       "i right → left, j left → right"
+      ],
+      [
+       "FILL",
+       "k loop on dp cells"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chhote ranges pehle",
+     "steps": [
+      [
+       "BASE",
+       "single / khaali range"
+      ],
+      [
+       "ORDER",
+       "i right → left, j left → right"
+      ],
+      [
+       "FILL",
+       "dp cells pe k loop"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Filling i from 1 upward",
+    "hi": "i 1 se upar"
+   },
+   "f": {
+    "en": "dp[k+1][j] (a lower row) wouldn't be ready.",
+    "hi": "dp[k+1][j] (neeche wali row) ready nahi hogi."
+   }
+  },
+  {
+   "m": {
+    "en": "Space optimisation",
+    "hi": "Space optimisation"
+   },
+   "f": {
+    "en": "Partition DP reads cells from many rows; there's no simple 1-row version.",
+    "hi": "Partition DP kai rows padhta; simple 1-row version nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Fill i right → left, j left → right.",
+   "Same min over k.",
+   "O(n³) time, O(n²) space."
+  ],
+  "hi": [
+   "i right → left, j left → right.",
+   "Wahi k pe min.",
+   "O(n³) time, O(n²) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[10, 20, 30, 40, 30]** (4 matrices).\n1. **What do we want?** The same min cost, without recursion.\n2. **Every range's answer depends only on shorter ranges inside it.**\n3. **So compute all length-2 ranges first:** dp[1][2] = 6000, dp[2][3] = 24000, dp[3][4] = 36000.\n4. **Then longer ranges:** dp[1][3] = 18000, dp[2][4] = 42000, finally dp[1][4] = 30000.\n5. **Looping i backwards and j forwards gives exactly that order.**",
+  "hi": "**[10, 20, 30, 40, 30]** lo (4 matrices).\n1. **Chahiye kya?** Wahi min cost, bina recursion.\n2. **Har range ka answer sirf andar ke chhote ranges pe depend.**\n3. **To pehle length-2 ranges:** dp[1][2] = 6000, dp[2][3] = 24000, dp[3][4] = 36000.\n4. **Phir lambe:** dp[1][3] = 18000, dp[2][4] = 42000, end me dp[1][4] = 30000.\n5. **i peeche, j aage chalane se yahi order milta.**"
+ }
+}

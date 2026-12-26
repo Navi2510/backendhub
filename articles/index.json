@@ -432,7 +432,16 @@
   "s16-t7-q4",
   "s16-t7-q5",
   "s16-t7-q6",
-  "s16-t7-q7"
+  "s16-t7-q7",
+  "s16-t8-q1",
+  "s16-t8-q2",
+  "s16-t8-q3",
+  "s16-t8-q4",
+  "s16-t8-q5",
+  "s16-t8-q6",
+  "s16-t8-q7",
+  "s16-t9-q1",
+  "s16-t9-q2"
  ],
  "titles": {
   "java-s1-t1-q2": "Stack and Heap: where an object lives",
@@ -867,6 +876,15 @@
   "s16-t7-q4": "Largest Divisible Subset",
   "s16-t7-q5": "Longest String Chain",
   "s16-t7-q6": "Longest Bitonic Subsequence",
-  "s16-t7-q7": "Number of Longest Increasing Subsequences"
+  "s16-t7-q7": "Number of Longest Increasing Subsequences",
+  "s16-t8-q1": "Matrix Chain Multiplication",
+  "s16-t8-q2": "Matrix Chain Multiplication | Bottom-Up",
+  "s16-t8-q3": "Minimum Cost to Cut the Stick",
+  "s16-t8-q4": "Burst Balloons",
+  "s16-t8-q5": "Evaluate Boolean Expression to True",
+  "s16-t8-q6": "Palindrome Partitioning - II",
+  "s16-t8-q7": "Partition Array for Maximum Sum",
+  "s16-t9-q1": "Maximum Rectangle Area with all 1's",
+  "s16-t9-q2": "Count Square Submatrices with All Ones"
  }
 }

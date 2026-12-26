@@ -1,0 +1,240 @@
+{
+ "title": "Count Square Submatrices with All Ones",
+ "links": [
+  {
+   "name": "LeetCode 1277",
+   "url": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/"
+  }
+ ],
+ "problem": {
+  "en": "Count all square submatrices that contain only 1s.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1]], \"name\": \"matrix\"}}]\n```",
+  "hi": "Sirf 1s wale saare square submatrices gino.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1]], \"name\": \"matrix\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "matrix = [[0,1,1,1],[1,1,1,1],[0,1,1,1]]",
+   "output": "15",
+   "explain": {
+    "en": "10 of size 1, 4 of size 2, 1 of size 3.",
+    "hi": "Size 1 ke 10, size 2 ke 4, size 3 ka 1."
+   }
+  },
+  {
+   "input": "matrix = [[1,0,1],[1,1,0],[1,1,0]]",
+   "output": "7",
+   "explain": {
+    "en": "6 + 1.",
+    "hi": "6 + 1."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n dp[i][j] = side of the largest all-1 square whose BOTTOM-RIGHT corner is (i, j)\n a square of side s at (i, j) needs squares of side s-1 at up, left and up-left\n dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])   (if cell is 1)\n side s also means s squares end here (sizes 1..s) → answer = sum of dp\n```",
+  "hi": "```\n dp[i][j] = (i, j) pe BOTTOM-RIGHT corner wala sabse bada all-1 square ki side\n side s ke square ko up, left, up-left pe side s-1 ke squares chahiye\n dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])   (cell 1 ho to)\n side s = yahan s squares khatam (sizes 1..s) → answer = dp ka sum\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Grow a square from every corner",
+    "hi": "Har corner se square badhao"
+   },
+   "short": {
+    "en": "O(n·m·min(n,m)³)",
+    "hi": "O(n·m·min(n,m)³)"
+   },
+   "intuition": {
+    "en": "From every top-left cell, try sizes 1, 2, … while the whole square is 1s.",
+    "hi": "Har top-left se size 1, 2, … jab tak poora square 1s."
+   },
+   "algo": {
+    "en": [
+     "For every (i, j) and size: check all cells.",
+     "Stop at the first failing size."
+    ],
+    "hi": [
+     "Har (i, j) aur size: saari cells check.",
+     "Pehle fail size pe ruko."
+    ]
+   },
+   "oneLiner": {
+    "en": "Check every square.",
+    "hi": "Har square check."
+   },
+   "pseudo": "for i, j:\n    for size = 1..: if all ones: count++ else break\nreturn count",
+   "tc": {
+    "v": "O(n·m·L³)",
+    "why": {
+     "en": "L = min(n, m).",
+     "hi": "L = min(n, m)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counter.",
+     "hi": "Counter."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "har corner se badhao",
+     "steps": [
+      [
+       "START",
+       "every top-left"
+      ],
+      [
+       "GROW",
+       "size++ while all 1"
+      ],
+      [
+       "COUNT",
+       "add each size"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har corner se badhao",
+     "steps": [
+      [
+       "START",
+       "har top-left"
+      ],
+      [
+       "GROW",
+       "sab 1 tak size++"
+      ],
+      [
+       "COUNT",
+       "har size jodo"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "dp = largest square ending here",
+    "hi": "dp = yahan khatam sabse bada square"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "A square of side s with bottom-right (i, j) exists exactly when the cells up, left and up-left all end squares of side ≥ s−1. So dp[i][j] = 1 + min of those three (for a 1). It also counts the squares: sides 1..dp[i][j] all end here.",
+    "hi": "(i, j) bottom-right wala side s square tabhi jab up, left, up-left sab side ≥ s−1 khatam karein. To dp[i][j] = 1 + teeno ka min (1 cell ke liye). Ye count bhi deta: sides 1..dp[i][j] sab yahan khatam."
+   },
+   "algo": {
+    "en": [
+     "First row / column / zero cell: dp = matrix value.",
+     "Else dp = 1 + min(up, left, diagonal).",
+     "count += dp[i][j]."
+    ],
+    "hi": [
+     "Pehli row / column / zero cell: dp = matrix value.",
+     "Warna dp = 1 + min(up, left, diagonal).",
+     "count += dp[i][j]."
+    ]
+   },
+   "oneLiner": {
+    "en": "min of three neighbours + 1, then sum.",
+    "hi": "Teen padosiyon ka min + 1, phir sum."
+   },
+   "pseudo": "for i, j:\n    if i == 0 or j == 0 or a[i][j] == 0: dp[i][j] = a[i][j]\n    else: dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    count += dp[i][j]\nreturn count",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "dp (can reuse the matrix).",
+     "hi": "dp (matrix reuse ho sakta)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "yahan khatam sabse bada square",
+     "steps": [
+      [
+       "EDGE",
+       "first row/col or 0 → value"
+      ],
+      [
+       "MIN",
+       "1 + min(up, left, diag)"
+      ],
+      [
+       "SUM",
+       "count += dp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "yahan khatam sabse bada square",
+     "steps": [
+      [
+       "EDGE",
+       "pehli row/col ya 0 → value"
+      ],
+      [
+       "MIN",
+       "1 + min(up, left, diag)"
+      ],
+      [
+       "SUM",
+       "count += dp"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting only the largest square",
+    "hi": "Sirf sabse bada square"
+   },
+   "f": {
+    "en": "dp = s means s squares end here; sum all dp values.",
+    "hi": "dp = s matlab s squares yahan; saare dp jodo."
+   }
+  },
+  {
+   "m": {
+    "en": "max instead of min",
+    "hi": "min ki jagah max"
+   },
+   "f": {
+    "en": "The weakest neighbour limits the square.",
+    "hi": "Sabse kamzor padosi square limit karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "dp = side of the biggest square ending here.",
+   "1 + min(up, left, diag).",
+   "Answer = Σ dp."
+  ],
+  "hi": [
+   "dp = yahan khatam sabse bade square ki side.",
+   "1 + min(up, left, diag).",
+   "Answer = Σ dp."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[[0,1,1,1],[1,1,1,1],[0,1,1,1]]**.\n1. **What do we want?** The number of all-1 squares of every size.\n2. **Look at squares by their bottom-right corner.** A 2×2 ending at (1, 2) needs 1×1 squares at (0, 2), (1, 1), (0, 1) — i.e. the three neighbours.\n3. **In general the biggest square at a cell is 1 + the smallest of its three neighbours.** At (2, 3): 1 + min(2, 2, 2) = 3.\n4. **A biggest side of s means s squares end here** (sides 1..s) → add up all dp values = 15.\n5. **One pass, O(n·m).**",
+  "hi": "**[[0,1,1,1],[1,1,1,1],[0,1,1,1]]** lo.\n1. **Chahiye kya?** Har size ke all-1 squares ki ginti.\n2. **Squares ko bottom-right corner se dekho.** (1, 2) pe khatam 2×2 ko (0, 2), (1, 1), (0, 1) pe 1×1 chahiye — teen padosi.\n3. **General: cell pe sabse bada square = 1 + teen padosiyon ka minimum.** (2, 3): 1 + min(2, 2, 2) = 3.\n4. **Sabse badi side s = yahan s squares** (sides 1..s) → saare dp jodo = 15.\n5. **Ek pass, O(n·m).**"
+ }
+}

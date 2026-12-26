@@ -117,3 +117,30 @@ def tabRows(n, states, hdr, base, cell, root, fv=str, extra=lambda i: [], base_n
         s4.append(step(arrays=[arr(hdr, "state"), arr([fv(rows[i + 1][s]) for s in states], f"ahead (ind {i + 1})"), arr([fv(rows[i][s]) for s in states], f"cur (ind {i})", hl=list(range(len(states))))], vars={"ind": i}, check=f"ind {i}: cur = [{', '.join(fv(rows[i][s]) for s in states)}] → ahead = cur", en="Same formulas, dp[ind+1] → ahead.", hi="Wahi formulas, dp[ind+1] → ahead.", title=f"ind {i}"))
     s4.append(step(arrays=[arr([fv(rows[0][s]) for s in states], "cur", ok=[states.index(root)])], vars={"answer": rows[0][root]}, check=f"answer = cur[{hdr[states.index(root)]}] = {rows[0][root]}", final=True, en="Done with O(1) rows.", hi="O(1) rows me done."))
     return s3, s4
+
+
+def ibrd(dp, lo, hi, hl=(), ok=(), name="dp[i][j]", fv=str):
+    """interval table: rows i, cols j in lo..hi; dp dict {(i, j): v}"""
+    rows = [["i\\j"] + list(range(lo, hi + 1))]
+    for i in range(lo, hi + 1):
+        rows.append([str(i)] + [("" if j < i - 1 else ("·" if (i, j) not in dp else fv(dp[(i, j)]))) for j in range(lo, hi + 1)])
+    sh = lambda cs: [(i - lo + 1, j - lo + 1) for i, j in cs if lo <= i <= hi and lo <= j <= hi]
+    return board(rows, name, hl=sh(hl), ok=sh(ok))
+
+
+def itab(lo, hi, base, cell, fv=str, name="dp[i][j]", extra=lambda: [], jfrom=lambda i: i):
+    """Partition DP tabulation: i from hi down to lo, j from jfrom(i) to hi.
+    base(i, j) -> value or None; cell(i, j, dp) -> (v, deps, why)."""
+    dp = {}
+    s = []
+    for i in range(hi, lo - 1, -1):
+        for j in range(jfrom(i), hi + 1):
+            b = base(i, j)
+            if b is not None:
+                dp[(i, j)] = b; continue
+            v, deps, why = cell(i, j, dp)
+            dp[(i, j)] = v
+            s.append(gstep(extra() + [ibrd(dp, lo, hi, hl=[(i, j)], ok=deps, name=name, fv=fv)], vars={"i": i, "j": j}, check=f"dp[{i}][{j}] = {why}", en="Smaller ranges are already filled.", hi="Chhote ranges pehle se bhare.", title=f"({i},{j})"))
+    bd = {k: v for k, v in dp.items() if base(*k) is not None}
+    s.insert(0, gstep(extra() + [ibrd(bd, lo, hi, ok=list(bd), name=name, fv=fv)], check="base cells filled (" + ", ".join(f"dp[{i}][{j}]={fv(v)}" for (i, j), v in list(bd.items())[:6]) + (" …" if len(bd) > 6 else "") + ")", en="i goes from right to left, j from i to the right.", hi="i right se left, j i se right.", title="base"))
+    return s, dp

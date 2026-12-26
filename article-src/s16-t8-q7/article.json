@@ -1,0 +1,323 @@
+{
+ "title": "Partition Array for Maximum Sum",
+ "links": [
+  {
+   "name": "LeetCode 1043",
+   "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/"
+  }
+ ],
+ "problem": {
+  "en": "Split `arr` into contiguous parts of length at most `k`; every element of a part becomes that part's maximum. Return the largest possible sum.",
+  "hi": "`arr` ko max `k` length ke contiguous parts me todo; har part ke elements us part ke maximum ban jaate. Sabse bada sum."
+ },
+ "examples": [
+  {
+   "input": "arr = [1, 15, 7, 9, 2, 5, 10], k = 3",
+   "output": "84",
+   "explain": {
+    "en": "[15,15,15,9,10,10,10].",
+    "hi": "[15,15,15,9,10,10,10]."
+   }
+  },
+  {
+   "input": "arr = [1, 15, 7, 9], k = 2",
+   "output": "48",
+   "explain": {
+    "en": "[1,15] → 30, [7,9] → 18.",
+    "hi": "[1,15] → 30, [7,9] → 18."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n front partition again: first part = arr[i..j], j < i + k\n   value = (j - i + 1) · max(arr[i..j]) + f(j+1)\n f(i) = max over those j;  f(n) = 0\n keep the running max while j moves → O(k) per i\n```",
+  "hi": "```\n phir front partition: pehla part = arr[i..j], j < i + k\n   value = (j - i + 1) · max(arr[i..j]) + f(j+1)\n f(i) = un j ka max;  f(n) = 0\n j badhte hue running max rakho → har i pe O(k)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion (front partition)",
+    "hi": "Recursion (front partition)"
+   },
+   "short": {
+    "en": "Exponential",
+    "hi": "Exponential"
+   },
+   "intuition": {
+    "en": "Define **f(i) = best sum for arr[i..]**. Try every first-part length 1..k: length · max + f(j+1). Base: i == n → 0.",
+    "hi": "**f(i) = arr[i..] ka best sum** define. Pehle part ki har length 1..k: length · max + f(j+1). Base: i == n → 0."
+   },
+   "algo": {
+    "en": [
+     "Base i == n → 0.",
+     "for len 1..k: len·max + f(i+len)",
+     "Return the best."
+    ],
+    "hi": [
+     "Base i == n → 0.",
+     "len 1..k: len·max + f(i+len)",
+     "Best return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First part, then the rest.",
+    "hi": "Pehla part, phir baaki."
+   },
+   "pseudo": "f(i):\n    if i == n: return 0\n    best = -∞; mx = -∞\n    for j in i..min(n, i+k)-1:\n        mx = max(mx, arr[j])\n        best = max(best, (j-i+1)*mx + f(j+1))\n    return best",
+   "tc": {
+    "v": "Exponential",
+    "why": {
+     "en": "k branches per call.",
+     "hi": "Har call k branches."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "front partition",
+     "steps": [
+      [
+       "START",
+       "f(i) = best for suffix i.."
+      ],
+      [
+       "FIRST",
+       "len ≤ k: len·max"
+      ],
+      [
+       "REST",
+       "+ f(j + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "front partition",
+     "steps": [
+      [
+       "START",
+       "f(i) = suffix i.. ka best"
+      ],
+      [
+       "FIRST",
+       "len ≤ k: len·max"
+      ],
+      [
+       "REST",
+       "+ f(j + 1)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization",
+    "hi": "Memoization"
+   },
+   "short": {
+    "en": "O(n·k)",
+    "hi": "O(n·k)"
+   },
+   "intuition": {
+    "en": "Only n different starting points → a 1-D dp.",
+    "hi": "Sirf n starting points → 1-D dp."
+   },
+   "algo": {
+    "en": [
+     "dp[i] = −1.",
+     "Check / store dp[i]."
+    ],
+    "hi": [
+     "dp[i] = −1.",
+     "dp[i] check / store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cache each i.",
+    "hi": "Har i cache."
+   },
+   "pseudo": "same + dp[i] check / store",
+   "tc": {
+    "v": "O(n·k)",
+    "why": {
+     "en": "n states × k.",
+     "hi": "n states × k."
+    }
+   },
+   "sc": {
+    "v": "O(n) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "1-D cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[i][j] != −1 → return"
+      ],
+      [
+       "SOLVE",
+       "same k loop"
+      ],
+      [
+       "STORE",
+       "dp[i][j] = best"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "1-D cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[i][j] != −1 → return"
+      ],
+      [
+       "SOLVE",
+       "wahi k loop"
+      ],
+      [
+       "STORE",
+       "dp[i][j] = best"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation",
+    "hi": "Tabulation"
+   },
+   "short": {
+    "en": "O(n·k)",
+    "hi": "O(n·k)"
+   },
+   "intuition": {
+    "en": "dp[i] needs only dp[j+1] for j ≥ i, so fill i from n−1 down to 0.",
+    "hi": "dp[i] ko sirf j ≥ i ke dp[j+1] chahiye, to i n−1 se 0."
+   },
+   "algo": {
+    "en": [
+     "dp[n] = 0.",
+     "i from n−1 to 0: same loop with dp.",
+     "Answer from dp[0]."
+    ],
+    "hi": [
+     "dp[n] = 0.",
+     "i n−1 se 0: dp ke saath wahi loop.",
+     "dp[0] se answer."
+    ]
+   },
+   "oneLiner": {
+    "en": "Right to left.",
+    "hi": "Right se left."
+   },
+   "pseudo": "dp[n] = 0\nfor i in n-1..0: dp[i] = same loop with dp[j+1]\nreturn dp[0]",
+   "tc": {
+    "v": "O(n·k)",
+    "why": {
+     "en": "Loops.",
+     "hi": "Loops."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "right se left",
+     "steps": [
+      [
+       "BASE",
+       "dp[n] = 0"
+      ],
+      [
+       "ORDER",
+       "i = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "same j loop with dp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se left",
+     "steps": [
+      [
+       "BASE",
+       "dp[n] = 0"
+      ],
+      [
+       "ORDER",
+       "i = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "dp se wahi j loop"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Recomputing the max each time",
+    "hi": "Har baar max dobara"
+   },
+   "f": {
+    "en": "Keep a running max as j grows.",
+    "hi": "j badhte hue running max."
+   }
+  },
+  {
+   "m": {
+    "en": "Part longer than k / past the end",
+    "hi": "k se lamba / end ke paar"
+   },
+   "f": {
+    "en": "Loop j < min(n, i + k).",
+    "hi": "Loop j < min(n, i + k)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Front partition with length ≤ k.",
+   "len · max + rest.",
+   "O(n·k)."
+  ],
+  "hi": [
+   "Length ≤ k wala front partition.",
+   "len · max + baaki.",
+   "O(n·k)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 15, 7, 9], k = 2**.\n1. **What do we want?** The biggest sum after turning each part into copies of its max.\n2. **Decide the first part:** [1] (→ 1) or [1, 15] (→ 2·15 = 30).\n3. **After [1, 15], the rest [7, 9]:** [7][9] → 16 or [7, 9] → 18. So 30 + 18 = 48. After [1]: 1 + best of [15, 7, 9] = 1 + (30 + 9) = 40.\n4. **Best 48.** The sub-question is 'best sum of the suffix from i'.\n5. **n states × k choices → O(n·k).**",
+  "hi": "**[1, 15, 7, 9], k = 2** lo.\n1. **Chahiye kya?** Har part ko uske max ki copies banake sabse bada sum.\n2. **Pehla part decide:** [1] (→ 1) ya [1, 15] (→ 2·15 = 30).\n3. **[1, 15] ke baad [7, 9]:** [7][9] → 16 ya [7, 9] → 18. To 30 + 18 = 48. [1] ke baad: 1 + 39 = 40.\n4. **Best 48.** Sub-sawaal 'i se suffix ka best sum'.\n5. **n states × k choices → O(n·k).**"
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "title": "Palindrome Partitioning - II",
+ "links": [
+  {
+   "name": "LeetCode 132",
+   "url": "https://leetcode.com/problems/palindrome-partitioning-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Minimum cuts to split `s` so that every piece is a palindrome.",
+  "hi": "`s` ko kam se kam cuts me aise todo ki har piece palindrome ho."
+ },
+ "examples": [
+  {
+   "input": "s = \"aab\"",
+   "output": "1",
+   "explain": {
+    "en": "\"aa\" | \"b\".",
+    "hi": "\"aa\" | \"b\"."
+   }
+  },
+  {
+   "input": "s = \"abccbc\"",
+   "output": "2",
+   "explain": {
+    "en": "\"a\" | \"bccb\" | \"c\".",
+    "hi": "\"a\" | \"bccb\" | \"c\"."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n front partition: decide the FIRST palindrome piece s[i..j], then solve s[j+1..]\n f(i) = min over j with s[i..j] palindrome of  1 + f(j+1)\n f(n) = 0\n f counts PIECES → cuts = f(0) - 1\n```",
+  "hi": "```\n front partition: PEHLA palindrome piece s[i..j] decide, phir s[j+1..]\n f(i) = min (j jahan s[i..j] palindrome) of  1 + f(j+1)\n f(n) = 0\n f PIECES ginta → cuts = f(0) - 1\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion (front partition)",
+    "hi": "Recursion (front partition)"
+   },
+   "short": {
+    "en": "Exponential",
+    "hi": "Exponential"
+   },
+   "intuition": {
+    "en": "Define **f(i) = minimum palindrome pieces for s[i..]**. Try every j where s[i..j] is a palindrome as the first piece: 1 + f(j+1). Base: i == n → 0.",
+    "hi": "**f(i) = s[i..] ke minimum palindrome pieces** define. Har j jahan s[i..j] palindrome, pehla piece: 1 + f(j+1). Base: i == n → 0."
+   },
+   "algo": {
+    "en": [
+     "Base i == n → 0.",
+     "for palindromic s[i..j]: 1 + f(j+1)",
+     "Return the best."
+    ],
+    "hi": [
+     "Base i == n → 0.",
+     "palindromic s[i..j]: 1 + f(j+1)",
+     "Best return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First part, then the rest.",
+    "hi": "Pehla part, phir baaki."
+   },
+   "pseudo": "f(i):\n    if i == n: return 0\n    return min over j in i..n-1 with isPal(i, j) of 1 + f(j+1)\nanswer = f(0) - 1",
+   "tc": {
+    "v": "Exponential",
+    "why": {
+     "en": "Every way to cut.",
+     "hi": "Har tareeka."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "front partition",
+     "steps": [
+      [
+       "START",
+       "f(i) = best for suffix i.."
+      ],
+      [
+       "FIRST",
+       "palindrome s[i..j]: 1 + f(j+1)"
+      ],
+      [
+       "REST",
+       "+ f(j + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "front partition",
+     "steps": [
+      [
+       "START",
+       "f(i) = suffix i.. ka best"
+      ],
+      [
+       "FIRST",
+       "palindrome s[i..j]: 1 + f(j+1)"
+      ],
+      [
+       "REST",
+       "+ f(j + 1)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization",
+    "hi": "Memoization"
+   },
+   "short": {
+    "en": "O(n³)",
+    "hi": "O(n³)"
+   },
+   "intuition": {
+    "en": "Only n different starting points → a 1-D dp.",
+    "hi": "Sirf n starting points → 1-D dp."
+   },
+   "algo": {
+    "en": [
+     "dp[i] = −1.",
+     "Check / store dp[i]."
+    ],
+    "hi": [
+     "dp[i] = −1.",
+     "dp[i] check / store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cache each i.",
+    "hi": "Har i cache."
+   },
+   "pseudo": "same + dp[i] check / store",
+   "tc": {
+    "v": "O(n³)",
+    "why": {
+     "en": "n states × n ends × O(n) check.",
+     "hi": "n states × n ends × O(n) check."
+    }
+   },
+   "sc": {
+    "v": "O(n) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "1-D cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[i][j] != −1 → return"
+      ],
+      [
+       "SOLVE",
+       "same k loop"
+      ],
+      [
+       "STORE",
+       "dp[i][j] = best"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "1-D cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[i][j] != −1 → return"
+      ],
+      [
+       "SOLVE",
+       "wahi k loop"
+      ],
+      [
+       "STORE",
+       "dp[i][j] = best"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation",
+    "hi": "Tabulation"
+   },
+   "short": {
+    "en": "O(n³)",
+    "hi": "O(n³)"
+   },
+   "intuition": {
+    "en": "dp[i] needs only dp[j+1] for j ≥ i, so fill i from n−1 down to 0.",
+    "hi": "dp[i] ko sirf j ≥ i ke dp[j+1] chahiye, to i n−1 se 0."
+   },
+   "algo": {
+    "en": [
+     "dp[n] = 0.",
+     "i from n−1 to 0: same loop with dp.",
+     "Answer from dp[0]."
+    ],
+    "hi": [
+     "dp[n] = 0.",
+     "i n−1 se 0: dp ke saath wahi loop.",
+     "dp[0] se answer."
+    ]
+   },
+   "oneLiner": {
+    "en": "Right to left.",
+    "hi": "Right se left."
+   },
+   "pseudo": "dp[n] = 0\nfor i in n-1..0:\n    dp[i] = min over palindromic s[i..j] of 1 + dp[j+1]\nreturn dp[0] - 1",
+   "tc": {
+    "v": "O(n³)",
+    "why": {
+     "en": "Same (O(n²) with a precomputed palindrome table).",
+     "hi": "Wahi (palindrome table se O(n²))."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "right se left",
+     "steps": [
+      [
+       "BASE",
+       "dp[n] = 0"
+      ],
+      [
+       "ORDER",
+       "i = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "same j loop with dp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se left",
+     "steps": [
+      [
+       "BASE",
+       "dp[n] = 0"
+      ],
+      [
+       "ORDER",
+       "i = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "dp se wahi j loop"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Returning f(0)",
+    "hi": "f(0) return"
+   },
+   "f": {
+    "en": "f counts pieces; cuts = pieces − 1.",
+    "hi": "f pieces ginta; cuts = pieces − 1."
+   }
+  },
+  {
+   "m": {
+    "en": "Partitioning in the middle (MCM style)",
+    "hi": "Beech me todna (MCM style)"
+   },
+   "f": {
+    "en": "Works but O(n³) states; the front partition needs only O(n) states.",
+    "hi": "Chalta par O(n³) states; front partition sirf O(n)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Front partition: first palindrome, then the rest.",
+   "1-D dp.",
+   "Answer − 1."
+  ],
+  "hi": [
+   "Front partition: pehla palindrome, phir baaki.",
+   "1-D dp.",
+   "Answer − 1."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **\"aab\"**.\n1. **What do we want?** Fewest cuts so every piece is a palindrome.\n2. **Decide the first piece:** it must be a palindrome starting at index 0 — \"a\" or \"aa\" (\"aab\" isn't).\n3. **\"a\" first:** rest \"ab\" needs 2 pieces → 3 pieces. **\"aa\" first:** rest \"b\" needs 1 → 2 pieces.\n4. **min 2 pieces → 1 cut.** Each sub-question is 'best for the suffix starting at i'.\n5. **n states, each tries n ends.**",
+  "hi": "**\"aab\"** lo.\n1. **Chahiye kya?** Kam se kam cuts, har piece palindrome.\n2. **Pehla piece decide:** index 0 se shuru palindrome — \"a\" ya \"aa\" (\"aab\" nahi).\n3. **Pehle \"a\":** \"ab\" ko 2 pieces → 3. **Pehle \"aa\":** \"b\" ko 1 → 2 pieces.\n4. **min 2 pieces → 1 cut.** Har sub-sawaal 'i se shuru suffix ka best'.\n5. **n states, har ek n ends try.**"
+ }
+}
