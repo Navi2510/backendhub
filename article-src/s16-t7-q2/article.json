@@ -1,0 +1,161 @@
+{
+ "title": "Printing Longest Increasing Subsequence",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Printing+Longest+Increasing+Subsequence"
+  }
+ ],
+ "problem": {
+  "en": "Return one longest strictly increasing subsequence itself (any valid one).",
+  "hi": "Ek longest strictly increasing subsequence khud return karo (koi bhi valid)."
+ },
+ "examples": [
+  {
+   "input": "nums = [5, 4, 11, 1, 16, 8]",
+   "output": "[5, 11, 16]",
+   "explain": {
+    "en": "Length 3 (4, 11, 16 is also fine).",
+    "hi": "Length 3 (4, 11, 16 bhi theek)."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 2]",
+   "output": "[1, 2]",
+   "explain": {
+    "en": "Strict.",
+    "hi": "Strict."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n different DP: dp[i] = length of the LIS that ENDS at index i\n   dp[i] = 1 + max dp[prev]  over prev < i with nums[prev] < nums[i]\n remember WHICH prev gave it → parent[i]\n the LIS ends where dp is largest; follow parent back, reverse\n```",
+  "hi": "```\n alag DP: dp[i] = index i pe KHATAM LIS ki length\n   dp[i] = 1 + max dp[prev]  (prev < i, nums[prev] < nums[i])\n KAUN sa prev tha → parent[i]\n LIS wahan khatam jahan dp sabse bada; parent se peeche, reverse\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "dp[i] + parent array",
+    "hi": "dp[i] + parent array"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "dp[i] = longest increasing subsequence ending exactly at i. For each i look at all earlier smaller elements and extend the best one; store which one in parent[i]. The answer ends at the index with the largest dp; follow parent links back.",
+    "hi": "dp[i] = exactly i pe khatam LIS. Har i ke liye pehle ke chhote elements me best ko extend karo; kaun sa, parent[i] me. Answer sabse bade dp wale index pe khatam; parent se peeche chalo."
+   },
+   "algo": {
+    "en": [
+     "dp[i] = 1, parent[i] = i.",
+     "For prev < i with a[prev] < a[i] and 1 + dp[prev] > dp[i]: update dp and parent.",
+     "last = argmax dp.",
+     "Follow parent from last, then reverse."
+    ],
+    "hi": [
+     "dp[i] = 1, parent[i] = i.",
+     "prev < i, a[prev] < a[i], 1 + dp[prev] > dp[i]: dp aur parent update.",
+     "last = argmax dp.",
+     "last se parent follow, phir reverse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Length table + who-came-before table.",
+    "hi": "Length table + kaun-pehle table."
+   },
+   "pseudo": "for i in 0..n-1:\n    dp[i] = 1; parent[i] = i\n    for prev in 0..i-1:\n        if a[prev] < a[i] and 1 + dp[prev] > dp[i]:\n            dp[i] = 1 + dp[prev]; parent[i] = prev\nlast = argmax(dp)\nwalk parent from last, collect, reverse",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Double loop.",
+     "hi": "Double loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp + parent.",
+     "hi": "dp + parent."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "i pe khatam LIS + parent",
+     "steps": [
+      [
+       "DP",
+       "dp[i] = 1 + best dp[prev] (a[prev] < a[i])"
+      ],
+      [
+       "LINK",
+       "parent[i] = that prev"
+      ],
+      [
+       "TRACE",
+       "from argmax dp, follow parent, reverse"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "i pe khatam LIS + parent",
+     "steps": [
+      [
+       "DP",
+       "dp[i] = 1 + best dp[prev] (a[prev] < a[i])"
+      ],
+      [
+       "LINK",
+       "parent[i] = wo prev"
+      ],
+      [
+       "TRACE",
+       "argmax dp se parent follow, reverse"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using the (ind, prev) table",
+    "hi": "(ind, prev) table"
+   },
+   "f": {
+    "en": "It gives the length but no easy path; the 'ending at i' form makes tracing trivial.",
+    "hi": "Length deti par path mushkil; 'i pe khatam' form se trace aasaan."
+   }
+  },
+  {
+   "m": {
+    "en": "parent[i] initial value",
+    "hi": "parent[i] shuru"
+   },
+   "f": {
+    "en": "Set parent[i] = i so the walk knows where to stop.",
+    "hi": "parent[i] = i, taaki walk ko pata ho kahan rukna."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "dp[i] = LIS ending at i.",
+   "parent[i] = previous index.",
+   "Same pattern prints divisible subsets, chains, …"
+  ],
+  "hi": [
+   "dp[i] = i pe khatam LIS.",
+   "parent[i] = pichhla index.",
+   "Yahi pattern divisible subset, chains, … print karta."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[5, 4, 11, 1, 16, 8]**.\n1. **What do we want?** The elements of one longest increasing subsequence.\n2. **Ask for each index: 'what is the longest increasing run that ends here?'** 5 → 1, 4 → 1, 11 → 2 (after 5), 1 → 1, 16 → 3 (after 11), 8 → 2.\n3. **Also write down which index we extended** (16 came from 11, 11 from 5).\n4. **The longest ends at 16** → follow back 16 ← 11 ← 5 → [5, 11, 16].\n5. **O(n²) time, two arrays.**",
+  "hi": "**[5, 4, 11, 1, 16, 8]** lo.\n1. **Chahiye kya?** Ek longest increasing subsequence ke elements.\n2. **Har index se poochho: 'yahan khatam sabse lambi increasing run?'** 5 → 1, 4 → 1, 11 → 2 (5 ke baad), 1 → 1, 16 → 3 (11 ke baad), 8 → 2.\n3. **Kaun sa index extend kiya wo bhi likho** (16 ← 11, 11 ← 5).\n4. **Sabse lambi 16 pe khatam** → peeche 16 ← 11 ← 5 → [5, 11, 16].\n5. **O(n²) time, do arrays.**"
+ }
+}

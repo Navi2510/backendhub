@@ -1,0 +1,161 @@
+{
+ "title": "Longest Increasing Subsequence (binary search)",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Longest+Increasing+Subsequence"
+  }
+ ],
+ "problem": {
+  "en": "Same LIS length, in O(n log n).",
+  "hi": "Wahi LIS length, O(n log n) me."
+ },
+ "examples": [
+  {
+   "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+   "output": "4",
+   "explain": {
+    "en": "tails ends as [2, 3, 7, 18].",
+    "hi": "tails end me [2, 3, 7, 18]."
+   }
+  },
+  {
+   "input": "nums = [0, 1, 0, 3, 2, 3]",
+   "output": "4",
+   "explain": {
+    "en": "[0, 1, 2, 3].",
+    "hi": "[0, 1, 2, 3]."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n tails[k] = smallest possible LAST element of an increasing subsequence of length k+1\n (a smaller tail is never worse: more numbers can follow it)\n for each x:\n   x bigger than every tail → append (LIS grows by 1)\n   else replace the first tail >= x by x (lower_bound)\n tails stays sorted → binary search\n ⚠ tails itself is NOT an LIS, only its length is right\n```",
+  "hi": "```\n tails[k] = length k+1 wali increasing subsequence ka sabse chhota possible LAST element\n (chhota tail kabhi bura nahi: uske baad zyada numbers aa sakte)\n har x ke liye:\n   x saare tails se bada → append (LIS +1)\n   warna pehla tail >= x ko x se replace (lower_bound)\n tails sorted rehta → binary search\n ⚠ tails khud LIS NAHI, sirf length sahi\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Patience sorting (tails + lower bound)",
+    "hi": "Patience sorting (tails + lower bound)"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Keep, for every length, the smallest tail seen so far. A new number either extends the longest subsequence (append) or improves some tail (replace the first tail ≥ x). tails is always sorted, so the position comes from a binary search.",
+    "hi": "Har length ke liye ab tak ka sabse chhota tail rakho. Naya number ya to sabse lambi ko badhata (append) ya kisi tail ko chhota karta (pehla tail ≥ x replace). tails hamesha sorted, to position binary search se."
+   },
+   "algo": {
+    "en": [
+     "len = 0.",
+     "For each x: pos = lower_bound(tails[0..len), x).",
+     "tails[pos] = x; if pos == len: len++.",
+     "Return len."
+    ],
+    "hi": [
+     "len = 0.",
+     "Har x: pos = lower_bound(tails[0..len), x).",
+     "tails[pos] = x; pos == len ho to len++.",
+     "len return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Replace or append in a sorted tails array.",
+    "hi": "Sorted tails me replace ya append."
+   },
+   "pseudo": "len = 0\nfor x in nums:\n    pos = first index in tails[0..len) with tails[pos] >= x\n    tails[pos] = x\n    if pos == len: len++\nreturn len",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "n binary searches.",
+     "hi": "n binary searches."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "tails.",
+     "hi": "tails."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "tails + lower bound",
+     "steps": [
+      [
+       "FIND",
+       "pos = first tail ≥ x"
+      ],
+      [
+       "PUT",
+       "tails[pos] = x"
+      ],
+      [
+       "GROW",
+       "pos == len → len++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "tails + lower bound",
+     "steps": [
+      [
+       "FIND",
+       "pos = pehla tail ≥ x"
+      ],
+      [
+       "PUT",
+       "tails[pos] = x"
+      ],
+      [
+       "GROW",
+       "pos == len → len++"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Printing tails as the LIS",
+    "hi": "tails ko LIS print"
+   },
+   "f": {
+    "en": "Replacements mix elements from different subsequences; use the parent method to print.",
+    "hi": "Replacements alag subsequences ke elements mix karte; print ke liye parent method."
+   }
+  },
+  {
+   "m": {
+    "en": "upper_bound",
+    "hi": "upper_bound"
+   },
+   "f": {
+    "en": "For strictly increasing use lower_bound (first ≥ x); upper_bound would allow equal values.",
+    "hi": "Strictly increasing ke liye lower_bound (pehla ≥ x); upper_bound barabar allow kar dega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "tails[k] = smallest tail of length k+1.",
+   "Append or replace via lower_bound.",
+   "Length only, O(n log n)."
+  ],
+  "hi": [
+   "tails[k] = length k+1 ka sabse chhota tail.",
+   "lower_bound se append ya replace.",
+   "Sirf length, O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[10, 9, 2, 5, 3, 7, 101, 18]**.\n1. **What do we want?** Only the length of the LIS, faster than O(n²).\n2. **Of two subsequences with the same length, the one with the smaller last element is better** — anything that extends the bigger one also extends the smaller.\n3. **So keep only the best tail for each length.** 10 → [10]; 9 replaces 10; 2 replaces 9; 5 appends [2, 5]; 3 replaces 5; 7 appends; 101 appends; 18 replaces 101.\n4. **tails = [2, 3, 7, 18] → length 4.** tails stays sorted, so finding the spot is a binary search.\n5. **O(n log n).**",
+  "hi": "**[10, 9, 2, 5, 3, 7, 101, 18]** lo.\n1. **Chahiye kya?** Sirf LIS ki length, O(n²) se tez.\n2. **Same length ki do subsequences me chhote last element wali better** — jo bade ko badhata wo chhote ko bhi.\n3. **To har length ka sirf best tail rakho.** 10 → [10]; 9 ne 10 replace; 2 ne 9; 5 append [2, 5]; 3 ne 5 replace; 7 append; 101 append; 18 ne 101 replace.\n4. **tails = [2, 3, 7, 18] → length 4.** tails sorted, to jagah binary search se.\n5. **O(n log n).**"
+ }
+}

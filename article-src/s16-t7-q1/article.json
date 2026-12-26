@@ -1,0 +1,412 @@
+{
+ "title": "Longest Increasing Subsequence",
+ "links": [
+  {
+   "name": "LeetCode 300",
+   "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+  }
+ ],
+ "problem": {
+  "en": "Length of the longest **strictly increasing** subsequence of `nums`.",
+  "hi": "`nums` ka sabse lamba **strictly increasing** subsequence ki length."
+ },
+ "examples": [
+  {
+   "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+   "output": "4",
+   "explain": {
+    "en": "[2, 3, 7, 101].",
+    "hi": "[2, 3, 7, 101]."
+   }
+  },
+  {
+   "input": "nums = [3, 1, 2, 4]",
+   "output": "3",
+   "explain": {
+    "en": "[1, 2, 4].",
+    "hi": "[1, 2, 4]."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n pick / not-pick again, but 'can I pick nums[ind]?' depends on the LAST picked element\n state = (ind, prev)   prev = index of the last picked element (-1 = nothing yet)\n f(ind, prev) = max( f(ind+1, prev),                         skip\n                     1 + f(ind+1, ind)  if nums[ind] > nums[prev] )   take\n prev = -1 doesn't fit an array index → store it at column prev + 1\n```",
+  "hi": "```\n phir pick / not-pick, par 'kya nums[ind] le sakte?' LAST liye element pe depend\n state = (ind, prev)   prev = aakhri liye element ka index (-1 = abhi kuch nahi)\n f(ind, prev) = max( f(ind+1, prev),                         skip\n                     1 + f(ind+1, ind)  agar nums[ind] > nums[prev] )   take\n prev = -1 array index nahi → column prev + 1 pe rakho\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(ind, prev) = longest increasing subsequence from ind onwards when the last picked index is prev**. Skip nums[ind] → f(ind+1, prev); take it if it's bigger than nums[prev] (or nothing picked yet) → 1 + f(ind+1, ind). Max of the two. Base case: ind == n → 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(ind, prev) = ind se aage LIS jab aakhri liya index prev hai** define karo. nums[ind] skip → f(ind+1, prev); nums[prev] se bada ho (ya kuch na liya ho) to lo → 1 + f(ind+1, ind). Dono ka max. Base case: ind == n → 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "ind == n → 0.",
+     "len = f(ind+1, prev) (skip).",
+     "If prev == −1 or a[ind] > a[prev]: len = max(len, 1 + f(ind+1, ind)).",
+     "Return len; answer f(0, −1)."
+    ],
+    "hi": [
+     "ind == n → 0.",
+     "len = f(ind+1, prev) (skip).",
+     "prev == −1 ya a[ind] > a[prev]: len = max(len, 1 + f(ind+1, ind)).",
+     "len return; answer f(0, −1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(ind, prev):\n    if ind == n: return 0\n    len = f(ind+1, prev)                     # skip\n    if prev == -1 or a[ind] > a[prev]:\n        len = max(len, 1 + f(ind+1, ind))    # take\n    return len\nanswer = f(0, -1)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Pick / skip each element.",
+     "hi": "Har element pick / skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, prev)"
+      ],
+      [
+       "CHOICES",
+       "skip | take if a[ind] > a[prev]"
+      ],
+      [
+       "BASE",
+       "ind == n → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, prev)"
+      ],
+      [
+       "CHOICES",
+       "skip | take agar a[ind] > a[prev]"
+      ],
+      [
+       "BASE",
+       "ind == n → 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (n+1) (prev shifted by 1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (n+1), prev +1 shift) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[ind][prev+1] check / store",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n·(n+1) states.",
+     "hi": "n·(n+1) states."
+    }
+   },
+   "sc": {
+    "v": "O(n²) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (n+1) (prev shifted by 1) iteratively. Start from the base case, then go ind from n−1 down to 0, prev from ind−1 down to −1, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (n+1), prev +1 shift) loop se bharo. Base case se shuru, phir ind n−1 se 0, prev ind−1 se −1, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[n][*] = 0.",
+     "ind backwards, prev from ind−1 to −1, column prev+1.",
+     "Answer dp[0][0]."
+    ],
+    "hi": [
+     "dp[n][*] = 0.",
+     "ind peeche, prev ind−1 se −1, column prev+1.",
+     "Answer dp[0][0]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[n][*] = 0\nfor ind in n-1..0:\n    for prev in ind-1..-1:\n        len = dp[ind+1][prev+1]\n        if prev == -1 or a[ind] > a[prev]: len = max(len, 1 + dp[ind+1][ind+1])\n        dp[ind][prev+1] = len\nreturn dp[0][0]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind == n → 0"
+      ],
+      [
+       "ORDER",
+       "ind n−1 → 0, prev ind−1 → −1 (col prev+1)"
+      ],
+      [
+       "FILL",
+       "skip | take if a[ind] > a[prev]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind == n → 0"
+      ],
+      [
+       "ORDER",
+       "ind n−1 → 0, prev ind−1 → −1 (col prev+1)"
+      ],
+      [
+       "FILL",
+       "skip | take agar a[ind] > a[prev]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row ind only reads row ind+1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row ind sirf row ind+1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "next = zeros.",
+     "cur from next.",
+     "next = cur; answer next[0]."
+    ],
+    "hi": [
+     "next = zeros.",
+     "next se cur.",
+     "next = cur; answer next[0]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "next = zeros(n+1)\nfor ind in n-1..0:\n    cur[prev+1] = same formula using next\n    next = cur\nreturn next[0]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "next row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "next row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "prev = −1 as an index",
+    "hi": "prev = −1 index"
+   },
+   "f": {
+    "en": "Shift by one: column prev + 1.",
+    "hi": "Ek shift: column prev + 1."
+   }
+  },
+  {
+   "m": {
+    "en": "≥ instead of >",
+    "hi": "> ki jagah ≥"
+   },
+   "f": {
+    "en": "Strictly increasing means equal values can't both be taken.",
+    "hi": "Strictly increasing → barabar values dono nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "State (ind, prev).",
+   "Shift prev by 1.",
+   "O(n²); binary search version is O(n log n)."
+  ],
+  "hi": [
+   "State (ind, prev).",
+   "prev +1 shift.",
+   "O(n²); binary search version O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[3, 1, 2, 4]**.\n1. **What do we want?** The longest chain of picks where each is bigger than the previous pick.\n2. **Whether 2 can be picked depends only on the last pick** (1 → yes, 3 → no). So remember the last picked index.\n3. **Walk left to right with pick/skip:** skip 3, pick 1, pick 2, pick 4 → 3.\n4. **States (ind, prev) number n·(n+1)** — repeated calls like f(3, 2) get cached.\n5. **O(n²) with DP; O(n log n) with the binary-search idea (two problems later).**",
+  "hi": "**[3, 1, 2, 4]** lo.\n1. **Chahiye kya?** Sabse lambi chain jahan har pick pichhle pick se bada.\n2. **2 le sakte ya nahi, sirf aakhri pick pe depend** (1 → haan, 3 → nahi). To aakhri liya index yaad rakho.\n3. **Left se right pick/skip:** 3 skip, 1, 2, 4 pick → 3.\n4. **States (ind, prev) n·(n+1)** — f(3, 2) jaisi repeat calls cache.\n5. **DP se O(n²); binary-search idea se O(n log n) (do problem baad).**"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "title": "Number of Longest Increasing Subsequences",
+ "links": [
+  {
+   "name": "LeetCode 673",
+   "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/"
+  }
+ ],
+ "problem": {
+  "en": "Count how many longest strictly increasing subsequences there are.",
+  "hi": "Kitne longest strictly increasing subsequences hain, gino."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 3, 5, 4, 7]",
+   "output": "2",
+   "explain": {
+    "en": "[1, 3, 4, 7] and [1, 3, 5, 7].",
+    "hi": "[1, 3, 4, 7] aur [1, 3, 5, 7]."
+   }
+  },
+  {
+   "input": "nums = [2, 2, 2, 2, 2]",
+   "output": "5",
+   "explain": {
+    "en": "Each single element.",
+    "hi": "Har single element."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n dp[i]  = LIS length ending at i\n cnt[i] = how many LIS of that length end at i\n extending from prev (nums[prev] < nums[i]):\n   1 + dp[prev] > dp[i]  → new best: dp[i] = 1 + dp[prev], cnt[i] = cnt[prev]\n   1 + dp[prev] == dp[i] → another way: cnt[i] += cnt[prev]\n answer = sum of cnt[i] where dp[i] == max dp\n```",
+  "hi": "```\n dp[i]  = i pe khatam LIS length\n cnt[i] = us length ki kitni LIS i pe khatam\n prev se extend (nums[prev] < nums[i]):\n   1 + dp[prev] > dp[i]  → naya best: dp[i] = 1 + dp[prev], cnt[i] = cnt[prev]\n   1 + dp[prev] == dp[i] → aur ek raasta: cnt[i] += cnt[prev]\n answer = jahan dp[i] == max dp, un cnt[i] ka sum\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "dp + count arrays",
+    "hi": "dp + count arrays"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Alongside the LIS-ending-at-i length keep the number of ways to achieve it. A strictly longer extension resets the count to the predecessor's count; an equally long one adds it. Finally add the counts of all indices that reach the maximum length.",
+    "hi": "i pe khatam LIS length ke saath usko paane ke tareeke bhi rakho. Zyada lambi extension count ko predecessor ka count bana deti; barabar wali jod deti. End me max length wale saare indices ke counts jodo."
+   },
+   "algo": {
+    "en": [
+     "dp[i] = cnt[i] = 1.",
+     "For prev < i with a[prev] < a[i]: longer → copy count; equal → add count.",
+     "Sum cnt[i] where dp[i] = max."
+    ],
+    "hi": [
+     "dp[i] = cnt[i] = 1.",
+     "prev < i, a[prev] < a[i]: lamba → count copy; barabar → count jodo.",
+     "dp[i] = max wale cnt[i] ka sum."
+    ]
+   },
+   "oneLiner": {
+    "en": "Track the length and how many ways.",
+    "hi": "Length aur kitne tareeke dono rakho."
+   },
+   "pseudo": "for i: dp[i] = cnt[i] = 1\n    for prev < i with a[prev] < a[i]:\n        if 1 + dp[prev] > dp[i]: dp[i] = 1 + dp[prev]; cnt[i] = cnt[prev]\n        elif 1 + dp[prev] == dp[i]: cnt[i] += cnt[prev]\nreturn sum(cnt[i] for dp[i] == max(dp))",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Double loop.",
+     "hi": "Double loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two arrays.",
+     "hi": "Do arrays."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "length + ways",
+     "steps": [
+      [
+       "LONGER",
+       "copy cnt[prev]"
+      ],
+      [
+       "EQUAL",
+       "cnt[i] += cnt[prev]"
+      ],
+      [
+       "SUM",
+       "cnt where dp = max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "length + tareeke",
+     "steps": [
+      [
+       "LONGER",
+       "cnt[prev] copy"
+      ],
+      [
+       "EQUAL",
+       "cnt[i] += cnt[prev]"
+      ],
+      [
+       "SUM",
+       "dp = max wale cnt"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "cnt[i] = 1 on a new best",
+    "hi": "Naye best pe cnt[i] = 1"
+   },
+   "f": {
+    "en": "It must become cnt[prev]: every LIS ending at prev extends.",
+    "hi": "cnt[prev] hona chahiye: prev pe khatam har LIS extend hoti."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning cnt of the last index",
+    "hi": "Last index ka cnt"
+   },
+   "f": {
+    "en": "Longest subsequences can end at several indices; sum them.",
+    "hi": "Longest kai indices pe khatam ho sakti; sum karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "dp = length, cnt = ways.",
+   "Longer → copy, equal → add.",
+   "Sum over the max length."
+  ],
+  "hi": [
+   "dp = length, cnt = tareeke.",
+   "Lamba → copy, barabar → jodo.",
+   "Max length pe sum."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 3, 5, 4, 7]**.\n1. **What do we want?** How many different longest increasing subsequences exist.\n2. **For each index keep two things:** the longest length ending there and the number of ways to get it.\n3. **5 and 4 both end length-3 runs (1, 3, 5 / 1, 3, 4)**, 1 way each.\n4. **7 extends both with length 4:** the first sets cnt = 1, the second is equally long → cnt = 2.\n5. **Max length 4 ends only at 7 → answer 2.** O(n²).",
+  "hi": "**[1, 3, 5, 4, 7]** lo.\n1. **Chahiye kya?** Kitne alag longest increasing subsequences hain.\n2. **Har index pe do cheezein:** wahan khatam sabse lambi length aur usko paane ke tareeke.\n3. **5 aur 4 dono length-3 runs khatam karte (1, 3, 5 / 1, 3, 4)**, 1-1 tareeka.\n4. **7 dono ko length 4 tak badhata:** pehla cnt = 1, doosra barabar lamba → cnt = 2.\n5. **Max length 4 sirf 7 pe → answer 2.** O(n²)."
+ }
+}

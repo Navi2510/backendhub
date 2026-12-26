@@ -1,0 +1,159 @@
+{
+ "title": "Largest Divisible Subset",
+ "links": [
+  {
+   "name": "LeetCode 368",
+   "url": "https://leetcode.com/problems/largest-divisible-subset/"
+  }
+ ],
+ "problem": {
+  "en": "Distinct positive integers. Return the largest subset where every pair (a, b) has a % b == 0 or b % a == 0.",
+  "hi": "Distinct positive integers. Sabse bada subset jisme har pair (a, b) me a % b == 0 ya b % a == 0."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 2, 3]",
+   "output": "[1, 2]",
+   "explain": {
+    "en": "[1, 3] also valid.",
+    "hi": "[1, 3] bhi valid."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 4, 8]",
+   "output": "[1, 2, 4, 8]",
+   "explain": {
+    "en": "Each divides the next.",
+    "hi": "Har ek agle ko divide."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n sort first → in a valid subset each element divides the next one\n (if a | b and b | c then a | c, so checking neighbours is enough)\n → it's 'Print LIS' with the condition nums[i] % nums[prev] == 0\n```",
+  "hi": "```\n pehle sort → valid subset me har element agle ko divide karta\n (a | b aur b | c to a | c, isliye padosi check kaafi)\n → 'Print LIS' hi hai, condition nums[i] % nums[prev] == 0\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Sort + LIS-style dp + parent",
+    "hi": "Sort + LIS jaisa dp + parent"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "After sorting, a divisible subset is a chain where each element divides the next (divisibility is transitive). So run the print-LIS DP with the condition nums[i] % nums[prev] == 0 and trace parents.",
+    "hi": "Sort ke baad divisible subset ek chain hai jahan har element agle ko divide karta (divisibility transitive). To print-LIS DP chalao, condition nums[i] % nums[prev] == 0, parents trace."
+   },
+   "algo": {
+    "en": [
+     "Sort nums.",
+     "dp[i] = 1 + max dp[prev] with nums[i] % nums[prev] == 0; store parent.",
+     "Trace from argmax dp."
+    ],
+    "hi": [
+     "nums sort.",
+     "dp[i] = 1 + max dp[prev] jahan nums[i] % nums[prev] == 0; parent store.",
+     "argmax dp se trace."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort, then LIS with 'divides' instead of '<'.",
+    "hi": "Sort, phir '<' ki jagah 'divides' wala LIS."
+   },
+   "pseudo": "sort(nums)\nfor i: dp[i] = 1; parent[i] = i\n    for prev < i: if nums[i] % nums[prev] == 0 and 1 + dp[prev] > dp[i]: update\nlast = argmax dp; walk parents; reverse",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Sort O(n log n) + double loop.",
+     "hi": "Sort O(n log n) + double loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp + parent.",
+     "hi": "dp + parent."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort + divides wala LIS",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + best dp[prev] (a[i] % a[prev] == 0)"
+      ],
+      [
+       "TRACE",
+       "parent links back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort + divides wala LIS",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + best dp[prev] (a[i] % a[prev] == 0)"
+      ],
+      [
+       "TRACE",
+       "parent se peeche"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Skipping the sort",
+    "hi": "Sort skip"
+   },
+   "f": {
+    "en": "Without sorting, 'divides the previous' is not enough to guarantee every pair works.",
+    "hi": "Sort ke bina 'pichhle ko divide' se har pair guarantee nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Checking all pairs in the subset",
+    "hi": "Subset ke saare pairs check"
+   },
+   "f": {
+    "en": "Not needed after sorting: transitivity covers it.",
+    "hi": "Sort ke baad zaroori nahi: transitivity."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort → chain of divisors.",
+   "Print-LIS with %.",
+   "Transitivity makes neighbour checks enough."
+  ],
+  "hi": [
+   "Sort → divisors ki chain.",
+   "% wala print-LIS.",
+   "Transitivity se padosi check kaafi."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 16, 7, 8, 4]**, sorted **[1, 4, 7, 8, 16]**.\n1. **What do we want?** The biggest group where every pair divides one way.\n2. **In sorted order such a group is a chain:** each element divides the next (1 | 4 | 8 | 16).\n3. **Check:** if a | b and b | c then a | c, so neighbours are enough — exactly the LIS shape with '|' instead of '<'.\n4. **dp:** 1 → 1, 4 → 2, 7 → 2, 8 → 3, 16 → 4. Trace 16 ← 8 ← 4 ← 1.\n5. **O(n²).**",
+  "hi": "**[1, 16, 7, 8, 4]** lo, sorted **[1, 4, 7, 8, 16]**.\n1. **Chahiye kya?** Sabse bada group jahan har pair ek taraf divide.\n2. **Sorted order me aisa group chain hai:** har element agle ko divide (1 | 4 | 8 | 16).\n3. **Check:** a | b aur b | c to a | c, to padosi kaafi — LIS ka shape, '<' ki jagah '|'.\n4. **dp:** 1 → 1, 4 → 2, 7 → 2, 8 → 3, 16 → 4. Trace 16 ← 8 ← 4 ← 1.\n5. **O(n²).**"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "title": "Longest Bitonic Subsequence",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Longest+Bitonic+subsequence"
+  }
+ ],
+ "problem": {
+  "en": "A bitonic subsequence first strictly increases, then strictly decreases. Return the longest one's length. (Striver's version: a purely increasing or purely decreasing run also counts. GFG's newer statement requires both parts and returns 0 otherwise.)",
+  "hi": "Bitonic subsequence pehle strictly badhta, phir strictly ghatta. Sabse lambe ki length. (Striver version: sirf badhta ya sirf ghatta bhi chalega. GFG ka naya statement dono parts maangta, warna 0.)"
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 11, 2, 10, 4, 5, 2, 1]",
+   "output": "6",
+   "explain": {
+    "en": "[1, 2, 10, 4, 2, 1].",
+    "hi": "[1, 2, 10, 4, 2, 1]."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 5, 3, 2]",
+   "output": "5",
+   "explain": {
+    "en": "Whole array.",
+    "hi": "Poora array."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n choose the PEAK i\n left part: longest increasing subsequence ENDING at i   → inc[i]  (LIS from the left)\n right part: longest decreasing subsequence STARTING at i → dec[i]  (LIS from the right)\n length through i = inc[i] + dec[i] - 1   (peak counted twice)\n answer = max over i\n```",
+  "hi": "```\n PEAK i chuno\n left part: i pe KHATAM longest increasing    → inc[i]  (left se LIS)\n right part: i se SHURU longest decreasing    → dec[i]  (right se LIS)\n i se guzarne wali length = inc[i] + dec[i] - 1   (peak do baar)\n answer = sab i ka max\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "LIS from both sides",
+    "hi": "Dono taraf se LIS"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix the peak. The increasing part ending at the peak is an LIS-ending-at-i (left to right); the decreasing part starting at the peak is the same thing computed right to left. Add them and subtract the peak counted twice.",
+    "hi": "Peak fix karo. Peak pe khatam increasing part = i pe khatam LIS (left se); peak se shuru decreasing part = wahi right se. Jodo, peak ek baar ghatao."
+   },
+   "algo": {
+    "en": [
+     "inc[i] = 1 + max inc[prev] (prev < i, a[prev] < a[i]).",
+     "dec[i] = 1 + max dec[next] (next > i, a[next] < a[i]).",
+     "answer = max(inc[i] + dec[i] − 1)."
+    ],
+    "hi": [
+     "inc[i] = 1 + max inc[prev] (prev < i, a[prev] < a[i]).",
+     "dec[i] = 1 + max dec[next] (next > i, a[next] < a[i]).",
+     "answer = max(inc[i] + dec[i] − 1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "inc from the left + dec from the right − 1.",
+    "hi": "Left se inc + right se dec − 1."
+   },
+   "pseudo": "inc[i] = LIS ending at i (left → right)\ndec[i] = LIS ending at i scanning right → left\nreturn max(inc[i] + dec[i] - 1)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Two LIS passes.",
+     "hi": "Do LIS passes."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two arrays.",
+     "hi": "Do arrays."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "peak pe dono taraf LIS",
+     "steps": [
+      [
+       "LEFT",
+       "inc[i]: LIS ending at i"
+      ],
+      [
+       "RIGHT",
+       "dec[i]: decreasing from i"
+      ],
+      [
+       "JOIN",
+       "max inc + dec − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "peak pe dono taraf LIS",
+     "steps": [
+      [
+       "LEFT",
+       "inc[i]: i pe khatam LIS"
+      ],
+      [
+       "RIGHT",
+       "dec[i]: i se decreasing"
+      ],
+      [
+       "JOIN",
+       "max inc + dec − 1"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not subtracting 1",
+    "hi": "1 nahi ghatana"
+   },
+   "f": {
+    "en": "The peak belongs to both parts.",
+    "hi": "Peak dono parts me."
+   }
+  },
+  {
+   "m": {
+    "en": "GFG's strict version",
+    "hi": "GFG ka strict version"
+   },
+   "f": {
+    "en": "If both parts must be non-empty, only use peaks with inc[i] > 1 and dec[i] > 1 (else 0).",
+    "hi": "Dono parts zaroori ho to sirf inc[i] > 1 aur dec[i] > 1 wale peaks (warna 0)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Peak i.",
+   "inc[i] + dec[i] − 1.",
+   "Two LIS passes."
+  ],
+  "hi": [
+   "Peak i.",
+   "inc[i] + dec[i] − 1.",
+   "Do LIS passes."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 11, 2, 10, 4, 5, 2, 1]**.\n1. **What do we want?** The longest up-then-down subsequence.\n2. **Every such subsequence has a highest point (peak).** Fix it at 10 (index 3).\n3. **Best climb ending at 10:** 1, 2, 10 → 3. **Best descent starting at 10:** 10, 4, 2, 1 (or 10, 5, 2, 1) → 4.\n4. **Through 10: 3 + 4 − 1 = 6.** Doing this for every peak and taking the max gives 6.\n5. **Two LIS passes, O(n²).**",
+  "hi": "**[1, 11, 2, 10, 4, 5, 2, 1]** lo.\n1. **Chahiye kya?** Sabse lamba upar-phir-neeche subsequence.\n2. **Har aise subsequence ka ek sabse uncha point (peak).** 10 (index 3) pe fix.\n3. **10 pe khatam best chadhai:** 1, 2, 10 → 3. **10 se shuru best utraai:** 10, 4, 2, 1 → 4.\n4. **10 se: 3 + 4 − 1 = 6.** Har peak ke liye karke max = 6.\n5. **Do LIS passes, O(n²).**"
+ }
+}

@@ -425,7 +425,14 @@
   "s16-t6-q3",
   "s16-t6-q4",
   "s16-t6-q5",
-  "s16-t6-q6"
+  "s16-t6-q6",
+  "s16-t7-q1",
+  "s16-t7-q2",
+  "s16-t7-q3",
+  "s16-t7-q4",
+  "s16-t7-q5",
+  "s16-t7-q6",
+  "s16-t7-q7"
  ],
  "titles": {
   "java-s1-t1-q2": "Stack and Heap: where an object lives",
@@ -853,6 +860,13 @@
   "s16-t6-q3": "Buy and Sell Stocks III",
   "s16-t6-q4": "Buy and Sell Stocks IV",
   "s16-t6-q5": "Buy and Sell Stocks With Cooldown",
-  "s16-t6-q6": "Buy and Sell Stocks With Transaction Fee"
+  "s16-t6-q6": "Buy and Sell Stocks With Transaction Fee",
+  "s16-t7-q1": "Longest Increasing Subsequence",
+  "s16-t7-q2": "Printing Longest Increasing Subsequence",
+  "s16-t7-q3": "Longest Increasing Subsequence (binary search)",
+  "s16-t7-q4": "Largest Divisible Subset",
+  "s16-t7-q5": "Longest String Chain",
+  "s16-t7-q6": "Longest Bitonic Subsequence",
+  "s16-t7-q7": "Number of Longest Increasing Subsequences"
  }
 }

@@ -1,0 +1,32 @@
+class Solution {
+public:
+    int findNumberOfLIS(vector<int>& nums) {
+        int n = (int)nums.size();
+        vector<int> dp(n, 0);
+        vector<int> cnt(n, 0);
+        int maxi = 0;
+
+        // Step 1: dp[i] = i pe khatam LIS length, cnt[i] = aisi kitni
+        for (int i = 0; i < n; i++) {
+            dp[i] = 1;
+            cnt[i] = 1;
+            for (int prev = 0; prev < i; prev++) {
+                if (nums[prev] < nums[i]) {
+                    if (1 + dp[prev] > dp[i]) {   // nayi lambi length → count inherit
+                        dp[i] = 1 + dp[prev];
+                        cnt[i] = cnt[prev];
+                    } else if (1 + dp[prev] == dp[i]) {   // same length ka aur raasta → count jodo
+                        cnt[i] += cnt[prev];
+                    }
+                }
+            }
+            maxi = max(maxi, dp[i]);
+        }
+
+        // Step 2: jin i pe dp == maxi, unke counts ka sum
+        int total = 0;
+        for (int i = 0; i < n; i++)
+            if (dp[i] == maxi) total += cnt[i];
+        return total;
+    }
+};

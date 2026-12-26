@@ -88,7 +88,7 @@ def rtbl(dp, n, states, hdr, fv=str, hl=(), ok=(), name="dp[ind][state]"):
     return board(rows, name, hl=sh(hl), ok=sh(ok))
 
 
-def tabRows(n, states, hdr, base, cell, root, fv=str, extra=lambda i: []):
+def tabRows(n, states, hdr, base, cell, root, fv=str, extra=lambda i: [], base_note=None):
     """Rows ind = n..0 (filled from n−1 down to 0), columns = states.
     base(ind, s) -> value or None; cell(ind, s, get) -> (v, deps[(ind2, s2)], why)."""
     dp = {}
@@ -97,7 +97,7 @@ def tabRows(n, states, hdr, base, cell, root, fv=str, extra=lambda i: []):
         for s in states:
             b = base(i, s)
             if b is not None: dp[(i, s)] = b; bs.append((i, s))
-    s3 = [gstep(extra(n) + [rtbl(dp, n, states, hdr, fv, ok=bs)], check="base cells: ind = n (no days left)" + (" and cap = 0" if any(i < n for i, _ in bs) else "") + " → 0", en="Fill from the last day backwards.", hi="Aakhri din se peeche ki taraf bharo.", title="base")]
+    s3 = [gstep(extra(n) + [rtbl(dp, n, states, hdr, fv, ok=bs)], check=base_note or ("base cells: ind = n (no days left)" + (" and cap = 0" if any(i < n for i, _ in bs) else "") + " → 0"), en="Fill from the last day backwards.", hi="Aakhri din se peeche ki taraf bharo.", title="base")]
     get = lambda i, s: dp[(i, s)]
     for i in range(n - 1, -1, -1):
         for s in states:

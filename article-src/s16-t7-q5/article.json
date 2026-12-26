@@ -1,0 +1,159 @@
+{
+ "title": "Longest String Chain",
+ "links": [
+  {
+   "name": "LeetCode 1048",
+   "url": "https://leetcode.com/problems/longest-string-chain/"
+  }
+ ],
+ "problem": {
+  "en": "`a` is a predecessor of `b` if inserting exactly one character into `a` gives `b`. Return the length of the longest chain w1 → w2 → … where each is a predecessor of the next.",
+  "hi": "`a`, `b` ka predecessor agar `a` me exactly ek char daalne se `b` bane. Sabse lambi chain w1 → w2 → … ki length."
+ },
+ "examples": [
+  {
+   "input": "words = [\"a\",\"b\",\"ba\",\"bca\",\"bda\",\"bdca\"]",
+   "output": "4",
+   "explain": {
+    "en": "a → ba → bda → bdca.",
+    "hi": "a → ba → bda → bdca."
+   }
+  },
+  {
+   "input": "words = [\"abcd\",\"dbqca\"]",
+   "output": "1",
+   "explain": {
+    "en": "No link.",
+    "hi": "Koi link nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a chain only goes from shorter to longer words (+1 char each)\n sort by length → it becomes an LIS over the sorted list\n condition: isPred(words[prev], words[i])  — two pointers, allow exactly one extra char\n```",
+  "hi": "```\n chain chhote se lambe words ki taraf (+1 char har baar)\n length se sort → sorted list pe LIS\n condition: isPred(words[prev], words[i])  — two pointers, exactly ek extra char\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Sort by length + LIS dp",
+    "hi": "Length se sort + LIS dp"
+   },
+   "short": {
+    "en": "O(n²·L)",
+    "hi": "O(n²·L)"
+   },
+   "intuition": {
+    "en": "Sort by length so every possible predecessor comes earlier. dp[i] = longest chain ending at word i = 1 + max dp[prev] over predecessors prev. The predecessor test walks both words with two pointers, letting exactly one character of the longer word be skipped.",
+    "hi": "Length se sort taaki har predecessor pehle aaye. dp[i] = word i pe khatam chain = 1 + predecessors ka max dp. Predecessor test do pointers se, lambe word ka exactly ek char skip."
+   },
+   "algo": {
+    "en": [
+     "Sort by length.",
+     "dp[i] = 1 + max dp[prev] where isPred(prev, i).",
+     "Return max dp."
+    ],
+    "hi": [
+     "Length se sort.",
+     "dp[i] = 1 + max dp[prev] jahan isPred(prev, i).",
+     "max dp return."
+    ]
+   },
+   "oneLiner": {
+    "en": "LIS where 'smaller' means 'one char shorter and contained'.",
+    "hi": "LIS jahan 'chhota' = 'ek char chhota aur andar'."
+   },
+   "pseudo": "sort words by length\nfor i: dp[i] = 1\n    for prev < i: if isPred(words[prev], words[i]): dp[i] = max(dp[i], 1 + dp[prev])\nreturn max(dp)\n\nisPred(a, b): len(b) == len(a)+1, two pointers, skip one char of b",
+   "tc": {
+    "v": "O(n²·L)",
+    "why": {
+     "en": "Pairs × word length.",
+     "hi": "Pairs × word length."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp.",
+     "hi": "dp."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "length sort + LIS",
+     "steps": [
+      [
+       "SORT",
+       "by length"
+      ],
+      [
+       "TEST",
+       "isPred: one extra char"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + max dp[pred]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "length sort + LIS",
+     "steps": [
+      [
+       "SORT",
+       "length se"
+      ],
+      [
+       "TEST",
+       "isPred: ek extra char"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + max dp[pred]"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting to sort",
+    "hi": "Sort bhoolna"
+   },
+   "f": {
+    "en": "A predecessor could appear later in the input.",
+    "hi": "Predecessor input me baad me ho sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "isPred with only length check",
+    "hi": "Sirf length check"
+   },
+   "f": {
+    "en": "\"ab\" and \"cde\" differ by one in length but aren't related; compare characters.",
+    "hi": "\"ab\", \"cde\" length me 1 ka farak par related nahi; chars compare karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort by length.",
+   "LIS with the predecessor test.",
+   "A hash-map version (remove one char) is O(n·L²)."
+  ],
+  "hi": [
+   "Length se sort.",
+   "Predecessor test wala LIS.",
+   "Hash-map version (ek char hatao) O(n·L²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[\"a\", \"b\", \"ba\", \"bca\", \"bda\", \"bdca\"]**.\n1. **What do we want?** The longest ladder where each word adds exactly one letter to the previous.\n2. **A ladder always goes to longer words**, so sorting by length puts every possible previous word before the current one.\n3. **For each word, look back at words one letter shorter that fit inside it:** \"ba\" ← \"a\"/\"b\"; \"bda\" ← \"ba\"; \"bdca\" ← \"bca\"/\"bda\".\n4. **dp:** 1, 1, 2, 3, 3, 4 → answer 4.\n5. **It's LIS with a different 'comes before' test.**",
+  "hi": "**[\"a\", \"b\", \"ba\", \"bca\", \"bda\", \"bdca\"]** lo.\n1. **Chahiye kya?** Sabse lambi seedhi jahan har word pichhle me exactly ek letter jodta.\n2. **Seedhi hamesha lambe words ki taraf**, to length se sort karne pe har possible pichhla word pehle aa jaata.\n3. **Har word ke liye ek letter chhote, andar fit hone wale words dekho:** \"ba\" ← \"a\"/\"b\"; \"bda\" ← \"ba\"; \"bdca\" ← \"bca\"/\"bda\".\n4. **dp:** 1, 1, 2, 3, 3, 4 → answer 4.\n5. **LIS hi hai, bas 'pehle aata' ka test alag.**"
+ }
+}
