@@ -21,6 +21,8 @@ Questions that have an article show a **📖 Article** pill. An article opens at
 - gotchas table and key points
 - English / Hinglish toggle and Java / C++ toggle (remembered)
 
+Colours: blue + light by default. The buttons in the top bar and in articles switch blue/orange and light/dark (`data-color`, `data-theme` on `<html>`, remembered per browser).
+
 Question ids: `s<step>-t<sub-topic>-q<question>`, the same ids used for progress.
 
 ### Adding an article

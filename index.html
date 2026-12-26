@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{var t=localStorage.getItem('a2z-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){d.theme='light';d.color='blue';try{if(localStorage.getItem('a2z-theme')==='dark')d.theme='dark';if(localStorage.getItem('a2z-color')==='orange')d.color='orange'}catch(e){}})(document.documentElement.dataset)</script>
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -19,16 +19,15 @@
   --gfg:#2f8d46;--lc:#b35f00;--track:#e2e8f3;
   --display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1424;--surface:#141d31;--surface2:#172644;--ink:#e8eefb;--muted:#9fadc8;--line:#27344f;
-  --head:#0a1020;--headInk:#e8eefb;--accent:#3b74f0;--accentInk:#8fb3ff;--done:#3ccf7c;--doneBg:#12291d;
-  --nav:#141d31;--hero:#13244a;--heroInk:#fff;--heroSoft:#c9d8f7;--heroLine:#5a75ad;--sel:#2b509f;--onAccent:#fff;--codeOn:#1d3c80;
-  --gfg:#4cc36b;--lc:#ffa53a;--track:#24314d;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d1424;--surface:#141d31;--surface2:#172644;--ink:#e8eefb;--muted:#9fadc8;--line:#27344f;
   --head:#0a1020;--headInk:#e8eefb;--accent:#3b74f0;--accentInk:#8fb3ff;--done:#3ccf7c;--doneBg:#12291d;
   --nav:#141d31;--hero:#13244a;--heroInk:#fff;--heroSoft:#c9d8f7;--heroLine:#5a75ad;--sel:#2b509f;--onAccent:#fff;--codeOn:#1d3c80;
   --gfg:#4cc36b;--lc:#ffa53a;--track:#24314d;color-scheme:dark}
+:root[data-color="orange"]{
+  --bg:#fbf8f5;--surface:#fff;--surface2:#fff1e4;--ink:#2a1a10;--muted:#6f6058;--line:#eee3d9;--head:#1f2a3d;--accent:#f26a0f;--accentInk:#b84a00;--nav:#fff;--hero:#ffe3cb;--heroInk:#2a1a10;--heroSoft:#5c4334;--heroLine:#c08f6c;--sel:#3d2415;--onAccent:#1a0d02;--codeOn:#6b3410;--track:#efe7e0}
+:root[data-color="orange"][data-theme="dark"]{
+  --bg:#12100e;--surface:#1c1815;--surface2:#2b2018;--ink:#f1ebe6;--muted:#aea299;--line:#352d27;--head:#0b0f17;--accent:#ff7a1f;--accentInk:#ff9a52;--nav:#1c1815;--hero:#2a1c13;--heroInk:#fff;--heroSoft:#e3d3c7;--heroLine:#8a6a55;--sel:#ff7a1f;--onAccent:#1a0d02;--codeOn:#6b3410;--track:#332b26}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
 .wrap{max-width:880px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
 header h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,36px);margin:0;color:var(--accent);letter-spacing:-.01em;text-wrap:balance}
@@ -100,7 +99,13 @@ header p{margin:4px 0 0;color:var(--muted)}
 .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body[data-mod=home] :is(.big,.pct,.revchip,.bar,#pend,#revf,#exp,#col){display:none}
 .navin{max-width:1120px}
-#acct{margin-left:auto;background:none;border:1px solid var(--line);border-radius:7px;color:inherit;font:600 14px var(--body);padding:8px 14px;cursor:pointer}
+.navr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tg{display:inline-flex;align-items:center;gap:7px;min-height:36px;background:none;border:1px solid var(--line);border-radius:7px;color:inherit;font:600 14px var(--body);padding:0 12px;cursor:pointer}
+.tg:hover{border-color:var(--accent)}.tg i{width:14px;height:14px;border-radius:50%}
+.tg:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.artbar .tg{border-color:rgba(255,255,255,.3);padding:0 10px}.artbar .tg span{display:none}
+@media (max-width:640px){.navr{gap:6px}.tg{padding:0 10px}.tg span{display:none}}
+#acct{background:none;border:1px solid var(--line);border-radius:7px;color:inherit;font:600 14px var(--body);padding:8px 14px;cursor:pointer}
 #acct:hover{border-color:var(--accent)}
 /* Home */
 #hero{display:none;background:var(--hero);color:var(--heroInk)}
@@ -213,24 +218,18 @@ body[data-mod=home] .auth:has(#logout) button{background:none;border-color:var(-
 .mem p{margin:4px 0;padding:4px 7px;border-radius:5px;background:var(--surface2);overflow-wrap:anywhere}
 .mem i{font-style:normal;color:var(--accentInk)}
 
-/* DSA sheet and DSA articles keep their original orange look */
-body[data-mod=dsa] .wrap,#art[data-look=dsa]{
+/* In orange, the DSA sheet and DSA articles use their original colours */
+:root[data-color="orange"] body[data-mod=dsa] .wrap,:root[data-color="orange"] #art[data-look=dsa]{
   --bg:#f5f6f9;--surface:#ffffff;--surface2:#fff4ea;--ink:#1b2233;--muted:#667085;--line:#e3e6ee;
   --head:#1f2a3d;--headInk:#ffffff;--accent:#f26a0f;--accentInk:#b84a00;--done:#1f9d55;--doneBg:#eaf7ef;
   --gfg:#2f8d46;--lc:#e07b00;--track:#e6e9f0;
   color:var(--ink)}
-body[data-mod=dsa]{background:#f5f6f9}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-mod=dsa] .wrap,:root:not([data-theme="light"]) #art[data-look=dsa]{
+:root[data-color="orange"] body[data-mod=dsa]{background:#f5f6f9}
+:root[data-color="orange"][data-theme="dark"] body[data-mod=dsa] .wrap,:root[data-color="orange"][data-theme="dark"] #art[data-look=dsa]{
   --bg:#10141d;--surface:#171c27;--surface2:#231c16;--ink:#e8ebf2;--muted:#9aa3b5;--line:#283042;
   --head:#0b0f17;--headInk:#e8ebf2;--accent:#ff7a1f;--accentInk:#ff9a52;--done:#3ccf7c;--doneBg:#12291d;
   --gfg:#4cc36b;--lc:#ffa53a;--track:#252c3b;color-scheme:dark}
-:root:not([data-theme="light"]) body[data-mod=dsa]{background:#10141d}}
-:root[data-theme="dark"] body[data-mod=dsa] .wrap,:root[data-theme="dark"] #art[data-look=dsa]{
-  --bg:#10141d;--surface:#171c27;--surface2:#231c16;--ink:#e8ebf2;--muted:#9aa3b5;--line:#283042;
-  --head:#0b0f17;--headInk:#e8ebf2;--accent:#ff7a1f;--accentInk:#ff9a52;--done:#3ccf7c;--doneBg:#12291d;
-  --gfg:#4cc36b;--lc:#ffa53a;--track:#252c3b;color-scheme:dark}
-:root[data-theme="dark"] body[data-mod=dsa]{background:#10141d}
-
+:root[data-color="orange"][data-theme="dark"] body[data-mod=dsa]{background:#10141d}
 /* ===== Article viewer ===== */
 .q a.art-ic{display:flex;justify-content:center;padding:4px;color:var(--accent)}.q a.art-ic:hover{opacity:.75}
 .artpill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accentInk)!important;font-size:11px!important;font-weight:600;text-decoration:none!important;white-space:nowrap;vertical-align:1px}
@@ -246,7 +245,6 @@ body[data-mod=dsa]{background:#f5f6f9}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
 .artin{max-width:920px;margin:28px auto 72px;padding:36px 44px 56px;font-size:15.5px;line-height:1.65;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06)}
 :root[data-theme="dark"] .artin{box-shadow:0 12px 36px rgba(0,0,0,.45)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .artin{box-shadow:0 12px 36px rgba(0,0,0,.45)}}
 .artin .box,.artin .card,.artin .tbl td{background:var(--bg)}
 .artin .toc a,.artin .artmeta a,.artin .artmeta span{background:var(--bg)}
 .artin h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,4.5vw,32px);margin:0 0 6px;letter-spacing:-.01em}
@@ -327,7 +325,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 @media (max-width:480px){.artin{font-size:15px}.dry{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topnav"><div class="navin"><a class="brand" href="#home">BackendHub</a><nav id="nav" aria-label="Modules"></nav><button id="acct" type="button" hidden></button></div></div>
+<div class="topnav"><div class="navin"><a class="brand" href="#home">BackendHub</a><nav id="nav" aria-label="Modules"></nav><span class="navr"><button class="tg" type="button" data-tg="color"></button><button class="tg" type="button" data-tg="theme"></button><button id="acct" type="button" hidden></button></span></div></div>
 <section id="hero"></section>
 <div class="wrap">
 <header>
@@ -344,7 +342,6 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
     <button id="revf" aria-pressed="false">★ Revision only</button>
     <button id="exp">Expand all</button>
     <button id="col">Collapse all</button>
-    <button id="theme" type="button" aria-label="Toggle dark or light theme">🌙 Dark</button>
   </div>
 </div>
 <main id="list"></main>
@@ -554,12 +551,13 @@ $('pend').addEventListener('click',e=>{onlyPending=!onlyPending;e.target.setAttr
 $('revf').addEventListener('click',e=>{onlyRev=!onlyRev;e.target.setAttribute('aria-pressed',onlyRev);render()});
 $('exp').addEventListener('click',()=>{openSteps=new Set(cur.data.map((_,i)=>i));render()});
 $('col').addEventListener('click',()=>{openSteps=new Set();render()});
-// theme: dark/light toggle, choice is remembered
+// colour (blue/orange) and light/dark: each button names what it switches to, choices are remembered
 const root=document.documentElement;
-const curTheme=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-const themeBtn=()=>{$('theme').textContent=curTheme()==='dark'?'☀️ Light':'🌙 Dark'};
-themeBtn();
-$('theme').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('a2z-theme',n)}catch(e){}themeBtn()});
+const tgNext=k=>k==='color'?(root.dataset.color==='orange'?'blue':'orange'):(root.dataset.theme==='dark'?'light':'dark');
+function tgPaint(){document.querySelectorAll('[data-tg]').forEach(b=>{const k=b.dataset.tg,n=tgNext(k),N=n[0].toUpperCase()+n.slice(1);
+  b.innerHTML=(k==='color'?`<i style="background:${n==='orange'?'#f26a0f':'#1d56d8'}"></i>`:n==='dark'?'🌙':'☀️')+`<span>${N}</span>`;b.title='Switch to '+n;b.setAttribute('aria-label','Switch to '+n)})}
+tgPaint();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const k=b.dataset.tg,n=tgNext(k);root.dataset[k]=n;try{localStorage.setItem('a2z-'+k,n)}catch(x){}tgPaint()});
 // ================= Articles: Striver-style write-ups, opened at #a/<question-id> =================
 let artLang='en',codeLang='java',artCache={},hljsP=null;
 try{artLang=localStorage.getItem('a2z-lang')||'en';codeLang=localStorage.getItem('a2z-code')||'java'}catch(e){}
@@ -771,13 +769,13 @@ function articleHtml(A){
 function artBar(A){
   return `<div class="artbar"><span class="bl"><button class="back" type="button" data-close>← Back</button></span><span class="ttl" title="${A?esc(A.title):''}">${A?esc(A.title):''}</span><span class="br">`+
   `<span class="seg" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${artLang==='en'}">English</button><button type="button" data-lang="hi" aria-pressed="${artLang==='hi'}">Hinglish</button></span>`+
-  (A&&![...(A.sections||[]),...(A.approaches||[])].some(x=>x.code&&x.code.cpp)?'':`<span class="seg" aria-label="Code language"><button type="button" data-cl="java" aria-pressed="${codeLang==='java'}">Java</button><button type="button" data-cl="cpp" aria-pressed="${codeLang==='cpp'}">C++</button></span>`)+'</span></div>';
+  (A&&![...(A.sections||[]),...(A.approaches||[])].some(x=>x.code&&x.code.cpp)?'':`<span class="seg" aria-label="Code language"><button type="button" data-cl="java" aria-pressed="${codeLang==='java'}">Java</button><button type="button" data-cl="cpp" aria-pressed="${codeLang==='cpp'}">C++</button></span>`)+'<button class="tg" type="button" data-tg="color"></button><button class="tg" type="button" data-tg="theme"></button></span></div>';
 }
 let curArt=null;
 function drawArt(keepScroll){
   const el=$('art'),y=el.scrollTop;
   el.innerHTML=artBar(curArt)+`<div class="artin">${curArt?articleHtml(curArt):`<div class="artload">${L('Loading article…','Article load ho raha hai…')}</div>`}</div>`;
-  if(keepScroll)el.scrollTop=y;hl();
+  tgPaint();if(keepScroll)el.scrollTop=y;hl();
 }
 async function openArt(id){
   const el=$('art');el.dataset.look=(modOf(id)||{}).id||'';el.hidden=false;document.body.style.overflow='hidden';
