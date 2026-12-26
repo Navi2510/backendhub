@@ -419,7 +419,13 @@
   "s16-t5-q7",
   "s16-t5-q8",
   "s16-t5-q9",
-  "s16-t5-q10"
+  "s16-t5-q10",
+  "s16-t6-q1",
+  "s16-t6-q2",
+  "s16-t6-q3",
+  "s16-t6-q4",
+  "s16-t6-q5",
+  "s16-t6-q6"
  ],
  "titles": {
   "java-s1-t1-q2": "Stack and Heap: where an object lives",
@@ -841,6 +847,12 @@
   "s16-t5-q7": "Shortest Common Supersequence",
   "s16-t5-q8": "Distinct Subsequences",
   "s16-t5-q9": "Edit Distance",
-  "s16-t5-q10": "Wildcard Matching"
+  "s16-t5-q10": "Wildcard Matching",
+  "s16-t6-q1": "Best Time to Buy and Sell Stock",
+  "s16-t6-q2": "Buy and Sell Stock - II",
+  "s16-t6-q3": "Buy and Sell Stocks III",
+  "s16-t6-q4": "Buy and Sell Stocks IV",
+  "s16-t6-q5": "Buy and Sell Stocks With Cooldown",
+  "s16-t6-q6": "Buy and Sell Stocks With Transaction Fee"
  }
 }

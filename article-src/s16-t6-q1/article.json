@@ -1,0 +1,240 @@
+{
+ "title": "Best Time to Buy and Sell Stock",
+ "links": [
+  {
+   "name": "LeetCode 121",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  }
+ ],
+ "problem": {
+  "en": "`prices[i]` is the price on day i. Buy once and sell once later; maximise the profit (0 if no profit is possible).",
+  "hi": "`prices[i]` din i ka price. Ek baar kharido, baad me ek baar becho; max profit (na ho to 0)."
+ },
+ "examples": [
+  {
+   "input": "prices = [7, 1, 5, 3, 6, 4]",
+   "output": "5",
+   "explain": {
+    "en": "Buy at 1, sell at 6.",
+    "hi": "1 pe kharido, 6 pe becho."
+   }
+  },
+  {
+   "input": "prices = [7, 6, 4, 3, 1]",
+   "output": "0",
+   "explain": {
+    "en": "Prices only fall.",
+    "hi": "Price sirf girte."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n if we SELL on day i, the best buy day is the cheapest day BEFORE i\n so walk once, remembering the minimum so far:\n   profit = max(profit, price[i] - minSoFar)\n   minSoFar = min(minSoFar, price[i])\n(this is the DP idea 'remember the past' in its simplest form)\n```",
+  "hi": "```\n din i pe BECHEIN, to best buy din = i se PEHLE ka sabse sasta\n ek baar chalo, ab tak ka minimum yaad rakho:\n   profit = max(profit, price[i] - minSoFar)\n   minSoFar = min(minSoFar, price[i])\n(DP ka 'past yaad rakho' sabse simple form)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Every buy/sell pair",
+    "hi": "Har buy/sell pair"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Try every buy day i and every later sell day j.",
+    "hi": "Har buy din i aur uske baad ka har sell din j try."
+   },
+   "algo": {
+    "en": [
+     "For i in 0..n−1, j in i+1..n−1:",
+     "  best = max(best, p[j] − p[i])."
+    ],
+    "hi": [
+     "i 0..n−1, j i+1..n−1:",
+     "  best = max(best, p[j] − p[i])."
+    ]
+   },
+   "oneLiner": {
+    "en": "All pairs.",
+    "hi": "Saare pairs."
+   },
+   "pseudo": "best = 0\nfor i in 0..n-1:\n    for j in i+1..n-1:\n        best = max(best, p[j] - p[i])\nreturn best",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "All pairs.",
+     "hi": "Saare pairs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable.",
+     "hi": "Ek variable."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "har pair",
+     "steps": [
+      [
+       "BUY",
+       "every day i"
+      ],
+      [
+       "SELL",
+       "every later day j"
+      ],
+      [
+       "MAX",
+       "p[j] − p[i]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "BUY",
+       "har din i"
+      ],
+      [
+       "SELL",
+       "baad ka har din j"
+      ],
+      [
+       "MAX",
+       "p[j] − p[i]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Minimum so far",
+    "hi": "Ab tak ka minimum"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "For a sell on day i the best buy is the minimum of prices[0..i−1]. Keep that minimum while scanning.",
+    "hi": "Din i pe sell ke liye best buy prices[0..i−1] ka minimum. Scan karte waqt wo minimum rakho."
+   },
+   "algo": {
+    "en": [
+     "mini = p[0], profit = 0.",
+     "For i ≥ 1: profit = max(profit, p[i] − mini).",
+     "mini = min(mini, p[i])."
+    ],
+    "hi": [
+     "mini = p[0], profit = 0.",
+     "i ≥ 1: profit = max(profit, p[i] − mini).",
+     "mini = min(mini, p[i])."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sell today, buy at the cheapest earlier day.",
+    "hi": "Aaj becho, pehle ke sabse saste din pe kharido."
+   },
+   "pseudo": "mini = p[0]; profit = 0\nfor i in 1..n-1:\n    profit = max(profit, p[i] - mini)\n    mini = min(mini, p[i])\nreturn profit",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "past ka minimum",
+     "steps": [
+      [
+       "SELL",
+       "profit = p[i] − mini"
+      ],
+      [
+       "BEST",
+       "keep the max profit"
+      ],
+      [
+       "MIN",
+       "mini = min(mini, p[i])"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "past ka minimum",
+     "steps": [
+      [
+       "SELL",
+       "profit = p[i] − mini"
+      ],
+      [
+       "BEST",
+       "max profit rakho"
+      ],
+      [
+       "MIN",
+       "mini = min(mini, p[i])"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Selling before buying",
+    "hi": "Kharidne se pehle bechna"
+   },
+   "f": {
+    "en": "Update the profit before updating the minimum, or use only earlier days as buy days.",
+    "hi": "Minimum update se pehle profit update karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Negative answer",
+    "hi": "Negative answer"
+   },
+   "f": {
+    "en": "If prices only fall, return 0 (don't trade).",
+    "hi": "Price sirf gire to 0 (trade mat karo)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sell day i → buy at the min of the past.",
+   "One pass, O(1) space.",
+   "The next 5 problems add rules on top."
+  ],
+  "hi": [
+   "Sell din i → past ke min pe buy.",
+   "Ek pass, O(1) space.",
+   "Agle 5 problems isme rules jodte."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[7, 1, 5, 3, 6, 4]**.\n1. **What do we want?** One buy, one later sell, maximum difference.\n2. **Fix the sell day:** selling at 6 (day 4) we should have bought at the cheapest earlier price, min(7, 1, 5, 3) = 1 → profit 5.\n3. **So for each day we only need the minimum price before it.** That minimum updates in O(1) as we move right.\n4. **Scan:** profits 0, 4, 2, 5, 3 → best 5.\n5. **O(n) time, O(1) space.**",
+  "hi": "**[7, 1, 5, 3, 6, 4]** lo.\n1. **Chahiye kya?** Ek buy, baad me ek sell, max difference.\n2. **Sell din fix karo:** 6 (din 4) pe bechein to pehle ka sabse sasta, min(7, 1, 5, 3) = 1 → profit 5.\n3. **To har din ke liye bas usse pehle ka minimum chahiye.** Wo right jaate O(1) me update.\n4. **Scan:** profits 0, 4, 2, 5, 3 → best 5.\n5. **O(n) time, O(1) space.**"
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "title": "Buy and Sell Stocks With Cooldown",
+ "links": [
+  {
+   "name": "LeetCode 309",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+  }
+ ],
+ "problem": {
+  "en": "Unlimited transactions, but after you sell you must wait one day (cooldown) before buying again.",
+  "hi": "Unlimited transactions, par bechne ke baad ek din ruk ke (cooldown) hi dobara kharid sakte."
+ },
+ "examples": [
+  {
+   "input": "prices = [1, 2, 3, 0, 2]",
+   "output": "3",
+   "explain": {
+    "en": "buy 1, sell 2, cooldown, buy 0, sell 2.",
+    "hi": "1 kharido, 2 becho, cooldown, 0 kharido, 2 becho."
+   }
+  },
+  {
+   "input": "prices = [1]",
+   "output": "0",
+   "explain": {
+    "en": "No trade.",
+    "hi": "Trade nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n exactly Stock II, one change:\n   after selling on day ind the next buy can happen on ind + 2\n   sell → f(ind + 2, 1)   instead of f(ind + 1, 1)\n base: ind >= n → 0   (ind + 2 can jump past the end)\n```",
+  "hi": "```\n bilkul Stock II, ek badlav:\n   din ind pe bechne ke baad agla buy ind + 2 pe\n   sell → f(ind + 2, 1)   f(ind + 1, 1) ki jagah\n base: ind >= n → 0   (ind + 2 end ke paar ja sakta)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(ind, buy) = max profit from day ind on; buy = 1 means we may buy, 0 means we hold a stock**. If we may buy: buy today (−price, then hold) or skip. If we hold: sell today (+price, then may buy again from ind+2) or keep holding. Take the max. Base case: ind beyond the last day → 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(ind, buy) = din ind se max profit; buy = 1 → kharid sakte, 0 → stock haath me** define karo. Kharid sakte: aaj kharido (−price, phir hold) ya skip. Hold me: aaj becho (+price, phir ind+2 se kharid sakte) ya hold rakho. Max lo. Base case: ind aakhri din ke baad → 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "ind past the end → 0.",
+     "buy = 1: max(−p[ind] + f(ind+1, 0), f(ind+1, 1)).",
+     "buy = 0: max(p[ind] + f(ind+2, 1), f(ind+1, 0))."
+    ],
+    "hi": [
+     "ind end ke bahar → 0.",
+     "buy = 1: max(−p[ind] + f(ind+1, 0), f(ind+1, 1)).",
+     "buy = 0: max(p[ind] + f(ind+2, 1), f(ind+1, 0))."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(ind, buy):\n    if ind >= n: return 0\n    if buy: return max(-p[ind] + f(ind+1, 0), f(ind+1, 1))\n    return max(p[ind] + f(ind+2, 1), f(ind+1, 0))\nanswer = f(0, 1)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Two choices every day.",
+     "hi": "Har din 2 choices."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, buy)"
+      ],
+      [
+       "CHOICES",
+       "buy: max(−p + f(ind+1,0), skip) · sell: max(p + f(ind+2,1), hold)"
+      ],
+      [
+       "BASE",
+       "ind past end → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, buy)"
+      ],
+      [
+       "CHOICES",
+       "buy: max(−p + f(ind+1,0), skip) · sell: max(p + f(ind+2,1), hold)"
+      ],
+      [
+       "BASE",
+       "ind end ke paar → 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·2)",
+    "hi": "O(n·2)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp (n+1) × 2 initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp ((n+1) × 2) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[ind][buy] check / store",
+   "tc": {
+    "v": "O(n·2)",
+    "why": {
+     "en": "2n states.",
+     "hi": "2n states."
+    }
+   },
+   "sc": {
+    "v": "O(n·2) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·2)",
+    "hi": "O(n·2)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × 2 iteratively. Start from the base case, then go from the last day backwards (ind = n−1 → 0), so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × 2) loop se bharo. Base case se shuru, phir aakhri din se peeche (ind = n−1 → 0), taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[n][*] = 0.",
+     "ind from n−1 down to 0: fill buy = 1 and buy = 0.",
+     "Answer dp[0][1]."
+    ],
+    "hi": [
+     "dp[n][*] = 0.",
+     "ind n−1 se 0: buy = 1 aur buy = 0 bharo.",
+     "Answer dp[0][1]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[n][*] = 0\nfor ind in n-1..0:\n    dp[ind][1] = max(-p[ind] + dp[ind+1][0], dp[ind+1][1])\n    dp[ind][0] = max(p[ind] + dp[ind+2][1], dp[ind+1][0])\nreturn dp[0][1]",
+   "tc": {
+    "v": "O(n·2)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(n·2)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind past end → 0"
+      ],
+      [
+       "ORDER",
+       "ind = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "buy: max(−p + f(ind+1,0), skip) · sell: max(p + f(ind+2,1), hold)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind end ke paar → 0"
+      ],
+      [
+       "ORDER",
+       "ind = n−1 → 0"
+      ],
+      [
+       "FILL",
+       "buy: max(−p + f(ind+1,0), skip) · sell: max(p + f(ind+2,1), hold)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row ind reads rows ind+1 and ind+2 → keep two rows (front1, front2). So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row ind, rows ind+1 aur ind+2 padhti → do rows rakho (front1, front2). To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "ahead = [0, 0].",
+     "cur from ahead for each day backwards.",
+     "ahead = cur; answer ahead[1]."
+    ],
+    "hi": [
+     "ahead = [0, 0].",
+     "Peeche ki taraf har din ahead se cur.",
+     "ahead = cur; answer ahead[1]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "front1 = front2 = [0, 0]\nfor ind in n-1..0:\n    cur[1] = max(-p[ind] + front1[0], front1[1])\n    cur[0] = max(p[ind] + front2[1], front1[0])\n    front2 = front1; front1 = cur\nreturn front1[1]",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One loop.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "next day row(s)"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "agle din ki row(s)"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Base ind == n",
+    "hi": "Base ind == n"
+   },
+   "f": {
+    "en": "ind + 2 can be n + 1; use ind >= n (and a table of n + 2 rows).",
+    "hi": "ind + 2 = n + 1 ho sakta; ind >= n (aur n + 2 rows ki table)."
+   }
+  },
+  {
+   "m": {
+    "en": "Cooldown after buying",
+    "hi": "Buy ke baad cooldown"
+   },
+   "f": {
+    "en": "Only selling triggers the cooldown.",
+    "hi": "Sirf bechne pe cooldown."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Stock II with sell → ind + 2.",
+   "Base ind >= n.",
+   "Space: two rows ahead."
+  ],
+  "hi": [
+   "Stock II, sell → ind + 2.",
+   "Base ind >= n.",
+   "Space: aage ki do rows."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 2, 3, 0, 2]**.\n1. **What do we want?** Max profit with a forced rest day after each sale.\n2. **Same holding / not-holding states as Stock II.** Only the sale changes: after selling on day d we jump to day d + 2 free to buy.\n3. **Option A:** buy 1, sell 3 → +2, then only day 4 is left after cooldown (no profit) → 2.\n4. **Option B:** buy 1, sell 2 (+1), cooldown on day 2, buy 0, sell 2 (+2) → 3. Best 3.\n5. **Still 2 states per day**, but a day reads the next two days.",
+  "hi": "**[1, 2, 3, 0, 2]** lo.\n1. **Chahiye kya?** Har sale ke baad ek din aaram, max profit.\n2. **Stock II jaise hold / not-hold states.** Sirf sale badla: din d pe bechke d + 2 pe free.\n3. **Option A:** 1 kharido, 3 becho → +2, cooldown ke baad sirf din 4 (profit nahi) → 2.\n4. **Option B:** 1 kharido, 2 becho (+1), din 2 cooldown, 0 kharido, 2 becho (+2) → 3. Best 3.\n5. **Har din abhi bhi 2 states**, par din agle do din padhta."
+ }
+}

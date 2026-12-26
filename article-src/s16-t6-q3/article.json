@@ -1,0 +1,410 @@
+{
+ "title": "Buy and Sell Stocks III",
+ "links": [
+  {
+   "name": "LeetCode 123",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"
+  }
+ ],
+ "problem": {
+  "en": "At most **two** transactions (one share at a time). Maximise the profit.",
+  "hi": "Max **do** transactions (ek waqt ek share). Max profit."
+ },
+ "examples": [
+  {
+   "input": "prices = [3, 3, 5, 0, 0, 3, 1, 4]",
+   "output": "6",
+   "explain": {
+    "en": "(3 − 0) + (4 − 1).",
+    "hi": "(3 − 0) + (4 − 1)."
+   }
+  },
+  {
+   "input": "prices = [1, 3, 2, 5]",
+   "output": "5",
+   "explain": {
+    "en": "(3 − 1) + (5 − 2).",
+    "hi": "(3 − 1) + (5 − 2)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n Stock II + a counter of transactions left\n state = (day, buy, cap)\n a SALE finishes a transaction → cap - 1\n cap = 0 → nothing more to earn\n start: f(0, 1, 2)\n```",
+  "hi": "```\n Stock II + bache transactions ka counter\n state = (din, buy, cap)\n SALE se transaction poora → cap - 1\n cap = 0 → aur kamaai nahi\n start: f(0, 1, 2)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(ind, buy, cap) = max profit from day ind with cap transactions left**. Same as Stock II, but a sale completes a transaction → cap − 1. When cap reaches 0 nothing more can be earned. Base case: ind == n or cap == 0 → 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(ind, buy, cap) = din ind se max profit, cap transactions bache** define karo. Stock II jaisa, par sale se transaction poora → cap − 1. cap 0 → aur kamaai nahi. Base case: ind == n ya cap == 0 → 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "ind == n or cap == 0 → 0.",
+     "buy: max(−p + f(ind+1, 0, cap), f(ind+1, 1, cap)).",
+     "sell: max(p + f(ind+1, 1, cap−1), f(ind+1, 0, cap))."
+    ],
+    "hi": [
+     "ind == n ya cap == 0 → 0.",
+     "buy: max(−p + f(ind+1, 0, cap), f(ind+1, 1, cap)).",
+     "sell: max(p + f(ind+1, 1, cap−1), f(ind+1, 0, cap))."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(ind, buy, cap):\n    if ind == n or cap == 0: return 0\n    if buy: return max(-p[ind] + f(ind+1, 0, cap), f(ind+1, 1, cap))\n    return max(p[ind] + f(ind+1, 1, cap-1), f(ind+1, 0, cap))\nanswer = f(0, 1, 2)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Two choices per day.",
+     "hi": "Har din 2 choices."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, buy, cap)"
+      ],
+      [
+       "CHOICES",
+       "sale → cap − 1"
+      ],
+      [
+       "BASE",
+       "ind == n or cap == 0 → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(ind, buy, cap)"
+      ],
+      [
+       "CHOICES",
+       "sale → cap − 1"
+      ],
+      [
+       "BASE",
+       "ind == n ya cap == 0 → 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·2·3)",
+    "hi": "O(n·2·3)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp (n+1) × 2 × (2+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp ((n+1) × 2 × (2+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[ind][buy][cap] check / store",
+   "tc": {
+    "v": "O(n·2·3)",
+    "why": {
+     "en": "n·2·3 states.",
+     "hi": "n·2·3 states."
+    }
+   },
+   "sc": {
+    "v": "O(n·2·3) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·2·3)",
+    "hi": "O(n·2·3)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × 2 × (2+1) iteratively. Start from the base case, then go ind from n−1 down to 0, cap = 1..2, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × 2 × (2+1)) loop se bharo. Base case se shuru, phir ind n−1 se 0, cap = 1..2, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Base rows/caps are 0.",
+     "ind backwards, cap 1..2.",
+     "Answer dp[0][1][2]."
+    ],
+    "hi": [
+     "Base rows/caps 0.",
+     "ind peeche, cap 1..2.",
+     "Answer dp[0][1][2]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[n][*][*] = 0, dp[*][*][0] = 0\nfor ind in n-1..0:\n    for cap in 1..2:\n        dp[ind][1][cap] = max(-p[ind] + dp[ind+1][0][cap], dp[ind+1][1][cap])\n        dp[ind][0][cap] = max(p[ind] + dp[ind+1][1][cap-1], dp[ind+1][0][cap])\nreturn dp[0][1][2]",
+   "tc": {
+    "v": "O(n·2·3)",
+    "why": {
+     "en": "Loops.",
+     "hi": "Loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·2·3)",
+    "why": {
+     "en": "3D table.",
+     "hi": "3D table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind == n or cap == 0 → 0"
+      ],
+      [
+       "ORDER",
+       "ind = n−1 → 0, cap 1..K"
+      ],
+      [
+       "FILL",
+       "sale → cap − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "ind == n ya cap == 0 → 0"
+      ],
+      [
+       "ORDER",
+       "ind = n−1 → 0, cap 1..K"
+      ],
+      [
+       "FILL",
+       "sale → cap − 1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·2·3)",
+    "hi": "O(n·2·3)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row ind only reads row ind+1 → two 2 × (K+1) tables. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row ind sirf row ind+1 padhti → do 2 × (K+1) tables. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "after = zeros.",
+     "cur from after.",
+     "after = cur."
+    ],
+    "hi": [
+     "after = zeros.",
+     "after se cur.",
+     "after = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "after = 2 × (2+1) zeros\nfor ind in n-1..0:\n    cur[b][cap] from after (same formulas)\n    after = cur\nreturn after[1][2]",
+   "tc": {
+    "v": "O(n·2·3)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(2·3)",
+    "why": {
+     "en": "Two small tables.",
+     "hi": "Do chhoti tables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "after[2][K+1]"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "after[2][K+1]"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Decrementing cap on buy",
+    "hi": "Buy pe cap ghatana"
+   },
+   "f": {
+    "en": "Count a transaction once — at the sale (or at the buy, but not both).",
+    "hi": "Transaction ek baar gino — sale pe (ya buy pe, dono pe nahi)."
+   }
+  },
+  {
+   "m": {
+    "en": "Big k",
+    "hi": "Bada k"
+   },
+   "f": {
+    "en": "If k ≥ n/2 the limit never binds; Stock II's O(n) is enough.",
+    "hi": "k ≥ n/2 ho to limit kabhi nahi lagti; Stock II ka O(n) kaafi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Add cap to the state.",
+   "Sale → cap − 1.",
+   "Space: two 2 × 3 tables."
+  ],
+  "hi": [
+   "State me cap jodo.",
+   "Sale → cap − 1.",
+   "Space: do 2 × 3 tables."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 3, 2, 5]**, at most 2 transactions.\n1. **What do we want?** Best profit with ≤ 2 buy → sell rounds.\n2. **Stock II's state forgets how many rounds we used**, so add 'cap' = rounds left.\n3. **A round ends at a sale**, so sell moves to cap − 1; cap 0 means stop earning.\n4. **Here two rounds fit:** (3 − 1) + (5 − 2) = 5; one round would give only 4.\n5. **n·2·3 states**, each day reads only the next.",
+  "hi": "**[1, 3, 2, 5]** lo, max 2 transactions.\n1. **Chahiye kya?** ≤ 2 buy → sell rounds me best profit.\n2. **Stock II ki state bhool jaati kitne rounds hue**, to 'cap' = bache rounds jodo.\n3. **Round sale pe khatam**, to sell → cap − 1; cap 0 → kamaai band.\n4. **Yahan do rounds:** (3 − 1) + (5 − 2) = 5; ek round sirf 4.\n5. **n·2·3 states**, har din sirf agla padhta."
+ }
+}
