@@ -24,6 +24,10 @@
   --head:#0a1020;--headInk:#e8eefb;--accent:#3b74f0;--accentInk:#8fb3ff;--done:#3ccf7c;--doneBg:#12291d;
   --nav:#141d31;--hero:#13244a;--heroInk:#fff;--heroSoft:#c9d8f7;--heroLine:#5a75ad;--sel:#2b509f;--onAccent:#fff;--codeOn:#1d3c80;
   --gfg:#4cc36b;--lc:#ffa53a;--track:#24314d;color-scheme:dark}
+:root{--tick:#1d56d8;--tickBg:#e8f1ff;--subBg:#cfe0fc}
+:root[data-theme="dark"]{--tick:#5b8dff;--tickBg:#16284f;--subBg:#24407a}
+:root[data-color="orange"]{--tick:#1f9d55;--tickBg:#eaf7ef;--subBg:var(--surface2)}
+:root[data-color="orange"][data-theme="dark"]{--tick:#3ccf7c;--tickBg:#12291d}
 :root[data-color="orange"]{
   --bg:#fbf8f5;--surface:#fff;--surface2:#fff1e4;--ink:#2a1a10;--muted:#6f6058;--line:#eee3d9;--head:#1f2a3d;--accent:#f26a0f;--accentInk:#b84a00;--nav:#fff;--hero:#ffe3cb;--heroInk:#2a1a10;--heroSoft:#5c4334;--heroLine:#c08f6c;--sel:#3d2415;--onAccent:#1a0d02;--codeOn:#6b3410;--track:#efe7e0}
 :root[data-color="orange"][data-theme="dark"]{
@@ -40,7 +44,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .revchip{font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .sync{margin-left:auto;font-size:12px;color:var(--muted)}
 .bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
+.bar i{display:block;height:100%;background:var(--tick);width:0;transition:width .3s}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tools input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
 .tools button{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
@@ -56,7 +60,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .minibar{height:4px;background:rgba(255,255,255,.35);border-radius:2px;width:70px;overflow:hidden}
 .minibar i{display:block;height:100%;background:#fff}
 .body{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
-.sub{background:var(--surface2);color:var(--accentInk);font-weight:600;padding:8px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sub{background:var(--subBg);color:var(--accentInk);font-weight:600;padding:8px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
 .sub.pre{background:transparent;color:var(--muted);font-weight:600;font-style:italic;border-top:1px dashed var(--line)}
 .q.preq .n{font-size:11px;color:var(--accentInk)}
 .sub span:last-child{font-family:var(--mono);font-weight:500;font-size:12px;white-space:nowrap}
@@ -66,10 +70,10 @@ header p{margin:4px 0 0;color:var(--muted)}
 .q a{font-weight:600;text-decoration:none;text-align:center;font-size:13px}
 .q a.GFG{color:var(--gfg)} .q a.LeetCode{color:var(--lc)}
 .q a:hover{text-decoration:underline}
-.q.done{background:var(--doneBg)}
+.q.done{background:var(--tickBg)}
 .q.done .nm{color:var(--ink)}
 .q label{display:flex;justify-content:center;cursor:pointer;padding:4px}
-.q input{width:18px;height:18px;accent-color:var(--done);cursor:pointer}
+.q input{width:18px;height:18px;accent-color:var(--tick);cursor:pointer}
 .q input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .colhd{display:grid;grid-template-columns:28px 1fr 60px 74px 48px 44px 44px;gap:8px;padding:6px 14px;background:var(--head);color:var(--headInk);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .colhd span{text-align:center}.colhd span:nth-child(2){text-align:left}
@@ -116,10 +120,17 @@ body[data-mod=home] .sum{display:contents}
 body[data-mod=home] .tools{order:1;margin:44px 0 0;flex-wrap:nowrap}
 body[data-mod=home] .tools input{padding:13px 16px;font-size:16px;border-radius:9px}
 body[data-mod=home] #list{order:2}
-body[data-mod=home] .auth{order:3;margin-top:64px;padding:26px 28px;border-radius:14px;background:var(--surface2);color:var(--ink);font-size:15px}
+body:not([data-mod=home]) .auth{display:none}
+body[data-mod=home] .auth{order:0;margin-top:40px;padding:28px 32px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:15px;gap:14px}
+.auth .at{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.auth .at h2{font:800 24px var(--display);margin:0}
+.auth .am{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+body[data-mod=home] .auth .am button{border:0;border-radius:0;background:none;color:var(--ink);padding:9px 18px}
+body[data-mod=home] .auth .am button[aria-pressed=true]{background:var(--sel);color:#fff}
+.auth label{flex-basis:100%;font-weight:600;color:var(--ink);margin-bottom:-6px}
 body[data-mod=home] .auth[hidden]{display:none}
 body[data-mod=home] .auth input{padding:11px 14px}body[data-mod=home] .auth button{padding:11px 16px}
-body[data-mod=home] .auth #authmsg{flex-basis:100%;order:-1;font:800 22px var(--display)}
+body[data-mod=home] .auth #authmsg{flex-basis:100%;color:var(--muted)}
 body[data-mod=home] .sumrow{order:4;margin-top:12px}
 .heroin{max-width:1120px;margin:0 auto;padding:64px 16px 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
 .heroin h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
@@ -155,7 +166,7 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
 .path .open{font-weight:600;font-size:16px;color:var(--accentInk)}
 .path .steps{grid-column:2/-1;display:flex;gap:4px;margin-top:12px}
 .steps button{flex:var(--n) 1 0;min-width:0;height:44px;padding:0;border:0;border-radius:5px;background:var(--track);overflow:hidden;cursor:pointer;position:relative}
-.steps button i{position:absolute;inset:auto 0 0 0;background:var(--done)}
+.steps button i{position:absolute;inset:auto 0 0 0;background:var(--tick)}
 .steps button:hover{box-shadow:0 0 0 2px var(--accent)}
 .path .cap{grid-column:2/-1;color:var(--muted);font-size:15px}
 .demo .cd{margin:0 0 14px;background:#0f1420;color:#dfe4ee;border-radius:9px;padding:9px 0;font:500 13px/1.72 var(--mono);overflow-x:auto}
@@ -195,7 +206,7 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
  .path .st{margin-top:auto;padding-top:8px;color:var(--accentInk);font-weight:600}
  .path .cap{font-size:16px;min-height:24px}
  .home h2{font-size:38px;margin-top:104px}.home .lead{font-size:18px;margin-bottom:36px}
- body[data-mod=home] .auth{margin-top:104px}
+ body[data-mod=home] .auth:has(#logout){margin-top:104px}
 }
 .steps button b{position:absolute;left:0;right:0;bottom:6px;font:600 13px var(--mono);color:var(--muted);text-align:center;pointer-events:none}
 .steps button.l b{bottom:auto;top:6px}.steps button.f b{color:#fff}:root[data-theme=dark] .steps button.f b{color:#06170d}
@@ -204,7 +215,7 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
  .gal{grid-template-columns:1fr}.gal .tabs{border-right:0;border-bottom:1px solid var(--line)}.gal .tabs button{padding:13px 18px}.gal .pv{padding:18px}.gal .pic{height:220px}.gal .pic svg{max-height:220px}
  .what{grid-template-columns:1fr;gap:16px}}
 div.stephd{box-sizing:border-box;cursor:default}
-body[data-mod=home] .auth:has(#logout){background:none;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0}
+body[data-mod=home] .auth:has(#logout){order:3;margin-top:64px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0}
 body[data-mod=home] .auth:has(#logout) button{background:none;border-color:var(--line);color:var(--ink)}
 .auth form{flex-wrap:wrap}.auth form input{flex:1 1 200px}
 @media (max-width:640px){#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px 8px}#nav a,#nav span{font-size:14px;padding:7px}}
@@ -441,7 +452,7 @@ $('heroD').addEventListener('click',e=>{
   if(l){artLang=l.dataset.dl;try{localStorage.setItem('a2z-lang',artLang)}catch(x){}}else demoAt=(demoAt+ +b.dataset.dn)%demo.length;
   drawDemo();const k=l?`[data-dl=${l.dataset.dl}]`:`[data-dn="${b.dataset.dn}"]`,f=$('heroD').querySelector(k);if(f&&!f.disabled)f.focus();
 });
-$('acct').addEventListener('click',()=>{$('auth').scrollIntoView({block:'center'});const f=$('email')||$('logout');if(f)f.focus({preventScroll:true})});
+$('acct').addEventListener('click',()=>{if(cur){history.pushState(null,'','#home');setMod(null)}$('auth').scrollIntoView({block:'center'});const f=$('email')||$('logout');if(f)f.focus({preventScroll:true})});
 function rowHtml(q,num,cls){const d=done.has(q[3]);
   return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (!q[3].startsWith('s')?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
@@ -514,21 +525,25 @@ async function pull(){
     synced=true;ls(OWNER,user.id);await flush();
   }
 }
+let authMode='login';
 function renderAuth(msg){
   const a=$('auth');
-  $('acct').hidden=!sb;$('acct').textContent=user?'Account':'Sign in';
+  $('acct').hidden=!sb;$('acct').textContent=user?'Account':'Login / Sign up';
   if(!sb){a.hidden=true;return}
   a.hidden=false;
   if(user){a.innerHTML=`<span>☁️ ${esc(user.email||'Logged in')}</span><button id="logout" type="button">Logout</button>`;return}
-  a.innerHTML=`<form id="loginf"><input id="email" type="email" required placeholder="Enter your email for a login link" aria-label="Email"><button type="submit">Send login link</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Sign in with GitHub</button><span id="authmsg">${esc(msg||'Sign in to keep your progress on every device')}</span>`;
+  const up=authMode==='signup';
+  a.innerHTML=`<div class="at"><h2>${up?'Create your account':'Login to your account'}</h2><span class="am" role="group" aria-label="Login or sign up"><button type="button" data-am="login" aria-pressed="${!up}">Login</button><button type="button" data-am="signup" aria-pressed="${up}">Sign up</button></span></div>`+
+    `<label for="email">Email</label><form id="loginf"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button type="submit">${up?'Send sign up link':'Send login link'}</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>${up?'Sign up':'Login'} with GitHub</button><span id="authmsg" role="status">${esc(msg||(up?'No password needed. Ticks you have already made in this browser are added to your account.':'No password needed. One login keeps your progress for every module.'))}</span>`;
 }
 $('auth').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('email').value.trim();if(!email)return;
   const btn=e.target.querySelector('button');btn.disabled=true;$('authmsg').textContent='Sending…';
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  btn.disabled=false;$('authmsg').textContent=error?('Error: '+error.message):'📩 Check your email and click the link to sign in';
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:authMode==='signup'}});
+  btn.disabled=false;$('authmsg').textContent=error?(authMode==='login'&&/signups not allowed|user not found/i.test(error.message)?'No account uses this email. Choose Sign up to create one.':'Error: '+error.message):'📩 Check your email and click the link to sign in';
 });
 $('auth').addEventListener('click',async e=>{
+  const am=e.target.closest('[data-am]');if(am){const v=$('email').value;authMode=am.dataset.am;renderAuth();$('email').value=v;$('auth').querySelector(`[data-am=${authMode}]`).focus();return}
   if(e.target.closest('#ghlogin')){const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+location.pathname}});if(error)$('authmsg').textContent='Error: '+error.message;return}
   if(e.target.id!=='logout')return;
   await sb.auth.signOut();setSync('Logged out · saving in this browser');
