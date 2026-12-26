@@ -213,6 +213,24 @@ body[data-mod=home] .auth:has(#logout) button{background:none;border-color:var(-
 .mem p{margin:4px 0;padding:4px 7px;border-radius:5px;background:var(--surface2);overflow-wrap:anywhere}
 .mem i{font-style:normal;color:var(--accentInk)}
 
+/* DSA sheet and DSA articles keep their original orange look */
+body[data-mod=dsa] .wrap,#art[data-look=dsa]{
+  --bg:#f5f6f9;--surface:#ffffff;--surface2:#fff4ea;--ink:#1b2233;--muted:#667085;--line:#e3e6ee;
+  --head:#1f2a3d;--headInk:#ffffff;--accent:#f26a0f;--accentInk:#b84a00;--done:#1f9d55;--doneBg:#eaf7ef;
+  --gfg:#2f8d46;--lc:#e07b00;--track:#e6e9f0;
+  color:var(--ink)}
+body[data-mod=dsa]{background:#f5f6f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-mod=dsa] .wrap,:root:not([data-theme="light"]) #art[data-look=dsa]{
+  --bg:#10141d;--surface:#171c27;--surface2:#231c16;--ink:#e8ebf2;--muted:#9aa3b5;--line:#283042;
+  --head:#0b0f17;--headInk:#e8ebf2;--accent:#ff7a1f;--accentInk:#ff9a52;--done:#3ccf7c;--doneBg:#12291d;
+  --gfg:#4cc36b;--lc:#ffa53a;--track:#252c3b;color-scheme:dark}
+:root:not([data-theme="light"]) body[data-mod=dsa]{background:#10141d}}
+:root[data-theme="dark"] body[data-mod=dsa] .wrap,:root[data-theme="dark"] #art[data-look=dsa]{
+  --bg:#10141d;--surface:#171c27;--surface2:#231c16;--ink:#e8ebf2;--muted:#9aa3b5;--line:#283042;
+  --head:#0b0f17;--headInk:#e8ebf2;--accent:#ff7a1f;--accentInk:#ff9a52;--done:#3ccf7c;--doneBg:#12291d;
+  --gfg:#4cc36b;--lc:#ffa53a;--track:#252c3b;color-scheme:dark}
+:root[data-theme="dark"] body[data-mod=dsa]{background:#10141d}
+
 /* ===== Article viewer ===== */
 .q a.art-ic{display:flex;justify-content:center;padding:4px;color:var(--accent)}.q a.art-ic:hover{opacity:.75}
 .artpill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accentInk)!important;font-size:11px!important;font-weight:600;text-decoration:none!important;white-space:nowrap;vertical-align:1px}
@@ -334,7 +352,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/modules.js?v=2"></script>
+<script src="data/modules.js?v=3"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -366,7 +384,7 @@ function setMod(id){
   document.title=cur?cur.name+' · BackendHub':'BackendHub';
   $('modT').textContent=cur?cur.title:'BackendHub';
   $('modP').textContent=cur?cur.desc:'Everything to become a full stack backend developer, in English and Hinglish';
-  $('q').placeholder=cur?'Search '+cur.name+'…':'Search every module…';
+  $('q').placeholder=cur?cur.id==='dsa'?'Search questions…':'Search '+cur.name+'…':'Search every module…';
   $('nav').innerHTML=`<a href="#home"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
   render();scrollTo(0,0);
 }
@@ -762,7 +780,7 @@ function drawArt(keepScroll){
   if(keepScroll)el.scrollTop=y;hl();
 }
 async function openArt(id){
-  const el=$('art');el.hidden=false;document.body.style.overflow='hidden';
+  const el=$('art');el.dataset.look=(modOf(id)||{}).id||'';el.hidden=false;document.body.style.overflow='hidden';
   if(!(curArt&&curArt.id===id)){curArt=null;drawArt();el.scrollTop=0;
     try{const A=artCache[id]||await fetch(`articles/${id}.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});artCache[id]=A;curArt=A}
     catch(e){el.querySelector('.artin').innerHTML=`<div class="artload">${L('No article for this question yet.','Is question ka article abhi nahi bana.')}</div>`;return}
