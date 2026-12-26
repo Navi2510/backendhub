@@ -127,6 +127,8 @@ body[data-mod=home] .auth{order:0;margin-top:40px;padding:28px 32px;border-radiu
 .auth .am{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 body[data-mod=home] .auth .am button{border:0;border-radius:0;background:none;color:var(--ink);padding:9px 18px}
 body[data-mod=home] .auth .am button[aria-pressed=true]{background:var(--sel);color:#fff}
+body[data-mod=home] .auth :is(#otpback,#otpre){background:none;border-color:var(--line);color:var(--ink)}
+.auth #otp{font:600 20px var(--mono);letter-spacing:.18em}.auth #otp::placeholder{font:400 15px var(--body);letter-spacing:0}
 .auth label{flex-basis:100%;font-weight:600;color:var(--ink);margin-bottom:-6px}
 body[data-mod=home] .auth[hidden]{display:none}
 body[data-mod=home] .auth input{padding:11px 14px}body[data-mod=home] .auth button{padding:11px 16px}
@@ -525,24 +527,40 @@ async function pull(){
     synced=true;ls(OWNER,user.id);await flush();
   }
 }
-let authMode='login';
+let authMode='login',otpFor='',otpAt=0,otpTick=null; // otpFor: the email a code was sent to
 function renderAuth(msg){
   const a=$('auth');
   $('acct').hidden=!sb;$('acct').textContent=user?'Account':'Login / Sign up';
   if(!sb){a.hidden=true;return}
   a.hidden=false;
   if(user){a.innerHTML=`<span>☁️ ${esc(user.email||'Logged in')}</span><button id="logout" type="button">Logout</button>`;return}
+  clearInterval(otpTick);
+  if(otpFor){
+    a.innerHTML=`<div class="at"><h2>Enter the code</h2><button type="button" id="otpback">Change email</button></div><label for="otp">Code sent to ${esc(otpFor)}</label><form id="otpf"><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" required placeholder="Code from the email"><button type="submit">Verify</button></form><button type="button" id="otpre"></button><span id="authmsg" role="status">${esc(msg||'Not in your inbox? Check spam as well.')}</span>`;
+    const t=()=>{const b=$('otpre');if(!b)return clearInterval(otpTick);const w=Math.ceil((otpAt+60000-Date.now())/1000);b.disabled=w>0;b.textContent=w>0?'Resend code in '+w+'s':'Resend code'};
+    t();otpTick=setInterval(t,1000);return}
   const up=authMode==='signup';
   a.innerHTML=`<div class="at"><h2>${up?'Create your account':'Login to your account'}</h2><span class="am" role="group" aria-label="Login or sign up"><button type="button" data-am="login" aria-pressed="${!up}">Login</button><button type="button" data-am="signup" aria-pressed="${up}">Sign up</button></span></div>`+
-    `<label for="email">Email</label><form id="loginf"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button type="submit">${up?'Send sign up link':'Send login link'}</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>${up?'Sign up':'Login'} with GitHub</button><span id="authmsg" role="status">${esc(msg||(up?'No password needed. Ticks you have already made in this browser are added to your account.':'No password needed. One login keeps your progress for every module.'))}</span>`;
+    `<label for="email">Email</label><form id="loginf"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button type="submit">Send code</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>${up?'Sign up':'Login'} with GitHub</button><span id="authmsg" role="status">${esc(msg||(up?'No password needed. Ticks you have already made in this browser are added to your account.':'No password needed. One login keeps your progress for every module.'))}</span>`;
 }
+const authErr=e=>/signups not allowed|user not found/i.test(e.message)?'No account uses this email. Choose Sign up to create one.':/expired|invalid/i.test(e.message)?'That code is wrong or has expired. Check it, or ask for a new one.':/not authorized/i.test(e.message)?'Email login is not available for this address yet. Use GitHub.':e.status===429||/rate limit|security purposes/i.test(e.message)?'Too many codes asked for. Wait a little, then try again.':'Error: '+e.message;
+const sendCode=email=>sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:authMode==='signup'}});
 $('auth').addEventListener('submit',async e=>{
-  e.preventDefault();const email=$('email').value.trim();if(!email)return;
-  const btn=e.target.querySelector('button');btn.disabled=true;$('authmsg').textContent='Sending…';
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:authMode==='signup'}});
-  btn.disabled=false;$('authmsg').textContent=error?(authMode==='login'&&/signups not allowed|user not found/i.test(error.message)?'No account uses this email. Choose Sign up to create one.':'Error: '+error.message):'📩 Check your email and click the link to sign in';
+  e.preventDefault();const btn=e.target.querySelector('button');
+  if(e.target.id==='otpf'){
+    const token=$('otp').value.replace(/\D/g,'');btn.disabled=true;$('authmsg').textContent='Checking…';
+    const {error}=await sb.auth.verifyOtp({email:otpFor,token,type:'email'});
+    if(error){btn.disabled=false;$('authmsg').textContent=authErr(error);$('otp').select()}return; // on success onAuthStateChange takes over
+  }
+  const email=$('email').value.trim();if(!email)return;
+  btn.disabled=true;$('authmsg').textContent='Sending…';
+  const {error}=await sendCode(email);
+  if(error){btn.disabled=false;$('authmsg').textContent=authErr(error);return}
+  otpFor=email;otpAt=Date.now();renderAuth();$('otp').focus();
 });
 $('auth').addEventListener('click',async e=>{
+  if(e.target.id==='otpback'){const v=otpFor;otpFor='';renderAuth();$('email').value=v;$('email').focus();return}
+  if(e.target.id==='otpre'){e.target.disabled=true;const {error}=await sendCode(otpFor);if(!error)otpAt=Date.now();renderAuth(error?authErr(error):'New code sent. Only the latest one works.');return}
   const am=e.target.closest('[data-am]');if(am){const v=$('email').value;authMode=am.dataset.am;renderAuth();$('email').value=v;$('auth').querySelector(`[data-am=${authMode}]`).focus();return}
   if(e.target.closest('#ghlogin')){const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+location.pathname}});if(error)$('authmsg').textContent='Error: '+error.message;return}
   if(e.target.id!=='logout')return;
@@ -816,7 +834,7 @@ route();
 if(window.supabase&&!SUPABASE_ANON_KEY.includes('YOUR-')){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   sb.auth.onAuthStateChange((event,session)=>{
-    const was=user&&user.id;user=session?session.user:null;if(!user||user.id!==was)synced=false;renderAuth();
+    const was=user&&user.id;user=session?session.user:null;if(user)otpFor='';if(!user||user.id!==was)synced=false;renderAuth();
     // don't await inside this callback (per Supabase docs), hence setTimeout
     if(user&&user.id!==was)setTimeout(pull,0);
     if(!user)setSync('Saving in this browser');
