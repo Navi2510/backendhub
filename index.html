@@ -317,14 +317,19 @@ function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]));loc
 const SUPABASE_URL='https://cemvrkfimvhbossgrtzo.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Z86geFa2c6RO06YMR3U-XQ_WunYENVR';
 // ==========================================================================================
-let sb=null,user=null,timer=null,writing=false,dirty=false;const readOnly=false;
+let sb=null,user=null,timer=null,writing=false,dirty=false,synced=false;const readOnly=false;
 function setSync(t){$('sync').textContent=t}
 // after a tick/star: save locally first, then to the cloud after 600ms (rapid clicks become one save)
-function changed(){saveLocal();render();if(user){setSync('Saving…');clearTimeout(timer);timer=setTimeout(flush,600)}}
+// Ticks made while logged out, or before the account's data has loaded, are marked 'unsynced'
+// and get added to the account on the next pull. Nothing is written to the account before that pull.
+const UNSYNCED='a2z-unsynced',OWNER='a2z-owner';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}return null};
+function changed(){saveLocal();render();if(!user||!synced)ls(UNSYNCED,'1');if(user&&synced){setSync('Saving…');clearTimeout(timer);timer=setTimeout(flush,600)}}
 async function flush(){
-  timer=null;if(!sb||!user)return;if(writing){dirty=true;return}
+  timer=null;if(!sb||!user||!synced)return;if(writing){dirty=true;return}
   writing=true;setSync('Saving…');
   const {error}=await sb.from('progress').upsert({user_id:user.id,done:[...done],revision:[...rev],updated_at:new Date().toISOString()});
+  ls(UNSYNCED,error?'1':null);
   setSync(error?'Save failed, check your connection and tick again':'✓ Saved · synced across devices');
   writing=false;if(dirty){dirty=false;flush()}
 }
@@ -334,8 +339,16 @@ async function pull(){
   setSync('Syncing…');
   const {data,error}=await sb.from('progress').select('done,revision').eq('user_id',user.id).maybeSingle();
   if(error){setSync('Sync failed, saving in this browser');return}
-  if(data){done=new Set(data.done||[]);rev=new Set(data.revision||[]);saveLocal();render();setSync('✓ Synced across devices')}
-  else await flush(); // first login: push this browser's existing progress to the cloud
+  const owner=ls(OWNER),mine=!owner||owner===user.id;
+  if(data){
+    const add=mine&&ls(UNSYNCED)==='1';
+    done=new Set([...(data.done||[]),...(add?done:[])]);rev=new Set([...(data.revision||[]),...(add?rev:[])]);
+    synced=true;ls(OWNER,user.id);saveLocal();render();
+    if(add)await flush();else setSync('✓ Synced across devices');
+  }else{ // first login: this browser's progress goes to the new account, unless it belongs to another account
+    if(!mine){done=new Set();rev=new Set();saveLocal();render()}
+    synced=true;ls(OWNER,user.id);await flush();
+  }
 }
 function renderAuth(msg){
   const a=$('auth');
@@ -621,7 +634,7 @@ route();
 if(window.supabase&&!SUPABASE_ANON_KEY.includes('YOUR-')){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   sb.auth.onAuthStateChange((event,session)=>{
-    const was=user&&user.id;user=session?session.user:null;renderAuth();
+    const was=user&&user.id;user=session?session.user:null;if(!user||user.id!==was)synced=false;renderAuth();
     // don't await inside this callback (per Supabase docs), hence setTimeout
     if(user&&user.id!==was)setTimeout(pull,0);
     if(!user)setSync('Saving in this browser');
