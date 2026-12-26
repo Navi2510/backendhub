@@ -94,15 +94,75 @@ header p{margin:4px 0 0;color:var(--muted)}
 #nav a,#nav span{padding:13px 10px 10px;border-bottom:4px solid transparent;color:#cfd6e4;text-decoration:none;font-size:15px}
 #nav span{color:#a3aec2}
 #nav a:hover{color:#fff}#nav a[aria-current]{color:#fff;font-weight:600;border-color:var(--accent)}
-.topnav a:focus-visible,.mod:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body[data-mod=home] :is(.big,.pct,.revchip,.bar,#pend,#revf,#exp,#col){display:none}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}
-.mod{display:flex;flex-direction:column;gap:9px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
-a.mod:hover{border-color:var(--accent)}
-.mod .mh{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono)}
-.mod b{font-family:var(--display);font-weight:800;font-size:21px}
-.mod .md{color:var(--muted);font-size:14px}.mod .bar{display:block!important;margin:0}
-.mod.soon{background:var(--track);border-color:transparent}.mod.soon .md{color:var(--ink)}
+.navin{max-width:1120px}
+#acct{margin-left:auto;background:none;border:1px solid #66748f;border-radius:7px;color:#fff;font:600 14px var(--body);padding:8px 14px;cursor:pointer}
+#acct:hover{border-color:#fff}
+/* Home */
+#hero{display:none;background:#1f2a3d;color:#fff}
+body[data-mod=home] #hero{display:block}
+body[data-mod=home] header{display:none}
+body[data-mod=home] .wrap{max-width:1120px;display:flex;flex-direction:column;padding-top:0}
+body[data-mod=home] .sum{display:contents}
+body[data-mod=home] .tools{order:1;margin:32px 0 0;flex-wrap:nowrap}
+body[data-mod=home] .tools input{padding:13px 16px;font-size:16px;border-radius:9px}
+body[data-mod=home] #list{order:2}
+body[data-mod=home] .auth{order:3;margin-top:64px;padding:26px 28px;border-radius:14px;background:var(--surface2);color:var(--ink);font-size:15px}
+body[data-mod=home] .auth[hidden]{display:none}
+body[data-mod=home] .auth input{padding:11px 14px}body[data-mod=home] .auth button{padding:11px 16px}
+body[data-mod=home] .auth #authmsg{flex-basis:100%;order:-1;font:800 22px var(--display)}
+body[data-mod=home] .sumrow{order:4;margin-top:12px}
+.heroin{max-width:1120px;margin:0 auto;padding:64px 16px 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.heroin h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.heroin>div>p{font-size:18px;line-height:1.55;color:#cfd6e4;margin:22px 0 30px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;color:#fff;border:1px solid #66748f}
+.cta a.go{background:var(--accent);border-color:var(--accent);color:#1a0d02}
+.cta a:hover{border-color:#fff}
+.nexton{margin:16px 0 0!important;font-size:15px!important}
+.demo{background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden}
+.demo .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.demo .dh b{font:800 18px var(--display)}
+.demo .seg{border-color:var(--line)}.demo .seg button{padding:7px 11px}.demo .seg button[aria-pressed=true]{background:#1f2a3d;color:#fff}
+.demo .db{padding:18px 20px 20px}
+.demo .prob{margin:0 0 10px;font:500 14px var(--mono);color:var(--muted)}
+.demo svg{display:block;width:100%;height:112px}
+.demo .chk{font:500 15px var(--mono);background:var(--surface2);border-radius:7px;padding:10px 12px;min-height:40px;box-sizing:border-box}
+.demo .nt{min-height:50px;margin:10px 0 14px;font-size:16px}.demo .nt p{margin:0}
+.demo .df{display:flex;align-items:center;gap:10px}
+.demo .df span{color:var(--muted);font-size:14px;margin-right:auto}
+.demo .df button{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.demo .df button.nx{background:#1f2a3d;border-color:#1f2a3d;color:#fff}
+:root[data-theme=dark] .demo .df button.nx,:root[data-theme=dark] .demo .seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1a0d02}
+.demo .df button:disabled{opacity:.45;cursor:default}
+:is(#hero,.home,#acct) :focus-visible,#acct:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.home h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:60px 0 8px}
+.home .lead{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:80ch}
+.path{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.path li{display:grid;grid-template-columns:44px minmax(150px,230px) minmax(0,1fr) auto;gap:8px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.path .no{font:800 20px var(--display);color:var(--accentInk)}
+.path h3{font:800 25px var(--display);letter-spacing:-.01em;margin:0}
+.path p{margin:0;font-size:16px;line-height:1.5}
+.path .st{color:var(--muted);font-size:15px;white-space:nowrap}
+.path .open{font-weight:600;font-size:16px;color:var(--accentInk)}
+.path .steps{grid-column:2/-1;display:flex;gap:4px;margin-top:12px}
+.steps button{flex:var(--n) 1 0;min-width:0;height:44px;padding:0;border:0;border-radius:5px;background:var(--track);overflow:hidden;cursor:pointer;position:relative}
+.steps button i{position:absolute;inset:auto 0 0 0;background:var(--done)}
+.steps button:hover{box-shadow:0 0 0 2px var(--accent)}
+.path .cap{grid-column:2/-1;color:var(--muted);font-size:15px}
+.inside{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 64px}
+.inside dl{margin:0}.inside dl div{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.inside dt{font-weight:600}.inside dd{margin:0;color:var(--muted)}
+.inside h3{font:800 19px var(--display);margin:13px 0 6px}
+.inside a{display:block;padding:12px 0;color:var(--accentInk);font-weight:600;font-size:17px}
+div.stephd{box-sizing:border-box;cursor:default}
+body[data-mod=home] .auth:has(#logout){background:none;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0}
+body[data-mod=home] .auth:has(#logout) button{background:none;border-color:var(--line);color:var(--ink)}
+.auth form{flex-wrap:wrap}.auth form input{flex:1 1 200px}
+@media (max-width:640px){#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px}#nav a,#nav span{font-size:14px;padding:9px 7px 7px}}
+@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.path li{grid-template-columns:32px 1fr auto}.path li>p{grid-column:2/-1;grid-row:2}.inside{grid-template-columns:1fr}.inside dl div{grid-template-columns:1fr}
+ .steps{flex-wrap:wrap}.steps button{flex:0 0 calc((100% - 32px)/9);height:36px}}
 .notes .q,.notes .colhd{grid-template-columns:28px 1fr 60px 48px 44px 44px}
 @media (max-width:480px){.notes .q,.notes .colhd{grid-template-columns:22px 1fr 44px 36px 34px 34px}}
 .quick{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0}
@@ -209,7 +269,8 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 @media (max-width:480px){.artin{font-size:15px}.dry{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topnav"><div class="navin"><a class="brand" href="#home">BackendHub</a><nav id="nav" aria-label="Modules"></nav></div></div>
+<div class="topnav"><div class="navin"><a class="brand" href="#home">BackendHub</a><nav id="nav" aria-label="Modules"></nav><button id="acct" type="button" hidden></button></div></div>
+<section id="hero"></section>
 <div class="wrap">
 <header>
   <h1 id="modT">BackendHub</h1>
@@ -233,7 +294,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/modules.js?v=1"></script>
+<script src="data/modules.js?v=2"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -267,7 +328,7 @@ function setMod(id){
   $('modP').textContent=cur?cur.desc:'Everything to become a full stack backend developer, in English and Hinglish';
   $('q').placeholder=cur?'Search '+cur.name+'…':'Search every module…';
   $('nav').innerHTML=`<a href="#home"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
-  render();
+  render();scrollTo(0,0);
 }
 function renderHome(){
   const ql=query.trim().toLowerCase();
@@ -276,11 +337,41 @@ function renderHome(){
       const rows=[...Object.values(m.pre).flatMap(p=>p.qs),...m.data.flatMap(s=>s.subs.flatMap(t=>t.qs))].filter(q=>q[0].toLowerCase().includes(ql));
       return rows.length?`<section class="step${m.id==='dsa'?'':' notes'}"><div class="stephd"><span class="t">${esc(m.name)}</span><span class="c">${rows.length}</span></div><div class="body">${rows.map((q,i)=>rowHtml(q,i+1)).join('')}</div></section>`:'';
     }).join('')||'<div class="empty">Nothing found.</div>';return}
-  $('list').innerHTML='<div class="mods">'+MODULES.map(m=>{
-    if(!m.data)return `<div class="mod soon"><b>${esc(m.name)}</b><span class="md">${esc(m.desc)}</span></div>`;
-    const n=count(done,m.main),t=m.main.size,r=count(rev,m.all);
-    return `<a class="mod" href="#${m.id}"><span class="mh"><b>${esc(m.name)}</b><span>${n}/${t}</span></span><span class="md">${esc(m.desc)}</span><span class="bar"><i style="width:${n/t*100}%"></i></span><span class="md">★ ${r} to revise</span></a>`}).join('')+'</div>';
+  const dsa=MODULES[0],qs=dsa.data.flatMap(x=>x.subs.flatMap(t=>t.qs)),n=count(done,dsa.main);
+  // next = first pending question after the last one ticked, else the first pending one
+  let last=-1;qs.forEach((q,i)=>{if(done.has(q[3]))last=i});
+  const next=qs.slice(last+1).find(q=>!done.has(q[3]))||qs.find(q=>!done.has(q[3]));
+  const arts=[...ARTS].filter(id=>dsa.all.has(id)).length;
+  $('heroT').innerHTML=`<h1>Become a full stack backend developer</h1><p>One place to learn and revise DSA, Java, Spring Boot, LLD and HLD. Every article goes step by step, in English and Hinglish.</p>`+
+    `<div class="cta"><a class="go" href="#dsa">${n?'Continue DSA':'Start with DSA'}</a>${next&&ARTS.has(next[3])?`<a href="#a/${next[3]}">Read the next article</a>`:''}</div>`+
+    (next?`<p class="nexton">Next for you: ${esc(next[0])}</p>`:'');
+  const strip=dsa.data.map((x,i)=>{const q=x.subs.flatMap(t=>t.qs),d=q.filter(y=>done.has(y[3])).length,t=esc(x.title.replace(/\s*\[.*$/,''))+', '+d+' of '+q.length+' done';
+    return `<button type="button" style="--n:${q.length}" data-go="${i}" title="${t}" aria-label="${t}"><i style="height:${d/q.length*100}%"></i></button>`}).join('');
+  $('list').innerHTML=`<div class="home"><h2>Five modules, in this order</h2><p class="lead">Start with problem solving, get solid in Java, then learn to build and design real systems.</p><ol class="path">`+
+    MODULES.map((m,i)=>{
+      if(!m.data)return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p><span class="st">${i===MODULES.findIndex(x=>!x.data)?'Up next':'Later'}</span></li>`;
+      const d=count(done,m.main),t=m.main.size,rv=count(rev,m.all);
+      return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p><a class="open" href="#${m.id}">Open ${esc(m.name)}</a>${m===dsa?`<div class="steps">${strip}</div>`:''}<span class="cap">${d} of ${t} done${rv?`, ${rv} marked for revision`:''}${m===dsa?'. Each block is one step of the sheet; pick one to open it.':''}</span></li>`}).join('')+
+    `</ol><h2>What you get in a DSA article</h2><p class="lead">The same layout every time, so revision is quick.</p><div class="inside"><dl>`+
+    [['The problem','Explained with examples before any code'],['Every approach','From brute force to optimal, with the thinking behind each'],['Dry run','A table and a picture for each step'],['Code','Java and C++, with time and space complexity'],['Common mistakes','What usually goes wrong, and the fix']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+
+    `</dl><div><h3>Try one</h3>`+[['s3-t2-q4',"Kadane's Algorithm"],['s9-t4-q4','LRU cache'],['s7-t3-q3','N Queen'],['s15-t4-q3',"Dijkstra's Algorithm"]].map(x=>`<a href="#a/${x[0]}">${x[1]}</a>`).join('')+`</div></div></div>`;
 }
+// hero demo: the real dry run of the Two Sum article, one step at a time
+let demo=null,demoAt=1;
+function drawDemo(){
+  if(!demo)return;const st=demo[demoAt],last=demoAt===demo.length-1;
+  $('heroD').innerHTML=`<div class="dh"><b>Two Sum</b><span class="seg" role="group" aria-label="Language"><button type="button" data-dl="en" aria-pressed="${artLang==='en'}">English</button><button type="button" data-dl="hi" aria-pressed="${artLang==='hi'}">Hinglish</button></span></div>`+
+    `<div class="db"><p class="prob">nums = [2, 6, 5, 8, 11], target = 14</p>${svgArrays(st.arrays)}<div class="chk">${esc(st.check||(last?'answer = [1, 3]':'sort the values first'))}</div><div class="nt" aria-live="polite">${md(st.note)}</div>`+
+    `<div class="df"><span>Step ${demoAt+1} of ${demo.length}</span><button type="button" data-dn="-1"${demoAt?'':' disabled'}>Back</button><button type="button" class="nx" data-dn="1">${last?'Start again':'Next step'}</button></div></div>`;
+}
+$('hero').innerHTML='<div class="heroin"><div id="heroT"></div><div class="demo" id="heroD" hidden></div></div>';
+fetch('articles/s3-t2-q1.json').then(x=>x.json()).then(A=>{demo=A.approaches.find(x=>x.key==='optimal').dry.steps;$('heroD').hidden=false;drawDemo()}).catch(()=>{});
+$('heroD').addEventListener('click',e=>{
+  const l=e.target.closest('[data-dl]'),b=e.target.closest('[data-dn]');if(!l&&!b)return;
+  if(l){artLang=l.dataset.dl;try{localStorage.setItem('a2z-lang',artLang)}catch(x){}}else demoAt=(demoAt+ +b.dataset.dn)%demo.length;
+  drawDemo();const k=l?`[data-dl=${l.dataset.dl}]`:`[data-dn="${b.dataset.dn}"]`,f=$('heroD').querySelector(k);if(f&&!f.disabled)f.focus();
+});
+$('acct').addEventListener('click',()=>{$('auth').scrollIntoView({block:'center'});const f=$('email')||$('logout');if(f)f.focus({preventScroll:true})});
 function rowHtml(q,num,cls){const d=done.has(q[3]);
   return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (!q[3].startsWith('s')?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
@@ -355,10 +446,11 @@ async function pull(){
 }
 function renderAuth(msg){
   const a=$('auth');
+  $('acct').hidden=!sb;$('acct').textContent=user?'Account':'Sign in';
   if(!sb){a.hidden=true;return}
   a.hidden=false;
   if(user){a.innerHTML=`<span>☁️ ${esc(user.email||'Logged in')}</span><button id="logout" type="button">Logout</button>`;return}
-  a.innerHTML=`<form id="loginf"><input id="email" type="email" required placeholder="Enter your email for a login link" aria-label="Email"><button type="submit">Send login link</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Sign in with GitHub</button><span id="authmsg">${esc(msg||'Sign in to sync your progress across devices')}</span>`;
+  a.innerHTML=`<form id="loginf"><input id="email" type="email" required placeholder="Enter your email for a login link" aria-label="Email"><button type="submit">Send login link</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Sign in with GitHub</button><span id="authmsg">${esc(msg||'Sign in to keep your progress on every device')}</span>`;
 }
 $('auth').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('email').value.trim();if(!email)return;
@@ -378,6 +470,7 @@ $('list').addEventListener('change',e=>{
 });
 $('list').addEventListener('click',e=>{
   const st=e.target.closest('.star');if(st){const id=st.dataset.rev;rev.has(id)?rev.delete(id):rev.add(id);changed();return}
+  const go=e.target.closest('[data-go]');if(go){location.hash='#dsa';setMod('dsa');openSteps=new Set([+go.dataset.go]);query='';render();const h=$('list').querySelector(`[data-step="${go.dataset.go}"]`);if(h)h.scrollIntoView({block:'center'});return}
   const b=e.target.closest('button.stephd');if(!b)return;const si=+b.dataset.step;
   openSteps.has(si)?openSteps.delete(si):openSteps.add(si);
   try{localStorage.setItem(openKey(),JSON.stringify([...openSteps]))}catch(e){}
