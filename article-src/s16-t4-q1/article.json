@@ -1,0 +1,412 @@
+{
+ "title": "Subset sum equal to target",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Subset+sum+equal+to+target"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of positive integers and a target `sum`, is there **any subset** whose elements add up to exactly `sum`?",
+  "hi": "Positive integers ka array aur target `sum`. Kya **koi subset** hai jiska sum exactly `sum` ho?"
+ },
+ "examples": [
+  {
+   "input": "arr = [2, 3, 1], sum = 4",
+   "output": "true",
+   "explain": {
+    "en": "3 + 1 = 4.",
+    "hi": "3 + 1 = 4."
+   }
+  },
+  {
+   "input": "arr = [3, 34, 4, 12, 5, 2], sum = 30",
+   "output": "false",
+   "explain": {
+    "en": "No combination reaches 30.",
+    "hi": "Koi combination 30 nahi banata."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n every element has 2 choices: in the subset or not  → 2ⁿ subsets\n but the only thing that matters later is HOW MUCH target is left\n state = (index i, target left)  → n × (sum+1) states\n f(i, t) = f(i-1, t)  ||  f(i-1, t - arr[i])\n           skip it        pick it\n```",
+  "hi": "```\n har element ki 2 choices: subset me ya nahi  → 2ⁿ subsets\n par aage sirf ye matter karta ki KITNA target bacha\n state = (index i, bacha target)  → n × (sum+1) states\n f(i, t) = f(i-1, t)  ||  f(i-1, t - arr[i])\n           skip           pick\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, target) = can some subset of arr[0..i] sum to target?**. Skip arr[i] → f(i−1, t); pick it (if it fits) → f(i−1, t − arr[i]); either one true is enough. Base case: target 0 → true; i = 0 → arr[0] == target. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, target) = arr[0..i] ka koi subset target bana sakta?** define karo. arr[i] skip → f(i−1, t); pick (fit ho to) → f(i−1, t − arr[i]); dono me se ek true kaafi. Base case: target 0 → true; i = 0 → arr[0] == target. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Base: target 0 → true; i = 0 → arr[0] == target.",
+     "notTake = f(i−1, target).",
+     "take = f(i−1, target − arr[i]) if it fits.",
+     "Return take || notTake."
+    ],
+    "hi": [
+     "Base: target 0 → true; i = 0 → arr[0] == target.",
+     "notTake = f(i−1, target).",
+     "take = f(i−1, target − arr[i]) agar fit ho.",
+     "take || notTake return."
+    ]
+   },
+   "oneLiner": {
+    "en": "pick / not-pick on (i, target).",
+    "hi": "(i, target) pe pick / not-pick."
+   },
+   "pseudo": "f(i, target):\n    if target == 0: return true\n    if i == 0: return arr[0] == target\n    notTake = f(i-1, target)\n    take = false\n    if arr[i] <= target: take = f(i-1, target - arr[i])\n    return take or notTake",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each element: pick or skip.",
+     "hi": "Har element: pick ya skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, target)"
+      ],
+      [
+       "CHOICES",
+       "notTake || take"
+      ],
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, target)"
+      ],
+      [
+       "CHOICES",
+       "notTake || take"
+      ],
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·K)",
+    "hi": "O(n·K)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (sum+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (sum+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][target] (-1 / 0 / 1) check / store",
+   "tc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "n·(K+1) states, O(1) each.",
+     "hi": "n·(K+1) states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n·K) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·K)",
+    "hi": "O(n·K)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (sum+1) iteratively. Start from the base case, then go row by row (i = 1..n−1), t = 1..sum, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (sum+1)) loop se bharo. Base case se shuru, phir row by row (i = 1..n−1), t = 1..sum, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[i][0] = true; dp[0][arr[0]] = true.",
+     "For i = 1..n−1, t = 1..K: notTake || take.",
+     "Answer dp[n−1][K]."
+    ],
+    "hi": [
+     "dp[i][0] = true; dp[0][arr[0]] = true.",
+     "i = 1..n−1, t = 1..K: notTake || take.",
+     "Answer dp[n−1][K]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[i][0] = true for all i\nif arr[0] <= K: dp[0][arr[0]] = true\nfor i in 1..n-1:\n    for t in 1..K:\n        notTake = dp[i-1][t]\n        take = arr[i] <= t ? dp[i-1][t - arr[i]] : false\n        dp[i][t] = take or notTake\nreturn dp[n-1][K]",
+   "tc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 1..K"
+      ],
+      [
+       "FILL",
+       "notTake || take"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 1..K"
+      ],
+      [
+       "FILL",
+       "notTake || take"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·K)",
+    "hi": "O(n·K)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row.",
+     "cur[t] = prev[t] || prev[t − arr[i]].",
+     "prev = cur; answer prev[K]."
+    ],
+    "hi": [
+     "prev = base row.",
+     "cur[t] = prev[t] || prev[t − arr[i]].",
+     "prev = cur; answer prev[K]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev[0] = true; prev[arr[0]] = true\nfor i in 1..n-1:\n    cur[0] = true\n    for t in 1..K: cur[t] = prev[t] or (arr[i] <= t and prev[t - arr[i]])\n    prev = cur\nreturn prev[K]",
+   "tc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(K)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Missing target == 0 base",
+    "hi": "target == 0 base bhoolna"
+   },
+   "f": {
+    "en": "Without it a path that already hit the target keeps going and may end false.",
+    "hi": "Iske bina target pe pahunch chuka path aage chalta aur false de sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "dp[0][arr[0]] when arr[0] > sum",
+    "hi": "arr[0] > sum pe dp[0][arr[0]]"
+   },
+   "f": {
+    "en": "Index out of bounds; guard with arr[0] <= sum.",
+    "hi": "Index out of bounds; arr[0] <= sum check karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "State (index, target left).",
+   "skip || pick.",
+   "This table is reused by the next 4 questions."
+  ],
+  "hi": [
+   "State (index, bacha target).",
+   "skip || pick.",
+   "Yahi table agle 4 questions me reuse hoti."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **arr = [2, 3, 1], sum = 4**.\n1. **What do we want?** Some subset adding to 4.\n2. **Look at the last element 1:** either it is in the subset (then [2, 3] must make 3) or it isn't ([2, 3] must make 4).\n3. **[2, 3] making 3:** pick 3 → [2] must make 0 → yes (empty). So the answer is true (3 + 1).\n4. **The question is always 'can arr[0..i] make t?'** → only n × (sum+1) different questions.\n5. **Each answer needs only row i−1** → table, then one row.",
+  "hi": "**arr = [2, 3, 1], sum = 4** lo.\n1. **Chahiye kya?** Koi subset jiska sum 4.\n2. **Aakhri element 1 dekho:** ya to subset me hai (tab [2, 3] ko 3 banana) ya nahi ([2, 3] ko 4 banana).\n3. **[2, 3] se 3:** 3 pick → [2] ko 0 banana → haan (khaali). To answer true (3 + 1).\n4. **Sawaal hamesha 'kya arr[0..i] se t ban sakta?'** → sirf n × (sum+1) alag sawaal.\n5. **Har answer ko sirf row i−1 chahiye** → table, phir ek row."
+ }
+}

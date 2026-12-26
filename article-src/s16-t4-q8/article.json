@@ -1,0 +1,424 @@
+{
+ "title": "Target Sum",
+ "links": [
+  {
+   "name": "LeetCode 494",
+   "url": "https://leetcode.com/problems/target-sum/"
+  }
+ ],
+ "problem": {
+  "en": "Put `+` or `−` in front of every number of `nums` so that the expression equals `target`. Count the ways.",
+  "hi": "`nums` ke har number ke aage `+` ya `−` lagao taaki result `target` ho. Tareeke gino."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 1, 1, 1, 1], target = 3",
+   "output": "5",
+   "explain": {
+    "en": "Exactly one number gets −: 5 choices.",
+    "hi": "Exactly ek number pe −: 5 choices."
+   }
+  },
+  {
+   "input": "nums = [1], target = 1",
+   "output": "1",
+   "explain": {
+    "en": "+1.",
+    "hi": "+1."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n '+' numbers form group P, '-' numbers form group N\n P - N = target,  P + N = total\n → N = (total - target) / 2\n → count subsets with sum N   = Count Partitions with difference 'target'\n```",
+  "hi": "```\n '+' wale numbers group P, '-' wale group N\n P - N = target,  P + N = total\n → N = (total - target) / 2\n → sum N wale subsets gino   = Count Partitions (difference 'target')\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, t) = number of subsets of nums[0..i] with sum t, t = (total − target)/2**. Signs split the array into a '+' group and a '−' group; count '−' groups with sum (total − target)/2. Base case: (total − target) < 0 or odd → 0; index 0 as in Count Subsets (zeros give 2). Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, t) = nums[0..i] ke sum t wale subsets, t = (total − target)/2** define karo. Signs array ko '+' aur '−' group me baant-te; sum (total − target)/2 wale '−' groups gino. Base case: (total − target) < 0 ya odd → 0; index 0 Count Subsets jaisa (zero → 2). Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "N = (total − target)/2 (0 if negative / odd).",
+     "Base i = 0: zero element → 2 ways for t = 0; else 1 if t == 0 or t == arr[0].",
+     "notTake = f(i−1, t), take = f(i−1, t − arr[i]).",
+     "Return the sum (no mod needed)."
+    ],
+    "hi": [
+     "N = (total − target)/2 (negative / odd ho to 0).",
+     "Base i = 0: zero element → t = 0 ke 2 tareeke; warna t == 0 ya t == arr[0] pe 1.",
+     "notTake = f(i−1, t), take = f(i−1, t − arr[i]).",
+     "Sum return (mod nahi)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "total = sum(nums)\nif total - target < 0 or odd: return 0\nK = (total - target) / 2\nf(i, t):\n    if i == 0:\n        if t == 0 and arr[0] == 0: return 2\n        if t == 0 or t == arr[0]: return 1\n        return 0\n    notTake = f(i-1, t)\n    take = arr[i] <= t ? f(i-1, t - arr[i]) : 0\n    return (notTake + take)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each element: pick or skip.",
+     "hi": "Har element: pick ya skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "N = (total − target)/2, count"
+      ],
+      [
+       "CHOICES",
+       "notTake + take"
+      ],
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "N = (total − target)/2, count"
+      ],
+      [
+       "CHOICES",
+       "notTake + take"
+      ],
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·N)",
+    "hi": "O(n·N)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (N+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (N+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "total = sum(nums)\nif total - target < 0 or odd: return 0\nK = (total - target) / 2\nsame + dp[i][t] check / store",
+   "tc": {
+    "v": "O(n·N)",
+    "why": {
+     "en": "n·(K+1) states, O(1) each.",
+     "hi": "n·(K+1) states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n·K) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·N)",
+    "hi": "O(n·N)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (N+1) iteratively. Start from the base case, then go row by row, t from 0, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (N+1)) loop se bharo. Base case se shuru, phir row by row, t 0 se, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Compute N.",
+     "Base row from index 0 (handle 0).",
+     "t starts at 0 because zeros change dp[i][0].",
+     "dp[i][t] = notTake + take."
+    ],
+    "hi": [
+     "N nikaalo.",
+     "Index 0 se base row (0 handle).",
+     "t 0 se, kyunki zeros dp[i][0] badalte.",
+     "dp[i][t] = notTake + take."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "total = sum(nums)\nif total - target < 0 or odd: return 0\nK = (total - target) / 2\ndp[0][0] = (arr[0] == 0) ? 2 : 1\nif arr[0] != 0 and arr[0] <= K: dp[0][arr[0]] = 1\nfor i in 1..n-1:\n    for t in 0..K:\n        dp[i][t] = dp[i-1][t] + (arr[i] <= t ? dp[i-1][t - arr[i]] : 0)\nreturn dp[n-1][K]",
+   "tc": {
+    "v": "O(n·N)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 0..N"
+      ],
+      [
+       "FILL",
+       "notTake + take"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 0..N"
+      ],
+      [
+       "FILL",
+       "notTake + take"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·N)",
+    "hi": "O(n·N)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row.",
+     "cur[t] = prev[t] + prev[t − arr[i]].",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = base row.",
+     "cur[t] = prev[t] + prev[t − arr[i]].",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "total = sum(nums)\nif total - target < 0 or odd: return 0\nK = (total - target) / 2\nprev = base row\nfor i in 1..n-1:\n    cur[t] = prev[t] + (arr[i] <= t ? prev[t - arr[i]] : 0)\n    prev = cur\nreturn prev[K]",
+   "tc": {
+    "v": "O(n·N)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(K)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Zeros in the array",
+    "hi": "Array me zeros"
+   },
+   "f": {
+    "en": "A 0 can be taken or not without changing the sum, doubling the count. That's why the base is 2 for arr[0] = 0, t = 0, and why t loops from 0.",
+    "hi": "0 lo ya na lo, sum same, count double. Isliye arr[0] = 0, t = 0 pe base 2, aur t loop 0 se."
+   }
+  },
+  {
+   "m": {
+    "en": "Plain ± recursion with memo on the running sum",
+    "hi": "Running sum pe ± recursion memo"
+   },
+   "f": {
+    "en": "Works but needs an offset for negative sums; the reduction keeps indices non-negative.",
+    "hi": "Chalta hai par negative sums ke liye offset chahiye; reduction se indices non-negative."
+   }
+  },
+  {
+   "m": {
+    "en": "Negative target",
+    "hi": "Negative target"
+   },
+   "f": {
+    "en": "total − target grows; if N > total no subset fits and the count is 0 naturally.",
+    "hi": "total − target badhta; N > total ho to count apne aap 0."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Signs = two groups.",
+   "N = (total − target)/2.",
+   "Exactly Count Partitions with d = target."
+  ],
+  "hi": [
+   "Signs = do groups.",
+   "N = (total − target)/2.",
+   "Bilkul Count Partitions, d = target."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 1, 1, 1, 1], target 3**.\n1. **What do we want?** Sign patterns that give 3.\n2. **The '+' numbers sum to P, the '−' numbers to N:** P − N = 3 and P + N = 5 → N = 1.\n3. **So pick which numbers get '−' so they sum to 1:** any single 1 → 5 ways.\n4. **That's Count Subsets with K = (total − target)/2.**\n5. **O(n·K) table instead of 2ⁿ sign patterns.**",
+  "hi": "**[1, 1, 1, 1, 1], target 3** lo.\n1. **Chahiye kya?** Sign patterns jo 3 dein.\n2. **'+' wale sum P, '−' wale N:** P − N = 3, P + N = 5 → N = 1.\n3. **To chuno kin numbers pe '−' taaki unka sum 1:** koi bhi ek 1 → 5 tareeke.\n4. **Ye Count Subsets hai, K = (total − target)/2.**\n5. **2ⁿ sign patterns ki jagah O(n·K) table.**"
+ }
+}

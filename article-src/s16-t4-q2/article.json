@@ -1,0 +1,416 @@
+{
+ "title": "Partition Equal Subset Sum",
+ "links": [
+  {
+   "name": "LeetCode 416",
+   "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+  }
+ ],
+ "problem": {
+  "en": "Can the array be split into **two subsets with equal sums**?",
+  "hi": "Kya array ko **do barabar sum wale subsets** me baant sakte?"
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 5, 11, 5]",
+   "output": "true",
+   "explain": {
+    "en": "[1, 5, 5] and [11], both 11.",
+    "hi": "[1, 5, 5] aur [11], dono 11."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 3, 5]",
+   "output": "false",
+   "explain": {
+    "en": "Total 11 is odd.",
+    "hi": "Total 11 odd hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n two equal halves → each half = total / 2\n total odd → impossible straight away\n otherwise: is there a subset with sum total/2 ?   (the rest is automatically the other half)\n → exactly 'Subset sum equal to target' with K = total/2\n```",
+  "hi": "```\n do barabar hisse → har hissa = total / 2\n total odd → seedha impossible\n warna: kya total/2 sum wala subset hai?   (baaki apne aap doosra hissa)\n → bilkul 'Subset sum equal to target', K = total/2\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, t) = can arr[0..i] make t (t ≤ total/2)?**. Same pick / not-pick as subset sum, target = total/2. Base case: total odd → false; target 0 → true; i = 0 → arr[0] == t. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, t) = arr[0..i] se t ban sakta (t ≤ total/2)?** define karo. Subset sum jaisa pick / not-pick, target = total/2. Base case: total odd → false; target 0 → true; i = 0 → arr[0] == t. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Odd total → false.",
+     "Base: target 0 → true; i = 0 → arr[0] == target.",
+     "notTake = f(i−1, target).",
+     "take = f(i−1, target − arr[i]) if it fits.",
+     "Return take || notTake."
+    ],
+    "hi": [
+     "Odd total → false.",
+     "Base: target 0 → true; i = 0 → arr[0] == target.",
+     "notTake = f(i−1, target).",
+     "take = f(i−1, target − arr[i]) agar fit ho.",
+     "take || notTake return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "total = sum(nums); if total odd: return false\nK = total / 2\nf(i, target):\n    if target == 0: return true\n    if i == 0: return arr[0] == target\n    notTake = f(i-1, target)\n    take = false\n    if arr[i] <= target: take = f(i-1, target - arr[i])\n    return take or notTake",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each element: pick or skip.",
+     "hi": "Har element: pick ya skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "odd total → false; K = total/2"
+      ],
+      [
+       "CHOICES",
+       "subset sum: notTake || take"
+      ],
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "odd total → false; K = total/2"
+      ],
+      [
+       "CHOICES",
+       "subset sum: notTake || take"
+      ],
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·total)",
+    "hi": "O(n·total)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (total/2 + 1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (total/2 + 1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "total = sum(nums); if total odd: return false\nK = total / 2\nsame + dp[i][target] (-1 / 0 / 1) check / store",
+   "tc": {
+    "v": "O(n·total)",
+    "why": {
+     "en": "n·(K+1) states, O(1) each.",
+     "hi": "n·(K+1) states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n·K) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·total)",
+    "hi": "O(n·total)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (total/2 + 1) iteratively. Start from the base case, then go row by row, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (total/2 + 1)) loop se bharo. Base case se shuru, phir row by row, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Odd total → false; K = total/2.",
+     "dp[i][0] = true; dp[0][arr[0]] = true.",
+     "For i = 1..n−1, t = 1..K: notTake || take.",
+     "Answer dp[n−1][K]."
+    ],
+    "hi": [
+     "Odd total → false; K = total/2.",
+     "dp[i][0] = true; dp[0][arr[0]] = true.",
+     "i = 1..n−1, t = 1..K: notTake || take.",
+     "Answer dp[n−1][K]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "total = sum(nums); if total odd: return false\nK = total / 2\ndp[i][0] = true for all i\nif arr[0] <= K: dp[0][arr[0]] = true\nfor i in 1..n-1:\n    for t in 1..K:\n        notTake = dp[i-1][t]\n        take = arr[i] <= t ? dp[i-1][t - arr[i]] : false\n        dp[i][t] = take or notTake\nreturn dp[n-1][K]",
+   "tc": {
+    "v": "O(n·total)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 1..K"
+      ],
+      [
+       "FILL",
+       "subset sum: notTake || take"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "t = 0 → T; i = 0 → a[0] == t"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 1..K"
+      ],
+      [
+       "FILL",
+       "subset sum: notTake || take"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·total)",
+    "hi": "O(n·total)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row.",
+     "cur[t] = prev[t] || prev[t − arr[i]].",
+     "prev = cur; answer prev[K]."
+    ],
+    "hi": [
+     "prev = base row.",
+     "cur[t] = prev[t] || prev[t − arr[i]].",
+     "prev = cur; answer prev[K]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "total = sum(nums); if total odd: return false\nK = total / 2\nprev[0] = true; prev[arr[0]] = true\nfor i in 1..n-1:\n    cur[0] = true\n    for t in 1..K: cur[t] = prev[t] or (arr[i] <= t and prev[t - arr[i]])\n    prev = cur\nreturn prev[K]",
+   "tc": {
+    "v": "O(n·total)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(K)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the odd check",
+    "hi": "Odd check bhoolna"
+   },
+   "f": {
+    "en": "total/2 rounds down and you may answer true wrongly.",
+    "hi": "total/2 round down hota, galat true aa sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "Looking for both halves",
+    "hi": "Dono hisse dhoondhna"
+   },
+   "f": {
+    "en": "If one subset is total/2 the rest is too.",
+    "hi": "Ek subset total/2 ho to baaki bhi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Equal halves ⇔ subset with sum total/2.",
+   "Odd total → false.",
+   "Reuse subset-sum DP."
+  ],
+  "hi": [
+   "Barabar hisse ⇔ total/2 ka subset.",
+   "Odd total → false.",
+   "Subset-sum DP reuse."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 2, 3]**, total 6.\n1. **What do we want?** Two groups with equal sums.\n2. **Each group must then be 6 / 2 = 3.** If total were odd, stop: impossible.\n3. **Find any subset with sum 3:** {3} or {1, 2}. The leftover automatically sums to 3.\n4. **So the question is subset sum with K = total/2.**\n5. **Same table as before** → O(n·total/2).",
+  "hi": "**[1, 2, 3]** lo, total 6.\n1. **Chahiye kya?** Do groups barabar sum ke.\n2. **Har group 6 / 2 = 3 hona chahiye.** Total odd ho to ruk jao: impossible.\n3. **Sum 3 ka koi subset dhoondo:** {3} ya {1, 2}. Bacha hua apne aap 3.\n4. **To sawaal subset sum hai, K = total/2.**\n5. **Pehle wali table** → O(n·total/2)."
+ }
+}

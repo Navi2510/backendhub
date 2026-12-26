@@ -1,0 +1,412 @@
+{
+ "title": "0/1 Knapsack",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=0+-+1+Knapsack+Problem"
+  }
+ ],
+ "problem": {
+  "en": "Items with weights `wt[i]` and values `val[i]`, a bag of capacity `W`. Take each item **at most once**; maximise total value without exceeding `W`.",
+  "hi": "Items: weight `wt[i]`, value `val[i]`; bag capacity `W`. Har item **max ek baar**; `W` se zyada nahi, total value maximum."
+ },
+ "examples": [
+  {
+   "input": "W = 5, wt = [1, 2, 4, 5], val = [5, 4, 8, 6]",
+   "output": "13",
+   "explain": {
+    "en": "Items 0 and 2: weight 5, value 5 + 8.",
+    "hi": "Items 0 aur 2: weight 5, value 5 + 8."
+   }
+  },
+  {
+   "input": "W = 3, wt = [4, 5], val = [1, 2]",
+   "output": "0",
+   "explain": {
+    "en": "Nothing fits.",
+    "hi": "Kuch fit nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n greedy by value/weight fails: W=4, (wt,val) = (3,6),(2,3),(2,3) → greedy 6, best 3+3=6? try W=4,(3,7),(2,4),(2,4): greedy 7, best 8\n every item: take it (if it fits) or leave it\n state = (item index, capacity left)\n f(i, w) = max( f(i-1, w),  val[i] + f(i-1, w - wt[i]) )\n```",
+  "hi": "```\n value/weight greedy fail: W=4, (3,7),(2,4),(2,4): greedy 7, best 8\n har item: lo (fit ho to) ya chhodo\n state = (item index, bachi capacity)\n f(i, w) = max( f(i-1, w),  val[i] + f(i-1, w - wt[i]) )\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, w) = max value from items 0..i with capacity w**. Leave item i → f(i−1, w); take it (if wt[i] ≤ w) → val[i] + f(i−1, w − wt[i]); take the max. Base case: i = 0 → val[0] if wt[0] ≤ w else 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, w) = items 0..i, capacity w → max value** define karo. Item i chhodo → f(i−1, w); lo (wt[i] ≤ w) → val[i] + f(i−1, w − wt[i]); max lo. Base case: i = 0 → wt[0] ≤ w ho to val[0], warna 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Base: item 0 fits → val[0] else 0.",
+     "notTake = f(i−1, w).",
+     "take = val[i] + f(i−1, w − wt[i]) if it fits.",
+     "Return max."
+    ],
+    "hi": [
+     "Base: item 0 fit → val[0] warna 0.",
+     "notTake = f(i−1, w).",
+     "take = val[i] + f(i−1, w − wt[i]) agar fit.",
+     "max return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, w):\n    if i == 0: return wt[0] <= w ? val[0] : 0\n    notTake = f(i-1, w)\n    take = -∞\n    if wt[i] <= w: take = val[i] + f(i-1, w - wt[i])\n    return max(take, notTake)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each element: pick or skip.",
+     "hi": "Har element: pick ya skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, w) = max value"
+      ],
+      [
+       "CHOICES",
+       "max(leave, val[i] + f(i−1, w − wt[i]))"
+      ],
+      [
+       "BASE",
+       "i = 0 → val[0] if fits"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, w) = max value"
+      ],
+      [
+       "CHOICES",
+       "max(leave, val[i] + f(i−1, w − wt[i]))"
+      ],
+      [
+       "BASE",
+       "i = 0 → fit ho to val[0]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·W)",
+    "hi": "O(n·W)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (W+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (W+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][w] check / store",
+   "tc": {
+    "v": "O(n·W)",
+    "why": {
+     "en": "n·(W+1) states, O(1) each.",
+     "hi": "n·(W+1) states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n·K) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·W)",
+    "hi": "O(n·W)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (W+1) iteratively. Start from the base case, then go row by row, w = 0..W, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (W+1)) loop se bharo. Base case se shuru, phir row by row, w = 0..W, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Row 0: val[0] for every w ≥ wt[0].",
+     "dp[i][w] = max(notTake, take).",
+     "Answer dp[n−1][W]."
+    ],
+    "hi": [
+     "Row 0: har w ≥ wt[0] pe val[0].",
+     "dp[i][w] = max(notTake, take).",
+     "Answer dp[n−1][W]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "for w in wt[0]..W: dp[0][w] = val[0]\nfor i in 1..n-1:\n    for w in 0..W:\n        dp[i][w] = max(dp[i-1][w], wt[i] <= w ? val[i] + dp[i-1][w - wt[i]] : -∞)\nreturn dp[n-1][W]",
+   "tc": {
+    "v": "O(n·W)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i = 0 → val[0] if fits"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, w = 0..W"
+      ],
+      [
+       "FILL",
+       "max(leave, val[i] + f(i−1, w − wt[i]))"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i = 0 → fit ho to val[0]"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, w = 0..W"
+      ],
+      [
+       "FILL",
+       "max(leave, val[i] + f(i−1, w − wt[i]))"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·W)",
+    "hi": "O(n·W)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row.",
+     "cur[w] = max(prev[w], val[i] + prev[w − wt[i]]).",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = base row.",
+     "cur[w] = max(prev[w], val[i] + prev[w − wt[i]]).",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = base row\nfor i in 1..n-1:\n    cur[w] = max(prev[w], val[i] + prev[w - wt[i]])\n    prev = cur\nreturn prev[W]",
+   "tc": {
+    "v": "O(n·W)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(K)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Greedy by ratio",
+    "hi": "Ratio se greedy"
+   },
+   "f": {
+    "en": "Works only for fractional knapsack (Step 12); 0/1 needs DP.",
+    "hi": "Sirf fractional knapsack (Step 12) me; 0/1 ko DP chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Single 1-D array going left → right",
+    "hi": "1-D array left → right"
+   },
+   "f": {
+    "en": "With one array you must loop w from W down to 0, otherwise an item is taken twice.",
+    "hi": "Ek array ho to w ko W se 0 ki taraf chalao, warna item do baar le liya jaata."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "take / not-take on (item, capacity).",
+   "Row i reads only row i−1 → O(W) space.",
+   "Same skeleton as subset sum, with max and values."
+  ],
+  "hi": [
+   "(item, capacity) pe take / not-take.",
+   "Row i sirf row i−1 → O(W) space.",
+   "Subset sum jaisa dhaancha, max aur values ke saath."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **W = 5, wt = [1, 2, 4, 5], val = [5, 4, 8, 6]**.\n1. **What do we want?** The most value that fits in 5.\n2. **Last item (wt 5, val 6):** take it → nothing else fits → 6. Leave it → best of the first 3 items in capacity 5.\n3. **First 3 items in 5:** take item 2 (wt 4, val 8) → 1 left → item 0 (val 5) → 13. Leave it → items 0, 1 → 9.\n4. **max(6, 13) = 13.** The sub-question is always '(items 0..i, capacity w)'.\n5. **n × (W+1) states** → table, then one row.",
+  "hi": "**W = 5, wt = [1, 2, 4, 5], val = [5, 4, 8, 6]** lo.\n1. **Chahiye kya?** 5 me fit hone wali max value.\n2. **Aakhri item (wt 5, val 6):** lo → aur kuch fit nahi → 6. Chhodo → pehle 3 items, capacity 5 ka best.\n3. **Pehle 3 items, 5 me:** item 2 lo (wt 4, val 8) → 1 bacha → item 0 (val 5) → 13. Chhodo → items 0, 1 → 9.\n4. **max(6, 13) = 13.** Sub-sawaal hamesha '(items 0..i, capacity w)'.\n5. **n × (W+1) states** → table, phir ek row."
+ }
+}

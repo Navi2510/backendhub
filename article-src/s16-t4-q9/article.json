@@ -1,0 +1,410 @@
+{
+ "title": "Coin Change 2",
+ "links": [
+  {
+   "name": "LeetCode 518",
+   "url": "https://leetcode.com/problems/coin-change-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Count the **combinations** (order doesn't matter) of coins (unlimited supply) that make `amount`.",
+  "hi": "`amount` banane ke **combinations** (order matter nahi) gino; coins unlimited."
+ },
+ "examples": [
+  {
+   "input": "amount = 5, coins = [1, 2, 5]",
+   "output": "4",
+   "explain": {
+    "en": "5 · 2+2+1 · 2+1+1+1 · 1+1+1+1+1.",
+    "hi": "5 · 2+2+1 · 2+1+1+1 · 1+1+1+1+1."
+   }
+  },
+  {
+   "input": "amount = 3, coins = [2]",
+   "output": "0",
+   "explain": {
+    "en": "Impossible.",
+    "hi": "Impossible."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n Minimum Coins asked MIN  → here we COUNT → min becomes +\n f(i, T) = f(i-1, T) + f(i, T - coin[i])\n deciding coin by coin (index order) means 1+2 and 2+1 are the same combination ✅\n base i = 0: T divisible by coin[0] → 1 way else 0\n```",
+  "hi": "```\n Minimum Coins me MIN → yahan COUNT → min ki jagah +\n f(i, T) = f(i-1, T) + f(i, T - coin[i])\n coin by coin (index order) decide karne se 1+2 aur 2+1 ek hi combination ✅\n base i = 0: T coin[0] se divide → 1 tareeka warna 0\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": ">> O(2ⁿ)",
+    "hi": ">> O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, T) = combinations of coins[0..i] (unlimited) that make T**. Skip coin i → f(i−1, T); use it once more → f(i, T − coin[i]); add them. Base case: i = 0 → 1 if T % coin[0] == 0 else 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, T) = coins[0..i] (unlimited) se T ke combinations** define karo. Coin i skip → f(i−1, T); ek aur baar use → f(i, T − coin[i]); dono jodo. Base case: i = 0 → T % coin[0] == 0 ho to 1, warna 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Base i = 0: divisible → 1 else 0.",
+     "notTake = f(i−1, T); take = f(i, T − coin[i]).",
+     "Return the sum."
+    ],
+    "hi": [
+     "Base i = 0: divisible → 1 warna 0.",
+     "notTake = f(i−1, T); take = f(i, T − coin[i]).",
+     "Sum return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, T):\n    if i == 0: return T % coin[0] == 0 ? 1 : 0\n    notTake = f(i-1, T)\n    take = coin[i] <= T ? f(i, T - coin[i]) : 0\n    return notTake + take",
+   "tc": {
+    "v": ">> O(2ⁿ)",
+    "why": {
+     "en": "Exponential branching.",
+     "hi": "Exponential branching."
+    }
+   },
+   "sc": {
+    "v": "O(amount)",
+    "why": {
+     "en": "Depth.",
+     "hi": "Depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, T) = ways"
+      ],
+      [
+       "CHOICES",
+       "skip + f(i, T − c[i])"
+      ],
+      [
+       "BASE",
+       "i = 0 → 1 if divisible"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, T) = ways"
+      ],
+      [
+       "CHOICES",
+       "skip + f(i, T − c[i])"
+      ],
+      [
+       "BASE",
+       "i = 0 → divisible ho to 1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·amount)",
+    "hi": "O(n·amount)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (amount+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (amount+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][T] check / store",
+   "tc": {
+    "v": "O(n·amount)",
+    "why": {
+     "en": "Each state once.",
+     "hi": "Har state ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·amount) + O(amount)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·amount)",
+    "hi": "O(n·amount)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (amount+1) iteratively. Start from the base case, then go row by row, T left to right, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (amount+1)) loop se bharo. Base case se shuru, phir row by row, T left se right, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Row 0 from coin 0.",
+     "dp[i][T] = dp[i−1][T] + dp[i][T − coin].",
+     "Answer dp[n−1][amount]."
+    ],
+    "hi": [
+     "Coin 0 se row 0.",
+     "dp[i][T] = dp[i−1][T] + dp[i][T − coin].",
+     "Answer dp[n−1][amount]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0][T] = T % coin[0] == 0 ? 1 : 0\nfor i in 1..n-1:\n    for T in 0..amount:\n        dp[i][T] = dp[i-1][T] + (coin[i] <= T ? dp[i][T - coin[i]] : 0)\nreturn dp[n-1][amount]",
+   "tc": {
+    "v": "O(n·amount)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·amount)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i = 0 → 1 if divisible"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, T left → right"
+      ],
+      [
+       "FILL",
+       "skip + f(i, T − c[i])"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i = 0 → divisible ho to 1"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, T left → right"
+      ],
+      [
+       "FILL",
+       "skip + f(i, T − c[i])"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·amount)",
+    "hi": "O(n·amount)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i reads row i−1 and its own earlier cells. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i, row i−1 aur apni pichhli cells padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = row 0.",
+     "cur[T] = prev[T] + cur[T − coin].",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = row 0.",
+     "cur[T] = prev[T] + cur[T − coin].",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = base row\nfor i in 1..n-1:\n    cur[T] = prev[T] + cur[T - coin[i]]\n    prev = cur\nreturn prev[amount]",
+   "tc": {
+    "v": "O(n·amount)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(amount)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev + cur (cur reused)"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev + cur (cur reuse)"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting permutations",
+    "hi": "Permutations ginna"
+   },
+   "f": {
+    "en": "Looping amount outside and coins inside counts 1+2 and 2+1 separately (that's Combination Sum IV). Coins outside → combinations.",
+    "hi": "Bahar amount, andar coins → 1+2 aur 2+1 alag (Combination Sum IV). Bahar coins → combinations."
+   }
+  },
+  {
+   "m": {
+    "en": "Overflow in C++",
+    "hi": "C++ me overflow"
+   },
+   "f": {
+    "en": "Unused table cells can exceed 64 bits; the final answer fits int, so use unsigned (wrap-around) or long and cast.",
+    "hi": "Kuch cells 64 bit se bade; final answer int me, to unsigned (wrap) ya long use karke cast."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Same as Minimum Coins with + instead of min.",
+   "Index order = combinations, not permutations.",
+   "Space: cur[T − coin] from the same row."
+  ],
+  "hi": [
+   "Minimum Coins jaisa, min ki jagah +.",
+   "Index order = combinations, permutations nahi.",
+   "Space: same row se cur[T − coin]."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **amount = 5, coins = [1, 2, 5]**.\n1. **What do we want?** Number of different multisets of coins summing to 5.\n2. **Decide coin 5 first:** use it (0 left → 1 way) or never use it (make 5 from [1, 2]).\n3. **[1, 2] for 5:** number of 2s can be 0, 1 or 2 → 3 ways. Total 1 + 3 = 4.\n4. **Because we finish one coin before moving to the next**, each multiset is counted once.\n5. **Same table as Minimum Coins**, adding instead of taking the min.",
+  "hi": "**amount = 5, coins = [1, 2, 5]** lo.\n1. **Chahiye kya?** 5 banane wale alag coin-multisets ki ginti.\n2. **Pehle coin 5 decide:** use (0 bacha → 1 tareeka) ya kabhi nahi ([1, 2] se 5).\n3. **[1, 2] se 5:** 2s ki ginti 0, 1 ya 2 → 3 tareeke. Total 1 + 3 = 4.\n4. **Ek coin poora decide karke agle pe jaate**, isliye har multiset ek baar gina jaata.\n5. **Minimum Coins wali table**, min ki jagah +."
+ }
+}

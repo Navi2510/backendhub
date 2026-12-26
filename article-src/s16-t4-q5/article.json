@@ -1,0 +1,424 @@
+{
+ "title": "Count Partitions with Given Difference",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Partitions+with+Given+Difference"
+  }
+ ],
+ "problem": {
+  "en": "Split `arr` (non-negative) into two subsets S1, S2 with `S1 ≥ S2` and `S1 − S2 = d`. Count the ways, modulo 10⁹ + 7.",
+  "hi": "`arr` (non-negative) ko S1, S2 me baanto, `S1 ≥ S2` aur `S1 − S2 = d`. Tareeke gino, 10⁹ + 7 modulo."
+ },
+ "examples": [
+  {
+   "input": "arr = [5, 2, 6, 4], d = 3",
+   "output": "1",
+   "explain": {
+    "en": "{6, 4} = 10 and {5, 2} = 7.",
+    "hi": "{6, 4} = 10 aur {5, 2} = 7."
+   }
+  },
+  {
+   "input": "arr = [1, 1, 2, 3], d = 1",
+   "output": "3",
+   "explain": {
+    "en": "S2 = 3: {1, 2}, {1', 2}, {3}.",
+    "hi": "S2 = 3: {1, 2}, {1', 2}, {3}."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n S1 - S2 = D   and   S1 + S2 = total\n → S2 = (total - D) / 2\n total - D negative or odd → 0 ways\n else count subsets with sum S2   (each such subset fixes the split)\n```",
+  "hi": "```\n S1 - S2 = D   aur   S1 + S2 = total\n → S2 = (total - D) / 2\n total - D negative ya odd → 0 tareeke\n warna S2 sum wale subsets gino   (har aisa subset split fix karta)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ)",
+    "hi": "O(2ⁿ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, t) = number of subsets of arr[0..i] with sum t, with t = (total − d)/2**. Reduce to Count Subsets with Sum K, then the same skip + pick count. Base case: (total − d) < 0 or odd → 0; index 0 as in Count Subsets. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, t) = arr[0..i] ke sum t wale subsets, t = (total − d)/2** define karo. Count Subsets with Sum K me badlo, phir wahi skip + pick count. Base case: (total − d) < 0 ya odd → 0; index 0 Count Subsets jaisa. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "S2 = (total − d)/2 (0 if negative / odd).",
+     "Base i = 0: zero element → 2 ways for t = 0; else 1 if t == 0 or t == arr[0].",
+     "notTake = f(i−1, t), take = f(i−1, t − arr[i]).",
+     "Return the sum (mod)."
+    ],
+    "hi": [
+     "S2 = (total − d)/2 (negative / odd ho to 0).",
+     "Base i = 0: zero element → t = 0 ke 2 tareeke; warna t == 0 ya t == arr[0] pe 1.",
+     "notTake = f(i−1, t), take = f(i−1, t − arr[i]).",
+     "Sum (mod) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "total = sum(arr)\nif total - d < 0 or (total - d) odd: return 0\nK = (total - d) / 2\nf(i, t):\n    if i == 0:\n        if t == 0 and arr[0] == 0: return 2\n        if t == 0 or t == arr[0]: return 1\n        return 0\n    notTake = f(i-1, t)\n    take = arr[i] <= t ? f(i-1, t - arr[i]) : 0\n    return (notTake + take) % MOD",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Each element: pick or skip.",
+     "hi": "Har element: pick ya skip."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "S2 = (total − d)/2, count"
+      ],
+      [
+       "CHOICES",
+       "notTake + take"
+      ],
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "S2 = (total − d)/2, count"
+      ],
+      [
+       "CHOICES",
+       "notTake + take"
+      ],
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·S2)",
+    "hi": "O(n·S2)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp n × (S2+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp (n × (S2+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "total = sum(arr)\nif total - d < 0 or (total - d) odd: return 0\nK = (total - d) / 2\nsame + dp[i][t] check / store",
+   "tc": {
+    "v": "O(n·S2)",
+    "why": {
+     "en": "n·(K+1) states, O(1) each.",
+     "hi": "n·(K+1) states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n·K) + O(n)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·S2)",
+    "hi": "O(n·S2)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp n × (S2+1) iteratively. Start from the base case, then go row by row, t from 0, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp (n × (S2+1)) loop se bharo. Base case se shuru, phir row by row, t 0 se, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Compute S2.",
+     "Base row from index 0 (handle 0).",
+     "t starts at 0 because zeros change dp[i][0].",
+     "dp[i][t] = notTake + take."
+    ],
+    "hi": [
+     "S2 nikaalo.",
+     "Index 0 se base row (0 handle).",
+     "t 0 se, kyunki zeros dp[i][0] badalte.",
+     "dp[i][t] = notTake + take."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "total = sum(arr)\nif total - d < 0 or (total - d) odd: return 0\nK = (total - d) / 2\ndp[0][0] = (arr[0] == 0) ? 2 : 1\nif arr[0] != 0 and arr[0] <= K: dp[0][arr[0]] = 1\nfor i in 1..n-1:\n    for t in 0..K:\n        dp[i][t] = dp[i-1][t] + (arr[i] <= t ? dp[i-1][t - arr[i]] : 0)\nreturn dp[n-1][K]",
+   "tc": {
+    "v": "O(n·S2)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·K)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 0..S2"
+      ],
+      [
+       "FILL",
+       "notTake + take"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "odd / negative → 0; zero base 2"
+      ],
+      [
+       "ORDER",
+       "i = 1..n−1, t = 0..S2"
+      ],
+      [
+       "FILL",
+       "notTake + take"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·S2)",
+    "hi": "O(n·S2)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = base row.",
+     "cur[t] = prev[t] + prev[t − arr[i]].",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = base row.",
+     "cur[t] = prev[t] + prev[t − arr[i]].",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "total = sum(arr)\nif total - d < 0 or (total - d) odd: return 0\nK = (total - d) / 2\nprev = base row\nfor i in 1..n-1:\n    cur[t] = prev[t] + (arr[i] <= t ? prev[t - arr[i]] : 0)\n    prev = cur\nreturn prev[K]",
+   "tc": {
+    "v": "O(n·S2)",
+    "why": {
+     "en": "Same loops.",
+     "hi": "Wahi loops."
+    }
+   },
+   "sc": {
+    "v": "O(K)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Zeros in the array",
+    "hi": "Array me zeros"
+   },
+   "f": {
+    "en": "A 0 can be taken or not without changing the sum, doubling the count. That's why the base is 2 for arr[0] = 0, t = 0, and why t loops from 0.",
+    "hi": "0 lo ya na lo, sum same, count double. Isliye arr[0] = 0, t = 0 pe base 2, aur t loop 0 se."
+   }
+  },
+  {
+   "m": {
+    "en": "Not checking parity",
+    "hi": "Parity check nahi"
+   },
+   "f": {
+    "en": "(total − d) odd means S2 isn't an integer → 0.",
+    "hi": "(total − d) odd → S2 integer nahi → 0."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting S1 instead",
+    "hi": "S1 ginna"
+   },
+   "f": {
+    "en": "Either works, but S2 = (total − d)/2 is the smaller target → smaller table.",
+    "hi": "Dono chalte, par S2 = (total − d)/2 chhota target → chhoti table."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Two equations → S2 = (total − d)/2.",
+   "Then Count Subsets with Sum K.",
+   "Same trick solves Target Sum."
+  ],
+  "hi": [
+   "Do equations → S2 = (total − d)/2.",
+   "Phir Count Subsets with Sum K.",
+   "Yahi trick Target Sum solve karti."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[1, 1, 2, 3], d = 1**, total 7.\n1. **What do we want?** Splits where the bigger part beats the smaller by exactly 1.\n2. **Write the two facts:** S1 − S2 = 1, S1 + S2 = 7 → S2 = 3, S1 = 4.\n3. **So any subset with sum 3 is a valid S2** (the rest is 4). Subsets with sum 3: {1, 2}, {1', 2}, {3}.\n4. **Answer 3.** If (7 − d) were odd or negative there'd be no split at all.\n5. **The whole problem is Count Subsets with K = (total − d)/2.**",
+  "hi": "**[1, 1, 2, 3], d = 1** lo, total 7.\n1. **Chahiye kya?** Aise splits jahan bada hissa chhote se exactly 1 zyada.\n2. **Do facts:** S1 − S2 = 1, S1 + S2 = 7 → S2 = 3, S1 = 4.\n3. **To sum 3 ka koi bhi subset valid S2** (baaki 4). Sum 3 ke subsets: {1, 2}, {1', 2}, {3}.\n4. **Answer 3.** (7 − d) odd ya negative hota to koi split nahi.\n5. **Poora problem Count Subsets hai, K = (total − d)/2.**"
+ }
+}
