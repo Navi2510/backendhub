@@ -1,5 +1,6 @@
 {
  "ids": [
+  "java-s1-t1-q2",
   "s1-t1-q1",
   "s1-t1-q2",
   "s1-t1-q3",
@@ -411,6 +412,7 @@
   "s16-t4-q9"
  ],
  "titles": {
+  "java-s1-t1-q2": "Stack and Heap: where an object lives",
   "s1-t1-q1": "User Input / Output",
   "s1-t1-q2": "Data Types",
   "s1-t1-q3": "If Else Statements",

@@ -1,6 +1,13 @@
-# striver-a2z-tracker
+# BackendHub
 
-Striver A2Z DSA sheet tracker (GitHub Pages + Supabase sync) with Striver-style articles.
+Study and revision notes for a backend developer: DSA (Striver A2Z), Java, then Spring Boot, LLD and HLD.
+GitHub Pages + Supabase sync.
+
+## Modules
+
+The list is in `data/modules.js`; the DSA sheet is in `data/dsa.js`. Each module opens at `#<module-id>` (e.g. `#java`).
+Topic ids are `<module>-s<section>-t<group>-q<topic>` (e.g. `java-s1-t1-q2`). DSA ids have no prefix.
+Ids come from position, so add new topics at the end of a group.
 
 ## Articles
 
