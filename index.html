@@ -129,7 +129,7 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
 .demo .prob{margin:0 0 10px;font:500 14px var(--mono);color:var(--muted)}
 .demo svg{display:block;width:100%;height:112px}
 .demo .chk{font:500 15px var(--mono);background:var(--surface2);border-radius:7px;padding:10px 12px;min-height:40px;box-sizing:border-box}
-.demo .nt{min-height:50px;margin:10px 0 14px;font-size:16px}.demo .nt p{margin:0}
+.demo .nt{min-height:26px;margin:10px 0 12px;font-size:16px}.demo .nt p{margin:0}
 .demo .df{display:flex;align-items:center;gap:10px}
 .demo .df span{color:var(--muted);font-size:14px;margin-right:auto}
 .demo .df button{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--body);cursor:pointer}
@@ -151,18 +151,53 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
 .steps button i{position:absolute;inset:auto 0 0 0;background:var(--done)}
 .steps button:hover{box-shadow:0 0 0 2px var(--accent)}
 .path .cap{grid-column:2/-1;color:var(--muted);font-size:15px}
-.inside{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 64px}
-.inside dl{margin:0}.inside dl div{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
-.inside dt{font-weight:600}.inside dd{margin:0;color:var(--muted)}
-.inside h3{font:800 19px var(--display);margin:13px 0 6px}
-.inside a{display:block;padding:12px 0;color:var(--accentInk);font-weight:600;font-size:17px}
+.demo .cd{margin:0 0 14px;background:#0f1420;color:#dfe4ee;border-radius:9px;padding:9px 0;font:500 13px/1.72 var(--mono);overflow-x:auto}
+.cd span{display:block;white-space:pre;padding:0 14px;border-left:3px solid transparent}
+.cd span.on{background:#5a2c0b;border-left-color:var(--accent);color:#fff}
+.gal{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.gal .tabs{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.gal .tabs button{flex:1;text-align:left;padding:18px 22px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:600 17px/1.35 var(--body)}
+.gal .tabs button:last-child{border-bottom:0}
+.gal .tabs span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.gal .tabs button[aria-pressed=true]{background:#1f2a3d;color:#fff}.gal .tabs button[aria-pressed=true] span{color:#cfd6e4}
+.gal .pv{padding:24px 28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.gal .pic{height:300px;display:flex;align-items:center;justify-content:center}
+.gal .pic svg{width:auto;height:auto;max-width:100%;max-height:300px;zoom:1}
+.gal .pic .trees{margin:0;overflow:visible;width:100%;height:100%;justify-content:center;align-items:center}
+.gal .pic .trees>div{width:100%;height:100%}.gal .pic svg{width:100%;height:100%}
+.gal .chk{font:500 15px var(--mono);background:var(--surface2);border-radius:7px;padding:10px 12px}
+.gal .pv a{align-self:flex-start;font-weight:600;font-size:16px;color:var(--accentInk);padding:6px 0}
+.what{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin:34px 0 0}
+.what dt{font-weight:600;font-size:16px;border-top:2px solid var(--ink);padding-top:12px}.what dd{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+@media (min-width:1000px){
+ .navin,body[data-mod=home] .wrap{max-width:1240px;}
+ .heroin{max-width:1272px;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:72px;min-height:min(calc(100vh - 47px),860px);box-sizing:border-box;padding-block:44px}
+ .heroin h1{font-size:clamp(60px,6vw,84px);line-height:.98}
+ .heroin>div>p{font-size:20px}
+ .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+ .path li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:26px 0 30px;border-bottom:0}
+ .path li:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:34px}
+ .path li:first-child h3,.path li:first-child .no{font-size:34px}
+ .path li:first-child p{font-size:18px;color:var(--muted)}
+ .path li:first-child :is(.steps,.cap){grid-column:1/-1}
+ .path .steps{gap:5px;width:100%;margin-top:14px}
+ .steps button{height:104px;border-radius:7px}
+ .path .st{margin-top:auto;padding-top:8px;color:var(--accentInk);font-weight:600}
+ .path .cap{font-size:16px;min-height:24px}
+ .home h2{font-size:46px;margin-top:88px}.home .lead{font-size:19px;margin-bottom:32px}
+ body[data-mod=home] .auth{margin-top:88px}
+}
+.steps button b{position:absolute;left:0;right:0;bottom:6px;font:600 13px var(--mono);color:var(--muted);text-align:center;pointer-events:none}
+.steps button.f b{color:#fff}:root[data-theme=dark] .steps button.f b{color:#06170d}
+@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.demo .cd{display:none}.path li{grid-template-columns:32px 1fr auto}.path li>p{grid-column:2/-1;grid-row:2}
+ .steps{flex-wrap:wrap}.steps button{flex:0 0 calc((100% - 32px)/9);height:40px}
+ .gal{grid-template-columns:1fr}.gal .tabs{border-right:0;border-bottom:1px solid var(--line)}.gal .tabs button{padding:13px 18px}.gal .pv{padding:18px}.gal .pic{height:220px}.gal .pic svg{max-height:220px}
+ .what{grid-template-columns:1fr;gap:16px}}
 div.stephd{box-sizing:border-box;cursor:default}
 body[data-mod=home] .auth:has(#logout){background:none;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0}
 body[data-mod=home] .auth:has(#logout) button{background:none;border-color:var(--line);color:var(--ink)}
 .auth form{flex-wrap:wrap}.auth form input{flex:1 1 200px}
 @media (max-width:640px){#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px}#nav a,#nav span{font-size:14px;padding:9px 7px 7px}}
-@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.path li{grid-template-columns:32px 1fr auto}.path li>p{grid-column:2/-1;grid-row:2}.inside{grid-template-columns:1fr}.inside dl div{grid-template-columns:1fr}
- .steps{flex-wrap:wrap}.steps button{flex:0 0 calc((100% - 32px)/9);height:36px}}
 .notes .q,.notes .colhd{grid-template-columns:28px 1fr 60px 48px 44px 44px}
 @media (max-width:480px){.notes .q,.notes .colhd{grid-template-columns:22px 1fr 44px 36px 34px 34px}}
 .quick{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0}
@@ -346,26 +381,41 @@ function renderHome(){
     `<div class="cta"><a class="go" href="#dsa">${n?'Continue DSA':'Start with DSA'}</a>${next&&ARTS.has(next[3])?`<a href="#a/${next[3]}">Read the next article</a>`:''}</div>`+
     (next?`<p class="nexton">Next for you: ${esc(next[0])}</p>`:'');
   const strip=dsa.data.map((x,i)=>{const q=x.subs.flatMap(t=>t.qs),d=q.filter(y=>done.has(y[3])).length,t=esc(x.title.replace(/\s*\[.*$/,''))+', '+d+' of '+q.length+' done';
-    return `<button type="button" style="--n:${q.length}" data-go="${i}" title="${t}" aria-label="${t}"><i style="height:${d/q.length*100}%"></i></button>`}).join('');
+    return `<button type="button" style="--n:${q.length}" data-go="${i}" class="${d/q.length>.15?'f':''}" data-t="${t}" aria-label="${t}"><i style="height:${d/q.length*100}%"></i><b aria-hidden="true">${i+1}</b></button>`}).join('');
   $('list').innerHTML=`<div class="home"><h2>Five modules, in this order</h2><p class="lead">Start with problem solving, get solid in Java, then learn to build and design real systems.</p><ol class="path">`+
     MODULES.map((m,i)=>{
       if(!m.data)return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p><span class="st">${i===MODULES.findIndex(x=>!x.data)?'Up next':'Later'}</span></li>`;
       const d=count(done,m.main),t=m.main.size,rv=count(rev,m.all);
-      return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p><a class="open" href="#${m.id}">Open ${esc(m.name)}</a>${m===dsa?`<div class="steps">${strip}</div>`:''}<span class="cap">${d} of ${t} done${rv?`, ${rv} marked for revision`:''}${m===dsa?'. Each block is one step of the sheet; pick one to open it.':''}</span></li>`}).join('')+
-    `</ol><h2>What you get in a DSA article</h2><p class="lead">The same layout every time, so revision is quick.</p><div class="inside"><dl>`+
-    [['The problem','Explained with examples before any code'],['Every approach','From brute force to optimal, with the thinking behind each'],['Dry run','A table and a picture for each step'],['Code','Java and C++, with time and space complexity'],['Common mistakes','What usually goes wrong, and the fix']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+
-    `</dl><div><h3>Try one</h3>`+[['s3-t2-q4',"Kadane's Algorithm"],['s9-t4-q4','LRU cache'],['s7-t3-q3','N Queen'],['s15-t4-q3',"Dijkstra's Algorithm"]].map(x=>`<a href="#a/${x[0]}">${x[1]}</a>`).join('')+`</div></div></div>`;
+      return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p><a class="open" href="#${m.id}">Open ${esc(m.name)}</a>${m===dsa?`<div class="steps">${strip}</div>`:''}<span class="cap"${m===dsa?' id="dsaCap"':''}>${d} of ${t} done${rv?`, ${rv} marked for revision`:''}${m===dsa?'. Each block is one step of the sheet; pick one to open it.':''}</span></li>`}).join('')+
+    `</ol><h2>See an idea, not just the code</h2><p class="lead">Dry runs are drawn in their real shape: graphs, trees, linked lists and grids.</p><div class="gal" id="gal"></div><dl class="what">`+
+    [['The problem','Explained with examples before any code'],['Every approach','From brute force to optimal, with the thinking behind each'],['Dry run','A table and a picture for each step'],['Code','Java and C++, with time and space complexity'],['Common mistakes','What usually goes wrong, and the fix']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+`</dl></div>`;
+  drawGal();
 }
+// pictures from real articles: [id, name, kind, step to show]
+const GAL=[['s15-t4-q3',"Dijkstra's Algorithm",'Shortest path in a graph',4],['s14-t2-q3','Insert into a BST','Walk down the tree',3],['s6-t3-q4','Detect a loop','Slow and fast pointers',1],['s3-t2-q13','Spiral matrix','Shrink the four borders',2]];
+let galAt=0,galC={};
+async function drawGal(){
+  const el=$('gal');if(!el)return;const g=GAL[galAt];
+  if(!galC[g[0]])try{const A=await fetch(`articles/${g[0]}.json`).then(x=>x.json());galC[g[0]]=A.approaches.find(x=>x.key==='optimal').dry.steps[g[3]]}catch(e){}
+  if(g!==GAL[galAt]||!$('gal'))return;const st=galC[g[0]];
+  $('gal').innerHTML=`<div class="tabs" role="group" aria-label="Example articles">`+GAL.map((x,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===galAt}">${x[1]}<span>${x[2]}</span></button>`).join('')+`</div><div class="pv">`+
+    (st?`<div class="pic">${st.trees?treesHtml(st.trees):st.mat?svgMatrix(st.mat):svgArrays(st.arrays)}</div>${st.check?`<div class="chk">${esc(st.check)}</div>`:''}`:'<p>The picture could not load. Open the article to see it.</p>')+`<a href="#a/${g[0]}">Read ${g[1]}</a></div>`;
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b){galAt=+b.dataset.gal;drawGal().then(()=>{const f=$('gal').querySelector(`[data-gal="${galAt}"]`);if(f)f.focus({preventScroll:true})})}});
+let capText='';
+const capOn=e=>{const b=e.target.closest('[data-t]'),c=$('dsaCap');if(b&&c){capText=capText||c.textContent;c.textContent='Step '+b.dataset.t.replace(/^Step /,'')}},capOff=e=>{const c=$('dsaCap');if(e.target.closest('[data-t]')&&c&&capText){c.textContent=capText;capText=''}};
+['mouseover','focusin'].forEach(v=>$('list').addEventListener(v,capOn));['mouseout','focusout'].forEach(v=>$('list').addEventListener(v,capOff));
 // hero demo: the real dry run of the Two Sum article, one step at a time
-let demo=null,demoAt=1;
+let demo=null,demoAt=1,demoCode=[];
 function drawDemo(){
   if(!demo)return;const st=demo[demoAt],last=demoAt===demo.length-1;
+  const ck=st.check||'',pat=/left\+\+/.test(ck)?/^\s+left\+\+/:/right--/.test(ck)?/^\s+right--/:(last||/✅/.test(ck))?/return/:/int left/;
   $('heroD').innerHTML=`<div class="dh"><b>Two Sum</b><span class="seg" role="group" aria-label="Language"><button type="button" data-dl="en" aria-pressed="${artLang==='en'}">English</button><button type="button" data-dl="hi" aria-pressed="${artLang==='hi'}">Hinglish</button></span></div>`+
-    `<div class="db"><p class="prob">nums = [2, 6, 5, 8, 11], target = 14</p>${svgArrays(st.arrays)}<div class="chk">${esc(st.check||(last?'answer = [1, 3]':'sort the values first'))}</div><div class="nt" aria-live="polite">${md(st.note)}</div>`+
+    `<div class="db"><p class="prob">nums = [2, 6, 5, 8, 11], target = 14</p>${svgArrays(st.arrays)}<div class="chk">${esc(st.check||(last?'answer = [1, 3]':'sort the values first'))}</div><div class="nt" aria-live="polite">${md(st.note)}</div><div class="cd" aria-label="Java code">${demoCode.map(l=>`<span${pat.test(l)?' class="on"':''}>${esc(l)}</span>`).join('')}</div>`+
     `<div class="df"><span>Step ${demoAt+1} of ${demo.length}</span><button type="button" data-dn="-1"${demoAt?'':' disabled'}>Back</button><button type="button" class="nx" data-dn="1">${last?'Start again':'Next step'}</button></div></div>`;
 }
 $('hero').innerHTML='<div class="heroin"><div id="heroT"></div><div class="demo" id="heroD" hidden></div></div>';
-fetch('articles/s3-t2-q1.json').then(x=>x.json()).then(A=>{demo=A.approaches.find(x=>x.key==='optimal').dry.steps;$('heroD').hidden=false;drawDemo()}).catch(()=>{});
+fetch('articles/s3-t2-q1.json').then(x=>x.json()).then(A=>{const o=A.approaches.find(x=>x.key==='optimal'),c=o.code.java.split('\n'),i=c.findIndex(l=>/int left/.test(l)),k=c.findIndex((l,j)=>j>i&&/^ {8}\}/.test(l));demo=o.dry.steps;demoCode=c.slice(i,k+1).map(l=>l.replace(/\s*\/\/.*$/,'').slice(8));$('heroD').hidden=false;drawDemo()}).catch(()=>{});
 $('heroD').addEventListener('click',e=>{
   const l=e.target.closest('[data-dl]'),b=e.target.closest('[data-dn]');if(!l&&!b)return;
   if(l){artLang=l.dataset.dl;try{localStorage.setItem('a2z-lang',artLang)}catch(x){}}else demoAt=(demoAt+ +b.dataset.dn)%demo.length;
