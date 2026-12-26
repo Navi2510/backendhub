@@ -1,0 +1,410 @@
+{
+ "title": "Edit Distance",
+ "links": [
+  {
+   "name": "LeetCode 72",
+   "url": "https://leetcode.com/problems/edit-distance/"
+  }
+ ],
+ "problem": {
+  "en": "Minimum operations (insert, delete, replace a character) to convert `word1` into `word2`.",
+  "hi": "`word1` ko `word2` banane ke minimum operations (char insert, delete, replace)."
+ },
+ "examples": [
+  {
+   "input": "word1 = \"horse\", word2 = \"ros\"",
+   "output": "3",
+   "explain": {
+    "en": "horse → rorse → rose → ros.",
+    "hi": "horse → rorse → rose → ros."
+   }
+  },
+  {
+   "input": "word1 = \"cat\", word2 = \"cut\"",
+   "output": "1",
+   "explain": {
+    "en": "Replace a → u.",
+    "hi": "a → u replace."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n look at the last chars s1[i-1], s2[j-1]\n   equal → nothing to do       f(i-1, j-1)\n   else 1 + min of:\n     insert s2[j-1]  at the end  f(i, j-1)\n     delete s1[i-1]              f(i-1, j)\n     replace s1[i-1] by s2[j-1]  f(i-1, j-1)\n base: s1 empty → j inserts;  s2 empty → i deletes\n```",
+  "hi": "```\n last chars s1[i-1], s2[j-1] dekho\n   same → kuch nahi             f(i-1, j-1)\n   warna 1 + min:\n     s2[j-1] insert             f(i, j-1)\n     s1[i-1] delete             f(i-1, j)\n     s1[i-1] → s2[j-1] replace  f(i-1, j-1)\n base: s1 khaali → j inserts;  s2 khaali → i deletes\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(3ⁿ⁺ᵐ)",
+    "hi": "O(3ⁿ⁺ᵐ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = min operations to turn s1[0..i−1] into s2[0..j−1]**. Equal last chars → f(i−1, j−1); else 1 + min(insert f(i, j−1), delete f(i−1, j), replace f(i−1, j−1)). Base case: i == 0 → j; j == 0 → i. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = s1[0..i−1] ko s2[0..j−1] banane ke min operations** define karo. Last chars same → f(i−1, j−1); warna 1 + min(insert f(i, j−1), delete f(i−1, j), replace f(i−1, j−1)). Base case: i == 0 → j; j == 0 → i. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "i == 0 → j, j == 0 → i.",
+     "Equal → diagonal.",
+     "Else 1 + min(insert, delete, replace)."
+    ],
+    "hi": [
+     "i == 0 → j, j == 0 → i.",
+     "Same → diagonal.",
+     "Warna 1 + min(insert, delete, replace)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j):\n    if i == 0: return j\n    if j == 0: return i\n    if s1[i-1] == s2[j-1]: return f(i-1, j-1)\n    return 1 + min(f(i, j-1), f(i-1, j), f(i-1, j-1))",
+   "tc": {
+    "v": "O(3ⁿ⁺ᵐ)",
+    "why": {
+     "en": "Three branches per mismatch.",
+     "hi": "Har mismatch 3 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Stack depth.",
+     "hi": "Stack depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = min ops"
+      ],
+      [
+       "CHOICES",
+       "same → ↖, else 1 + min(←, ↑, ↖)"
+      ],
+      [
+       "BASE",
+       "i == 0 → j, j == 0 → i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j) = min ops"
+      ],
+      [
+       "CHOICES",
+       "same → ↖, warna 1 + min(←, ↑, ↖)"
+      ],
+      [
+       "BASE",
+       "i == 0 → j, j == 0 → i"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp (n+1) × (m+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp ((n+1) × (m+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j] check / store",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each state once.",
+     "hi": "Har state ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m) + O(n+m)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × (m+1) iteratively. Start from the base case, then go row by row, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × (m+1)) loop se bharo. Base case se shuru, phir row by row, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Row 0 = 0..m, column 0 = 0..n.",
+     "Fill with the recurrence.",
+     "Answer dp[n][m]."
+    ],
+    "hi": [
+     "Row 0 = 0..m, column 0 = 0..n.",
+     "Recurrence se bharo.",
+     "Answer dp[n][m]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[i][0] = i; dp[0][j] = j\nfor i in 1..n:\n    for j in 1..m:\n        if match: dp[i][j] = dp[i-1][j-1]\n        else: dp[i][j] = 1 + min(dp[i][j-1], dp[i-1][j], dp[i-1][j-1])\nreturn dp[n][m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i == 0 → j, j == 0 → i"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "same → ↖, else 1 + min(←, ↑, ↖)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i == 0 → j, j == 0 → i"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "same → ↖, warna 1 + min(←, ↑, ↖)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i reads row i−1 and its own left cell. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i, row i−1 aur apni left cell padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = 0..m.",
+     "cur[0] = i, then the recurrence.",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = 0..m.",
+     "cur[0] = i, phir recurrence.",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev[j] = j\nfor i in 1..n:\n    cur[0] = i\n    for j in 1..m: cur[j] = match ? prev[j-1] : 1 + min(cur[j-1], prev[j], prev[j-1])\n    prev = cur\nreturn prev[m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(m)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Base row/column of zeros",
+    "hi": "Base zeros"
+   },
+   "f": {
+    "en": "Turning a prefix of length i into the empty string takes i deletions, so column 0 is 0, 1, 2, …",
+    "hi": "Length i prefix ko khaali banane me i deletions, to column 0 = 0, 1, 2, …"
+   }
+  },
+  {
+   "m": {
+    "en": "Variable named delete",
+    "hi": "delete naam ka variable"
+   },
+   "f": {
+    "en": "`delete` is a C++ keyword — call it del.",
+    "hi": "`delete` C++ keyword — del naam do."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Same → free diagonal.",
+   "Else 1 + min(left, up, diagonal).",
+   "Base = lengths."
+  ],
+  "hi": [
+   "Same → free diagonal.",
+   "Warna 1 + min(left, up, diagonal).",
+   "Base = lengths."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **\"cat\" → \"cut\"**.\n1. **What do we want?** Fewest single-character edits.\n2. **Last chars 't' and 't' are equal** → leave them; solve \"ca\" → \"cu\".\n3. **'a' vs 'u' differ:** insert 'u' (\"ca\" → \"c\" problem +1), delete 'a' (\"c\" → \"cu\" +1), or replace 'a' with 'u' (\"c\" → \"c\" +1 = 1). Best 1.\n4. **Every sub-question is 'prefix i → prefix j'** → (n+1)(m+1) states.\n5. **Base: converting to/from the empty string costs its length.**",
+  "hi": "**\"cat\" → \"cut\"** lo.\n1. **Chahiye kya?** Kam se kam single-char edits.\n2. **Last chars 't' aur 't' same** → chhodo; \"ca\" → \"cu\" solve.\n3. **'a' vs 'u' alag:** 'u' insert (\"ca\" → \"c\" +1), 'a' delete (\"c\" → \"cu\" +1), ya 'a' → 'u' replace (\"c\" → \"c\" +1 = 1). Best 1.\n4. **Har sub-sawaal 'prefix i → prefix j'** → (n+1)(m+1) states.\n5. **Base: khaali string se/me badalna = uski length.**"
+ }
+}

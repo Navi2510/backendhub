@@ -1,0 +1,163 @@
+{
+ "title": "Print Longest Common Subsequence",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Print+Longest+Common+Subsequence"
+  }
+ ],
+ "problem": {
+  "en": "Return one longest common subsequence itself (not just its length).",
+  "hi": "Ek longest common subsequence khud return karo (sirf length nahi)."
+ },
+ "examples": [
+  {
+   "input": "s1 = \"abcde\", s2 = \"bdgek\"",
+   "output": "\"bde\"",
+   "explain": {
+    "en": "Length 3.",
+    "hi": "Length 3."
+   }
+  },
+  {
+   "input": "s1 = \"acd\", s2 = \"ced\"",
+   "output": "\"cd\"",
+   "explain": {
+    "en": "Length 2.",
+    "hi": "Length 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n the LCS table remembers HOW each cell got its value\n start at (n, m) and walk back:\n   chars equal         → this char is in the LCS, go ↖\n   else go towards the bigger neighbour (↑ or ←)\n the chars come out reversed → reverse at the end\n```",
+  "hi": "```\n LCS table yaad rakhti har cell ki value KAISE aayi\n (n, m) se peeche chalo:\n   chars same          → ye char LCS me, ↖ jao\n   warna bade padosi ki taraf (↑ ya ←)\n chars ulte milte → end me reverse\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "LCS table + backtracking",
+    "hi": "LCS table + backtracking"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Build the normal LCS table. The value at (n, m) is the length; to get the string, retrace the decisions: an equal pair came from the diagonal and contributes its character; otherwise the cell copied the larger of up/left, so move there.",
+    "hi": "Normal LCS table banao. (n, m) pe length; string ke liye decisions ulta chalo: same pair diagonal se aaya aur char deta; warna cell ne up/left me se bada copy kiya, wahan jao."
+   },
+   "algo": {
+    "en": [
+     "Fill dp exactly like LCS.",
+     "i = n, j = m; while both > 0:",
+     "  equal chars → append, i−−, j−−.",
+     "  else if dp[i−1][j] > dp[i][j−1] → i−− else j−−.",
+     "Reverse the collected string."
+    ],
+    "hi": [
+     "dp bilkul LCS jaisa bharo.",
+     "i = n, j = m; jab tak dono > 0:",
+     "  same chars → append, i−−, j−−.",
+     "  warna dp[i−1][j] > dp[i][j−1] → i−− warna j−−.",
+     "Collected string reverse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Table, then walk back from the corner.",
+    "hi": "Table, phir corner se peeche."
+   },
+   "pseudo": "fill LCS dp\ni = n, j = m, res = ''\nwhile i > 0 and j > 0:\n    if s1[i-1] == s2[j-1]: res += s1[i-1]; i--; j--\n    elif dp[i-1][j] > dp[i][j-1]: i--\n    else: j--\nreturn reverse(res)",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table O(n·m), walk O(n+m).",
+     "hi": "Table O(n·m), walk O(n+m)."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "The full table is needed to walk back.",
+     "hi": "Peeche chalne ke liye poori table chahiye."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "table + peeche walk",
+     "steps": [
+      [
+       "FILL",
+       "normal LCS table"
+      ],
+      [
+       "WALK",
+       "from (n, m): match ↖ (take char), else toward bigger"
+      ],
+      [
+       "FLIP",
+       "reverse the built string"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "table + peeche walk",
+     "steps": [
+      [
+       "FILL",
+       "normal LCS table"
+      ],
+      [
+       "WALK",
+       "(n, m) se: match ↖ (take char), warna bade ki taraf"
+      ],
+      [
+       "FLIP",
+       "bani string reverse"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Space-optimising first",
+    "hi": "Pehle space optimise"
+   },
+   "f": {
+    "en": "Backtracking needs the whole table; one row isn't enough.",
+    "hi": "Backtrack ko poori table chahiye; ek row kaafi nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Ties",
+    "hi": "Ties"
+   },
+   "f": {
+    "en": "When up == left either move is fine; different LCS strings can come out — all are valid.",
+    "hi": "up == left pe koi bhi move; alag LCS aa sakti — sab valid."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Length from the table, string from walking back.",
+   "Equal → take ↖, else go to the bigger.",
+   "Reverse at the end."
+  ],
+  "hi": [
+   "Length table se, string peeche chalke.",
+   "Same → lo ↖, warna bade ki taraf.",
+   "End me reverse."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **\"acd\"** and **\"ced\"**, LCS length 2.\n1. **What do we want?** The actual characters of one LCS.\n2. **dp[3][3] = 2 came from 'd' == 'd'** → 'd' is in it; jump to (2, 2).\n3. **At (2, 2), 'c' ≠ 'e':** up dp[1][2] = 0, left dp[2][1] = 1 → the value came from the left; move to (2, 1).\n4. **(2, 1): 'c' == 'c'** → take 'c'. Collected \"dc\" → reversed \"cd\".\n5. **Retracing costs only O(n+m)** after the table.",
+  "hi": "**\"acd\"** aur **\"ced\"** lo, LCS length 2.\n1. **Chahiye kya?** Ek LCS ke asli chars.\n2. **dp[3][3] = 2 'd' == 'd' se aaya** → 'd' usme; (2, 2) pe jao.\n3. **(2, 2) pe 'c' ≠ 'e':** up dp[1][2] = 0, left dp[2][1] = 1 → value left se aayi; (2, 1) jao.\n4. **(2, 1): 'c' == 'c'** → 'c' lo. Collected \"dc\" → reverse \"cd\".\n5. **Table ke baad peeche chalna sirf O(n+m).**"
+ }
+}

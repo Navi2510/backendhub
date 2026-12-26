@@ -1,0 +1,325 @@
+{
+ "title": "Longest Common Substring",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Longest+Common+Substring"
+  }
+ ],
+ "problem": {
+  "en": "Length of the longest **substring** (contiguous) present in both strings.",
+  "hi": "Dono strings me sabse lamba common **substring** (contiguous) ki length."
+ },
+ "examples": [
+  {
+   "input": "s1 = \"ABCDGH\", s2 = \"ACDGHR\"",
+   "output": "4",
+   "explain": {
+    "en": "\"CDGH\".",
+    "hi": "\"CDGH\"."
+   }
+  },
+  {
+   "input": "s1 = \"abc\", s2 = \"acb\"",
+   "output": "1",
+   "explain": {
+    "en": "Any single char.",
+    "hi": "Koi bhi ek char."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n substring = no gaps allowed\n dp[i][j] = length of common substring ENDING at s1[i-1] and s2[j-1]\n   equal  → 1 + dp[i-1][j-1]     (extend the run)\n   differ → 0                    (run is broken)\n answer = max over ALL cells (it can end anywhere)\n```",
+  "hi": "```\n substring = gap allowed nahi\n dp[i][j] = s1[i-1] aur s2[j-1] pe KHATAM common substring\n   same → 1 + dp[i-1][j-1]     (run badhao)\n   alag → 0                    (run toota)\n answer = SAARI cells ka max (kahin bhi khatam ho sakta)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Try every start pair",
+    "hi": "Har start pair try"
+   },
+   "short": {
+    "en": "O(n·m·min(n,m))",
+    "hi": "O(n·m·min(n,m))"
+   },
+   "intuition": {
+    "en": "For every pair of starting positions (i, j) extend while the characters keep matching; keep the longest run.",
+    "hi": "Har start pair (i, j) se aage badho jab tak chars match; sabse lamba run rakho."
+   },
+   "algo": {
+    "en": [
+     "For every i in s1, j in s2:",
+     "  len = 0; while chars match: len++.",
+     "  ans = max(ans, len)."
+    ],
+    "hi": [
+     "Har i (s1), j (s2):",
+     "  len = 0; match tak len++.",
+     "  ans = max(ans, len)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Extend from every start pair.",
+    "hi": "Har start pair se badhao."
+   },
+   "pseudo": "ans = 0\nfor i in 0..n-1:\n    for j in 0..m-1:\n        len = 0\n        while s1[i+len] == s2[j+len]: len++\n        ans = max(ans, len)\nreturn ans",
+   "tc": {
+    "v": "O(n·m·min(n,m))",
+    "why": {
+     "en": "Each start pair extends up to min(n, m).",
+     "hi": "Har pair min(n, m) tak."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counters only.",
+     "hi": "Sirf counters."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "har start pair",
+     "steps": [
+      [
+       "START",
+       "every (i, j)"
+      ],
+      [
+       "EXTEND",
+       "while chars equal"
+      ],
+      [
+       "MAX",
+       "longest run"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start pair",
+     "steps": [
+      [
+       "START",
+       "har (i, j)"
+      ],
+      [
+       "EXTEND",
+       "jab tak same"
+      ],
+      [
+       "MAX",
+       "sabse lamba run"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × (m+1) iteratively. Start from the base case, then go row by row, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × (m+1)) loop se bharo. Base case se shuru, phir row by row, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Row/column 0 = 0.",
+     "Match → 1 + diagonal and update ans; mismatch → 0.",
+     "Return ans (not dp[n][m])."
+    ],
+    "hi": [
+     "Row/column 0 = 0.",
+     "Match → 1 + diagonal, ans update; mismatch → 0.",
+     "ans return (dp[n][m] nahi)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "ans = 0\nfor i in 1..n:\n    for j in 1..m:\n        if s1[i-1] == s2[j-1]:\n            dp[i][j] = 1 + dp[i-1][j-1]; ans = max(ans, dp[i][j])\n        else: dp[i][j] = 0\nreturn ans",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "run ending here",
+     "steps": [
+      [
+       "MATCH",
+       "1 + ↖"
+      ],
+      [
+       "BREAK",
+       "mismatch → 0"
+      ],
+      [
+       "MAX",
+       "max over all cells"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "yahan khatam run",
+     "steps": [
+      [
+       "MATCH",
+       "1 + ↖"
+      ],
+      [
+       "BREAK",
+       "mismatch → 0"
+      ],
+      [
+       "MAX",
+       "saari cells ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: a cell only reads its diagonal from the previous row. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: cell sirf pichhli row ka diagonal padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev, cur rows.",
+     "cur[j] = 1 + prev[j−1] on match.",
+     "Track ans."
+    ],
+    "hi": [
+     "prev, cur rows.",
+     "Match pe cur[j] = 1 + prev[j−1].",
+     "ans track."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev = zeros\nfor i in 1..n:\n    cur = zeros\n    for j in 1..m:\n        if match: cur[j] = 1 + prev[j-1]; ans = max(ans, cur[j])\n    prev = cur\nreturn ans",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(m)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf diagonal chahiye",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "cur[j] = 1 + prev[j−1]"
+      ],
+      [
+       "MAX",
+       "track ans"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf diagonal chahiye",
+     "steps": [
+      [
+       "KEEP",
+       "prev row"
+      ],
+      [
+       "BUILD",
+       "cur[j] = 1 + prev[j−1]"
+      ],
+      [
+       "MAX",
+       "ans track"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Returning dp[n][m]",
+    "hi": "dp[n][m] return"
+   },
+   "f": {
+    "en": "That's only the substring ending at both last chars; take the max over all cells.",
+    "hi": "Wo sirf last chars pe khatam substring; saari cells ka max lo."
+   }
+  },
+  {
+   "m": {
+    "en": "Copying LCS's max(up, left)",
+    "hi": "LCS ka max(up, left)"
+   },
+   "f": {
+    "en": "On a mismatch a substring breaks: 0, not max.",
+    "hi": "Mismatch pe substring toot-ta: 0, max nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "dp = run ending here.",
+   "Mismatch → 0.",
+   "Answer = max cell."
+  ],
+  "hi": [
+   "dp = yahan khatam run.",
+   "Mismatch → 0.",
+   "Answer = max cell."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **\"abcd\"** and **\"zbcd\"**.\n1. **What do we want?** The longest block of consecutive characters present in both.\n2. **Think of where a common block ENDS:** if it ends at s1[i] and s2[j], those chars are equal, and the block before them is a common block ending at s1[i−1], s2[j−1].\n3. **So run(i, j) = 1 + run(i−1, j−1) on equal chars, 0 otherwise.** 'b','c','d' line up → runs 1, 2, 3.\n4. **The best block can end anywhere** → answer = max run = 3 (\"bcd\").\n5. **Each cell needs only its diagonal** → O(n·m) time, one row of memory.",
+  "hi": "**\"abcd\"** aur **\"zbcd\"** lo.\n1. **Chahiye kya?** Dono me sabse lamba consecutive chars ka block.\n2. **Block kahan KHATAM hota socho:** s1[i], s2[j] pe khatam → wo chars same, aur unse pehle ka block s1[i−1], s2[j−1] pe khatam common block.\n3. **To run(i, j) = same chars pe 1 + run(i−1, j−1), warna 0.** 'b','c','d' line up → runs 1, 2, 3.\n4. **Best block kahin bhi khatam ho sakta** → answer = max run = 3 (\"bcd\").\n5. **Har cell ko sirf diagonal chahiye** → O(n·m), ek row memory."
+ }
+}

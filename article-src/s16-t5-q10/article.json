@@ -1,0 +1,418 @@
+{
+ "title": "Wildcard Matching",
+ "links": [
+  {
+   "name": "LeetCode 44",
+   "url": "https://leetcode.com/problems/wildcard-matching/"
+  }
+ ],
+ "problem": {
+  "en": "Pattern `p` with `?` (any single char) and `*` (any sequence, even empty). Does `p` match the **whole** string `s`?",
+  "hi": "Pattern `p`: `?` (koi ek char), `*` (koi bhi sequence, khaali bhi). Kya `p` **poori** string `s` se match?"
+ },
+ "examples": [
+  {
+   "input": "s = \"acb\", p = \"a*b\"",
+   "output": "true",
+   "explain": {
+    "en": "* matches \"c\".",
+    "hi": "* \"c\" match karta."
+   }
+  },
+  {
+   "input": "s = \"aa\", p = \"a\"",
+   "output": "false",
+   "explain": {
+    "en": "Pattern too short.",
+    "hi": "Pattern chhota."
+   }
+  },
+  {
+   "input": "s = \"cb\", p = \"?a\"",
+   "output": "false",
+   "explain": {
+    "en": "'b' ≠ 'a'.",
+    "hi": "'b' ≠ 'a'."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n i = pattern prefix, j = string prefix (lengths)\n p[i-1] == s[j-1] or '?'  → f(i-1, j-1)\n p[i-1] == '*'            → f(i-1, j)  (* = empty)  ||  f(i, j-1)  (* eats s[j-1], stays)\n else                     → false\n base: both empty → true; pattern empty only → false; string empty → pattern must be all '*'\n```",
+  "hi": "```\n i = pattern prefix, j = string prefix (lengths)\n p[i-1] == s[j-1] ya '?'  → f(i-1, j-1)\n p[i-1] == '*'            → f(i-1, j)  (* = khaali)  ||  f(i, j-1)  (* ne s[j-1] khaya, wahi rehta)\n warna                    → false\n base: dono khaali → true; sirf pattern khaali → false; string khaali → pattern sab '*'\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ⁺ᵐ)",
+    "hi": "O(2ⁿ⁺ᵐ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = does p[0..i−1] match s[0..j−1]?**. Equal or '?' → f(i−1, j−1); '*' → f(i−1, j) || f(i, j−1); otherwise false. Base case: (0,0) true; i == 0 → false; j == 0 → p[0..i−1] all '*'. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = kya p[0..i−1], s[0..j−1] se match?** define karo. Same ya '?' → f(i−1, j−1); '*' → f(i−1, j) || f(i, j−1); warna false. Base case: (0,0) true; i == 0 → false; j == 0 → p[0..i−1] sab '*'. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "Base cases (both empty / pattern empty / string empty).",
+     "Equal or '?' → diagonal.",
+     "'*' → up || left."
+    ],
+    "hi": [
+     "Base cases (dono khaali / pattern khaali / string khaali).",
+     "Same ya '?' → diagonal.",
+     "'*' → up || left."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "f(i, j):\n    if i == 0 and j == 0: return true\n    if i == 0: return false\n    if j == 0: return all p[0..i-1] == '*'\n    if p[i-1] == s[j-1] or p[i-1] == '?': return f(i-1, j-1)\n    if p[i-1] == '*': return f(i-1, j) or f(i, j-1)\n    return false",
+   "tc": {
+    "v": "O(2ⁿ⁺ᵐ)",
+    "why": {
+     "en": "Two branches on every mismatch.",
+     "hi": "Har mismatch pe 2 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Stack depth.",
+     "hi": "Stack depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j): pattern i, string j"
+      ],
+      [
+       "CHOICES",
+       "same / '?' → ↖; '*' → ↑ || ←"
+      ],
+      [
+       "BASE",
+       "(0,0) T; col 0 = all '*'"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "f(i, j): pattern i, string j"
+      ],
+      [
+       "CHOICES",
+       "same / '?' → ↖; '*' → ↑ || ←"
+      ],
+      [
+       "BASE",
+       "(0,0) T; col 0 = sab '*'"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp (n+1) × (m+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp ((n+1) × (m+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "same + dp[i][j] (-1 / 0 / 1) check / store",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each (i, j) once.",
+     "hi": "Har (i, j) ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m) + O(n+m)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × (m+1) iteratively. Start from the base case, then go row by row (pattern char by char), so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × (m+1)) loop se bharo. Base case se shuru, phir row by row (pattern char by char), taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "dp[0][0] = true; column 0 true while the pattern is '*'s.",
+     "Fill with the rules.",
+     "Answer dp[n][m]."
+    ],
+    "hi": [
+     "dp[0][0] = true; column 0 true jab tak pattern '*'.",
+     "Rules se bharo.",
+     "Answer dp[n][m]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "dp[0][0] = true\ndp[i][0] = dp[i-1][0] and p[i-1] == '*'\nfor i in 1..n:\n    for j in 1..m:\n        if p[i-1] == s[j-1] or '?': dp[i][j] = dp[i-1][j-1]\n        elif p[i-1] == '*': dp[i][j] = dp[i-1][j] or dp[i][j-1]\n        else: dp[i][j] = false\nreturn dp[n][m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "(0,0) T; col 0 = all '*'"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "same / '?' → ↖; '*' → ↑ || ←"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "(0,0) T; col 0 = sab '*'"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "same / '?' → ↖; '*' → ↑ || ←"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i reads row i−1 and its own left cell. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i, row i−1 aur apni left cell padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = row 0 (only prev[0] true).",
+     "cur[0] from prev[0] and '*'.",
+     "Same rules; prev = cur."
+    ],
+    "hi": [
+     "prev = row 0 (sirf prev[0] true).",
+     "cur[0] = prev[0] aur '*' se.",
+     "Wahi rules; prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "prev[0] = true\nfor i in 1..n:\n    cur[0] = prev[0] and p[i-1] == '*'\n    for j in 1..m: same rules with prev / cur\n    prev = cur\nreturn prev[m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(m)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "'*' only as 'one or more'",
+    "hi": "'*' sirf 'ek ya zyada'"
+   },
+   "f": {
+    "en": "It also matches empty: f(i−1, j) is that case.",
+    "hi": "Khaali bhi match karta: f(i−1, j) wahi case."
+   }
+  },
+  {
+   "m": {
+    "en": "Moving i when '*' eats a char",
+    "hi": "'*' char khaye to i badhana"
+   },
+   "f": {
+    "en": "The '*' may eat more, so stay at i: f(i, j−1).",
+    "hi": "'*' aur kha sakta, to i pe raho: f(i, j−1)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "'?' = any one, '*' = empty || eat one and stay.",
+   "String empty → rest must be '*'.",
+   "Same grid as LCS."
+  ],
+  "hi": [
+   "'?' = koi ek, '*' = khaali || ek khao aur ruko.",
+   "String khaali → baaki '*'.",
+   "LCS jaisi grid."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **p = \"a*b\", s = \"acb\"**.\n1. **What do we want?** Does the pattern cover the whole string?\n2. **Last chars 'b' and 'b' match** → check \"a*\" vs \"ac\".\n3. **'*' at the end of the pattern:** either it matches nothing (\"a\" vs \"ac\" → false) or it swallows 'c' and stays (\"a*\" vs \"a\").\n4. **\"a*\" vs \"a\":** '*' matches nothing → \"a\" vs \"a\" → true. So the answer is true.\n5. **States (pattern prefix, string prefix)** → the same (n+1)(m+1) grid as LCS.",
+  "hi": "**p = \"a*b\", s = \"acb\"** lo.\n1. **Chahiye kya?** Kya pattern poori string cover karta?\n2. **Last chars 'b' aur 'b' match** → \"a*\" vs \"ac\" check.\n3. **Pattern ke end me '*':** ya kuch match nahi karta (\"a\" vs \"ac\" → false) ya 'c' khaake wahi rehta (\"a*\" vs \"a\").\n4. **\"a*\" vs \"a\":** '*' kuch nahi → \"a\" vs \"a\" → true. Answer true.\n5. **States (pattern prefix, string prefix)** → LCS jaisi (n+1)(m+1) grid."
+ }
+}

@@ -409,7 +409,17 @@
   "s16-t4-q6",
   "s16-t4-q7",
   "s16-t4-q8",
-  "s16-t4-q9"
+  "s16-t4-q9",
+  "s16-t5-q1",
+  "s16-t5-q2",
+  "s16-t5-q3",
+  "s16-t5-q4",
+  "s16-t5-q5",
+  "s16-t5-q6",
+  "s16-t5-q7",
+  "s16-t5-q8",
+  "s16-t5-q9",
+  "s16-t5-q10"
  ],
  "titles": {
   "java-s1-t1-q2": "Stack and Heap: where an object lives",
@@ -821,6 +831,16 @@
   "s16-t4-q6": "0/1 Knapsack",
   "s16-t4-q7": "Minimum Coins",
   "s16-t4-q8": "Target Sum",
-  "s16-t4-q9": "Coin Change 2"
+  "s16-t4-q9": "Coin Change 2",
+  "s16-t5-q1": "Longest Common Subsequence",
+  "s16-t5-q2": "Print Longest Common Subsequence",
+  "s16-t5-q3": "Longest Common Substring",
+  "s16-t5-q4": "Longest Palindromic Subsequence",
+  "s16-t5-q5": "Minimum insertions to make string palindrome",
+  "s16-t5-q6": "Minimum insertions/deletions to convert string",
+  "s16-t5-q7": "Shortest Common Supersequence",
+  "s16-t5-q8": "Distinct Subsequences",
+  "s16-t5-q9": "Edit Distance",
+  "s16-t5-q10": "Wildcard Matching"
  }
 }

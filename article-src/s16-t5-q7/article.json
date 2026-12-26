@@ -1,0 +1,161 @@
+{
+ "title": "Shortest Common Supersequence",
+ "links": [
+  {
+   "name": "LeetCode 1092",
+   "url": "https://leetcode.com/problems/shortest-common-supersequence/"
+  }
+ ],
+ "problem": {
+  "en": "Return the shortest string that has both `str1` and `str2` as subsequences (any one if several).",
+  "hi": "Sabse chhoti string jisme `str1` aur `str2` dono subsequence ho (kai ho to koi bhi)."
+ },
+ "examples": [
+  {
+   "input": "str1 = \"abac\", str2 = \"cab\"",
+   "output": "\"cabac\"",
+   "explain": {
+    "en": "Length 4 + 3 − LCS 2 = 5.",
+    "hi": "Length 4 + 3 − LCS 2 = 5."
+   }
+  },
+  {
+   "input": "str1 = \"brute\", str2 = \"groot\"",
+   "output": "\"bgruoote\"",
+   "explain": {
+    "en": "8 = 5 + 5 − 2.",
+    "hi": "8 = 5 + 5 − 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n common characters (the LCS) need to appear only ONCE\n length = n + m - LCS\n build it by walking back the LCS table:\n   equal       → add once, go ↖\n   go ↑        → s1's char is being skipped → add it\n   go ←        → s2's char is being skipped → add it\n then add any leftover prefix, reverse\n```",
+  "hi": "```\n common chars (LCS) sirf EK baar\n length = n + m - LCS\n LCS table peeche chalke banao:\n   same        → ek baar add, ↖\n   ↑ jao       → s1 ka char chhoot raha → add\n   ← jao       → s2 ka char chhoot raha → add\n phir bacha prefix add, reverse\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "LCS table + backtracking",
+    "hi": "LCS table + backtracking"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Shared characters should be written once, so use the LCS. Walk back from (n, m) like printing the LCS, but every character you step over (moving up or left) is also written, because the supersequence must contain it.",
+    "hi": "Shared chars ek baar likhne hain, isliye LCS. (n, m) se Print LCS ki tarah peeche chalo, par jo char ↑ ya ← me chhoot raha wo bhi likho, kyunki supersequence me chahiye."
+   },
+   "algo": {
+    "en": [
+     "Fill the LCS table.",
+     "Walk back: equal → add once ↖; up bigger → add s1[i−1] ↑; else add s2[j−1] ←.",
+     "Add the leftover of s1 / s2.",
+     "Reverse."
+    ],
+    "hi": [
+     "LCS table bharo.",
+     "Peeche: same → ek baar ↖; up bada → s1[i−1] ↑; warna s2[j−1] ←.",
+     "s1 / s2 ka bacha add.",
+     "Reverse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Print-LCS walk, but keep the skipped chars too.",
+    "hi": "Print-LCS walk, par chhoote chars bhi rakho."
+   },
+   "pseudo": "fill LCS dp\ni = n, j = m\nwhile i > 0 and j > 0:\n    if s1[i-1] == s2[j-1]: add s1[i-1]; i--; j--\n    elif dp[i-1][j] > dp[i][j-1]: add s1[i-1]; i--\n    else: add s2[j-1]; j--\nwhile i > 0: add s1[i-1]; i--\nwhile j > 0: add s2[j-1]; j--\nreturn reverse(result)",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table + O(n+m) walk.",
+     "hi": "Table + O(n+m) walk."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Full table for backtracking.",
+     "hi": "Backtrack ke liye poori table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "LCS ek baar, baaki sab add",
+     "steps": [
+      [
+       "FILL",
+       "normal LCS table"
+      ],
+      [
+       "WALK",
+       "match once ↖; skipped char added"
+      ],
+      [
+       "REST",
+       "leftover prefix, then reverse"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "LCS ek baar, baaki sab add",
+     "steps": [
+      [
+       "FILL",
+       "normal LCS table"
+      ],
+      [
+       "WALK",
+       "match ek baar ↖; chhoota char add"
+      ],
+      [
+       "REST",
+       "bacha prefix, phir reverse"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the leftovers",
+    "hi": "Bacha hua bhoolna"
+   },
+   "f": {
+    "en": "When one index hits 0 the other string's prefix still has to be added.",
+    "hi": "Ek index 0 ho jaaye to doosri string ka prefix bhi add karna."
+   }
+  },
+  {
+   "m": {
+    "en": "Adding a common char twice",
+    "hi": "Common char do baar"
+   },
+   "f": {
+    "en": "On a match add it once and move diagonally.",
+    "hi": "Match pe ek baar, diagonal."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Length = n + m − LCS.",
+   "Walk back, add skipped chars and matches once.",
+   "Leftovers, then reverse."
+  ],
+  "hi": [
+   "Length = n + m − LCS.",
+   "Peeche chalo, chhoote chars + match ek baar.",
+   "Bacha, phir reverse."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **\"abac\"** and **\"cab\"**.\n1. **What do we want?** The shortest string containing both as subsequences.\n2. **Just concatenating gives length 7**, but characters common to both can be shared.\n3. **The most we can share is the LCS (\"ab\", length 2)** → length 4 + 3 − 2 = 5.\n4. **Walking back the table:** 'c' vs 'b' → keep 'c'; 'a' vs 'b' → keep 'b'… matches added once, skipped chars added → \"cabac\".\n5. **Table O(n·m) + walk O(n+m).**",
+  "hi": "**\"abac\"** aur **\"cab\"** lo.\n1. **Chahiye kya?** Sabse chhoti string jisme dono subsequence ho.\n2. **Jodne se length 7**, par dono ke common chars share ho sakte.\n3. **Max share = LCS (\"ab\", 2)** → length 4 + 3 − 2 = 5.\n4. **Table peeche chalke:** match ek baar, chhoote chars add → \"cabac\".\n5. **Table O(n·m) + walk O(n+m).**"
+ }
+}

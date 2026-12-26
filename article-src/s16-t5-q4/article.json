@@ -1,0 +1,410 @@
+{
+ "title": "Longest Palindromic Subsequence",
+ "links": [
+  {
+   "name": "LeetCode 516",
+   "url": "https://leetcode.com/problems/longest-palindromic-subsequence/"
+  }
+ ],
+ "problem": {
+  "en": "Length of the longest subsequence of `s` that is a palindrome.",
+  "hi": "`s` ka sabse lamba palindromic subsequence ki length."
+ },
+ "examples": [
+  {
+   "input": "s = \"bbbab\"",
+   "output": "4",
+   "explain": {
+    "en": "\"bbbb\".",
+    "hi": "\"bbbb\"."
+   }
+  },
+  {
+   "input": "s = \"bba\"",
+   "output": "2",
+   "explain": {
+    "en": "\"bb\".",
+    "hi": "\"bb\"."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a palindrome reads the same forwards and backwards\n → it is a subsequence of s AND of reverse(s)\n LPS(s) = LCS(s, reverse(s))\n```",
+  "hi": "```\n palindrome aage-peeche se same\n → wo s ka bhi subsequence aur reverse(s) ka bhi\n LPS(s) = LCS(s, reverse(s))\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Recursion",
+    "hi": "Recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ⁺ᵐ)",
+    "hi": "O(2ⁿ⁺ᵐ)"
+   },
+   "intuition": {
+    "en": "Define **f(i, j) = LCS of s[0..i−1] and rev[0..j−1]**. If the last characters match they are part of the LCS → 1 + f(i−1, j−1); otherwise drop one last character from either string and take the better result. Base case: i == 0 or j == 0 → 0. Write it as plain recursion. Many calls repeat with the same arguments (overlapping subproblems), so the work grows exponentially.",
+    "hi": "**f(i, j) = s[0..i−1] aur rev[0..j−1] ka LCS** define karo. Last chars same → LCS me hain → 1 + f(i−1, j−1); warna kisi ek string ka last char hatao aur better lo. Base case: i == 0 ya j == 0 → 0. Ise simple recursion me likho. Kai calls same arguments ke saath repeat hoti hain (overlapping subproblems), isliye kaam exponential badhta hai."
+   },
+   "algo": {
+    "en": [
+     "If either prefix is empty → 0.",
+     "Last chars equal → 1 + f(i−1, j−1).",
+     "Else max(f(i−1, j), f(i, j−1))."
+    ],
+    "hi": [
+     "Koi prefix khaali → 0.",
+     "Last chars same → 1 + f(i−1, j−1).",
+     "Warna max(f(i−1, j), f(i, j−1))."
+    ]
+   },
+   "oneLiner": {
+    "en": "Express in terms of smaller indices, try all choices, return best/sum.",
+    "hi": "Chhote indices me likho, saari choices try, best/sum return."
+   },
+   "pseudo": "rev = reverse(s)\nf(i, j):            # i, j = lengths of the prefixes\n    if i == 0 or j == 0: return 0\n    if s1[i-1] == s2[j-1]: return 1 + f(i-1, j-1)\n    return max(f(i-1, j), f(i, j-1))\nreturn f(n, m)",
+   "tc": {
+    "v": "O(2ⁿ⁺ᵐ)",
+    "why": {
+     "en": "Two branches on every mismatch.",
+     "hi": "Har mismatch pe 2 branch."
+    }
+   },
+   "sc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Stack depth.",
+     "hi": "Stack depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every choice",
+     "steps": [
+      [
+       "STATE",
+       "LCS(s, reverse(s))"
+      ],
+      [
+       "CHOICES",
+       "match → 1 + ↖, else max(↑, ←)"
+      ],
+      [
+       "BASE",
+       "i == 0 or j == 0 → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har choice try",
+     "steps": [
+      [
+       "STATE",
+       "LCS(s, reverse(s))"
+      ],
+      [
+       "CHOICES",
+       "match → 1 + ↖, warna max(↑, ←)"
+      ],
+      [
+       "BASE",
+       "i == 0 ya j == 0 → 0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Memoization (top-down DP)",
+    "hi": "Memoization (top-down DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Same recursion, plus a dp (n+1) × (m+1) initialised to −1. Before solving a state, check dp; after solving, store the answer. Every state is now solved only once.",
+    "hi": "Wahi recursion, saath me dp ((n+1) × (m+1)) jo −1 se bhara. State solve karne se pehle dp check, solve karke store. Ab har state sirf ek baar solve hoti hai."
+   },
+   "algo": {
+    "en": [
+     "Create dp filled with −1.",
+     "In f(state): base case as before.",
+     "If dp[state] != −1 return it.",
+     "Else compute with the same recurrence and store in dp."
+    ],
+    "hi": [
+     "dp banao, −1 se bharo.",
+     "f(state) me: base case pehle jaisa.",
+     "dp[state] != −1 ho to wahi return.",
+     "Warna same recurrence se nikaalo aur dp me store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache: solve each state once.",
+    "hi": "Recursion + cache: har state ek baar."
+   },
+   "pseudo": "rev = reverse(s)\nsame + dp[i][j] check / store (dp size (n+1) × (m+1))",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each (i, j) once.",
+     "hi": "Har (i, j) ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m) + O(n+m)",
+    "why": {
+     "en": "dp + stack.",
+     "hi": "dp + stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → return it"
+      ],
+      [
+       "SOLVE",
+       "same recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + dp cache",
+     "steps": [
+      [
+       "CHECK",
+       "dp[state] != −1 → wahi return"
+      ],
+      [
+       "SOLVE",
+       "wahi recurrence"
+      ],
+      [
+       "STORE",
+       "dp[state] = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tabulation (bottom-up DP)",
+    "hi": "Tabulation (bottom-up DP)"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Remove the recursion: fill the same dp (n+1) × (m+1) iteratively. Start from the base case, then go row by row, left to right, so every value a cell needs is already filled. No recursion stack.",
+    "hi": "Recursion hatao: wahi dp ((n+1) × (m+1)) loop se bharo. Base case se shuru, phir row by row, left se right, taaki har cell ko jo values chahiye wo pehle se bhari hon. Recursion stack nahi."
+   },
+   "algo": {
+    "en": [
+     "Row 0 and column 0 are 0 (empty prefix).",
+     "Match → 1 + diagonal; else max(up, left).",
+     "Answer dp[n][m]."
+    ],
+    "hi": [
+     "Row 0 aur column 0 = 0 (khaali prefix).",
+     "Match → 1 + diagonal; warna max(up, left).",
+     "Answer dp[n][m]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base first, then fill in dependency order.",
+    "hi": "Pehle base, phir dependency order me bharo."
+   },
+   "pseudo": "rev = reverse(s)\ndp[0][*] = dp[*][0] = 0\nfor i in 1..n:\n    for j in 1..m:\n        if s1[i-1] == s2[j-1]: dp[i][j] = 1 + dp[i-1][j-1]\n        else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])\nreturn dp[n][m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Two loops.",
+     "hi": "Do loops."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Table.",
+     "hi": "Table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i == 0 or j == 0 → 0"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "match → 1 + ↖, else max(↑, ←)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "base se table bharo",
+     "steps": [
+      [
+       "BASE",
+       "i == 0 ya j == 0 → 0"
+      ],
+      [
+       "ORDER",
+       "i = 1..n, j = 1..m"
+      ],
+      [
+       "FILL",
+       "match → 1 + ↖, warna max(↑, ←)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "space",
+   "level": "optimal",
+   "name": {
+    "en": "Space optimization",
+    "hi": "Space optimization"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Look at the tabulation: row i only reads row i−1 and its own left cell. So keep only that instead of the whole table.",
+    "hi": "Tabulation dekho: row i sirf row i−1 aur apni left cell padhti. To poori table ki jagah sirf utna rakho."
+   },
+   "algo": {
+    "en": [
+     "prev = row 0.",
+     "cur[j] from prev[j−1], prev[j], cur[j−1].",
+     "prev = cur."
+    ],
+    "hi": [
+     "prev = row 0.",
+     "cur[j] = prev[j−1], prev[j], cur[j−1] se.",
+     "prev = cur."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only the previous step(s) are needed.",
+    "hi": "Sirf pichhle step(s) chahiye."
+   },
+   "pseudo": "rev = reverse(s)\nprev = zeros(m+1)\nfor i in 1..n:\n    cur[0] = 0\n    for j in 1..m: cur[j] = match ? 1 + prev[j-1] : max(prev[j], cur[j-1])\n    prev = cur\nreturn prev[m]",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Same.",
+     "hi": "Wahi."
+    }
+   },
+   "sc": {
+    "v": "O(m)",
+    "why": {
+     "en": "Two rows.",
+     "hi": "Do rows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "compute the current from it"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf pichhla step rakho",
+     "steps": [
+      [
+       "KEEP",
+       "prev row + cur"
+      ],
+      [
+       "BUILD",
+       "usse current nikaalo"
+      ],
+      [
+       "SHIFT",
+       "previous = current"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Longest palindromic SUBSTRING",
+    "hi": "Longest palindromic SUBSTRING"
+   },
+   "f": {
+    "en": "Different problem (expand around centre, Step 5).",
+    "hi": "Alag problem (expand around centre, Step 5)."
+   }
+  },
+  {
+   "m": {
+    "en": "Index −1 in the base case",
+    "hi": "Base case me index −1"
+   },
+   "f": {
+    "en": "Shift indices by one (i, j = lengths): base i == 0 or j == 0 and the table gets a real row/column 0.",
+    "hi": "Index ek shift karo (i, j = lengths): base i == 0 ya j == 0, aur table me asli row/column 0."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "LPS = LCS(s, reverse(s)).",
+   "Reuse LCS code as it is.",
+   "Basis of the next problem."
+  ],
+  "hi": [
+   "LPS = LCS(s, reverse(s)).",
+   "LCS code waisa hi.",
+   "Agle problem ka base."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **s = \"bba\"**, reversed **\"abb\"**.\n1. **What do we want?** The longest palindrome we can get by deleting characters.\n2. **A palindrome read left→right equals itself read right→left**, so it must appear in order in s and also in reverse(s).\n3. **Conversely, a common subsequence of s and reverse(s) of maximum length is a palindrome** (standard result).\n4. **LCS(\"bba\", \"abb\") = 2 (\"bb\")** → LPS = 2.\n5. **So the whole problem is one LCS call.**",
+  "hi": "**s = \"bba\"**, reverse **\"abb\"** lo.\n1. **Chahiye kya?** Chars delete karke sabse lamba palindrome.\n2. **Palindrome left→right = right→left**, to wo s me bhi order me aur reverse(s) me bhi.\n3. **Ulta, s aur reverse(s) ka max-length common subsequence palindrome hota** (standard result).\n4. **LCS(\"bba\", \"abb\") = 2 (\"bb\")** → LPS = 2.\n5. **Poora problem ek LCS call.**"
+ }
+}
