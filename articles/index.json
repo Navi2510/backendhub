@@ -477,7 +477,8 @@
   "java-s34-t1-q1",
   "java-s35-t1-q1",
   "java-s36-t1-q1",
-  "java-s37-t1-q1"
+  "java-s37-t1-q1",
+  "java-s38-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -957,6 +958,7 @@
   "java-s34-t1-q1": "Set and Map: methods",
   "java-s35-t1-q1": "Queue and PriorityQueue",
   "java-s36-t1-q1": "Comparable",
-  "java-s37-t1-q1": "Lambdas and Comparator"
+  "java-s37-t1-q1": "Lambdas and Comparator",
+  "java-s38-t1-q1": "Functional interfaces in depth"
  }
 }
