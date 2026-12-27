@@ -484,7 +484,11 @@
   "java-s14-t1-q3",
   "java-s15-t1-q1",
   "java-s15-t1-q2",
-  "java-s15-t1-q3"
+  "java-s15-t1-q3",
+  "java-s16-t1-q1",
+  "java-s16-t1-q2",
+  "java-s16-t1-q3",
+  "java-s16-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -971,6 +975,10 @@
   "java-s14-t1-q3": "Copying an object: same object or a new one?",
   "java-s15-t1-q1": "static: one for the whole class",
   "java-s15-t1-q2": "static block, and why main is static",
-  "java-s15-t1-q3": "final: a value that does not change"
+  "java-s15-t1-q3": "final: a value that does not change",
+  "java-s16-t1-q1": "Encapsulation: data and methods in one capsule",
+  "java-s16-t1-q2": "Access modifiers and packages",
+  "java-s16-t1-q3": "Inheritance: a child gets what the parent has",
+  "java-s16-t1-q4": "The super keyword"
  }
 }
