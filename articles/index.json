@@ -497,7 +497,11 @@
   "java-s18-t1-q2",
   "java-s18-t1-q3",
   "java-s18-t1-q4",
-  "java-s18-t1-q5"
+  "java-s18-t1-q5",
+  "java-s19-t1-q1",
+  "java-s19-t1-q2",
+  "java-s19-t1-q3",
+  "java-s19-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -997,6 +1001,10 @@
   "java-s18-t1-q2": "Wrapper classes, autoboxing and unboxing",
   "java-s18-t1-q3": "== or equals? And the Integer cache",
   "java-s18-t1-q4": "Abstract class: six interview questions",
-  "java-s18-t1-q5": "POJO: a plain class that carries data"
+  "java-s18-t1-q5": "POJO: a plain class that carries data",
+  "java-s19-t1-q1": "Nested classes and the static nested class",
+  "java-s19-t1-q2": "The inner class",
+  "java-s19-t1-q3": "Local classes and the effectively final rule",
+  "java-s19-t1-q4": "Anonymous classes"
  }
 }
