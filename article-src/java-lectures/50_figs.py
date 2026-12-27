@@ -15,5 +15,5 @@ f = Fig(720, 270, "Each core works with its own cache")
 for k, (t, v) in enumerate((("T1 on core 1", "flag = true"), ("T2 on core 2", "flag = false"))):
     x = 60 + k * 340
     f.box(x, 14, 260, 46, t, "a").box(x, 90, 260, 46, "cache: " + v, "k" if k == 0 else "o").arrow(x + 130, 60, x + 130, 88)
-f.box(200, 196, 320, 50, "memory: flag = true", "k").arrow(190, 136, 300, 194, "written", -28, 0)
+f.box(200, 196, 320, 50, "memory: flag = true", "k").arrow(190, 136, 300, 194, "written", -46, 6)
 f.text(560, 170, "T2 does not look here again", "x"); FIG["cache"] = f.svg()

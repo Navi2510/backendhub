@@ -494,7 +494,8 @@
   "java-s51-t1-q1",
   "java-s52-t1-q1",
   "java-s53-t1-q1",
-  "java-s54-t1-q1"
+  "java-s54-t1-q1",
+  "java-s55-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -991,6 +992,7 @@
   "java-s51-t1-q1": "Synchronized and monitor locks",
   "java-s52-t1-q1": "wait, notify and notifyAll",
   "java-s53-t1-q1": "Locks",
-  "java-s54-t1-q1": "Atomic variables and CAS"
+  "java-s54-t1-q1": "Atomic variables and CAS",
+  "java-s55-t1-q1": "CAS retry and the ABA problem"
  }
 }
