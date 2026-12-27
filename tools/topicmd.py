@@ -41,5 +41,6 @@ def topic(text, figs, n, vid, path):
                 else: s["output"] = c[2].replace("\\n", "\n")
             en, sep, hi = "\n".join(keep).partition("\n~~~\n")
             if not sep: raise SystemExit(f"{path}: no ~~~ in section {h}")
+            if any("\n\n" in x for x in "\n".join(keep).split("```")[1::2]): raise SystemExit(f"{path}: blank line inside a code block, section {h}")
             s["body"] = {"en": en.strip(), "hi": hi.strip()}; A["sections"].append(s)
     return A

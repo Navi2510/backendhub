@@ -444,7 +444,9 @@
   "java-s1-t1-q1",
   "java-s1-t1-q2",
   "java-s2-t1-q1",
-  "java-s2-t1-q2"
+  "java-s2-t1-q2",
+  "java-s3-t1-q1",
+  "java-s3-t1-q2"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -891,6 +893,8 @@
   "java-s1-t1-q1": "Why Java was needed: portability, platform and ISA",
   "java-s1-t1-q2": "How Java solved it: bytecode, JVM, WORA and security",
   "java-s2-t1-q1": "JVM, JRE and JDK",
-  "java-s2-t1-q2": "Java editions and your first program"
+  "java-s2-t1-q2": "Java editions and your first program",
+  "java-s3-t1-q1": "Variables and data types",
+  "java-s3-t1-q2": "Variables in code: literals, number systems and keywords"
  }
 }
