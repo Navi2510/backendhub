@@ -153,18 +153,18 @@ body[data-mod=home] #hero{display:block}
 body[data-mod=home] header{display:none}
 body[data-mod=home] .wrap{max-width:1120px;display:flex;flex-direction:column;padding-top:0}
 body[data-mod=home] .sum{display:contents}
-body[data-mod=home] .tools{order:1;margin:44px 0 0;flex-wrap:nowrap}
-body[data-mod=home] .tools input{padding:13px 16px;font-size:16px;border-radius:9px}
+body[data-mod=home] .tools{order:1;margin:-28px 0 0;position:relative;flex-wrap:nowrap}
+body[data-mod=home] .tools input{padding:16px 20px;font-size:17px;border-radius:12px;box-shadow:0 10px 28px rgba(15,33,69,.1)}
 body[data-mod=home] #list{order:2}
 body[data-mod=home] .sumrow{order:4;margin-top:12px}
 .heroin{max-width:1120px;margin:0 auto;padding:64px 16px 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
 .heroin h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
 .heroin>div>p{font-size:18px;line-height:1.55;color:var(--heroSoft);margin:22px 0 30px;max-width:46ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.cta a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;color:inherit;border:1px solid var(--heroLine)}
-.cta a.go{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:500px}
+.cta a{display:block;padding:14px 18px;border-radius:11px;text-decoration:none;color:inherit;border:1px solid var(--heroLine)}
+.cta b{display:block;font-weight:600;font-size:17px}.cta span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--heroSoft)}
+.cta a.go{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}.cta a.go span{color:inherit}
 .cta a:hover{border-color:currentColor}
-.nexton{margin:16px 0 0!important;font-size:15px!important}
 .demo{background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden}
 .demo .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .demo .dh b{font:800 18px var(--display)}
@@ -182,18 +182,38 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
 :is(#hero,.home,#acct) :focus-visible,#acct:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .home h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:60px 0 8px}
 .home .lead{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:80ch}
-.path{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.path li{display:grid;grid-template-columns:44px minmax(150px,230px) minmax(0,1fr) auto;gap:8px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.path .no{font:800 20px var(--display);color:var(--accentInk)}
-.path h3{font:800 25px var(--display);letter-spacing:-.01em;margin:0}
-.path p{margin:0;font-size:16px;line-height:1.5}
-.path .st{color:var(--muted);font-size:15px;white-space:nowrap}
-.path .open{font-weight:600;font-size:16px;color:var(--accentInk)}
-.path .steps{grid-column:2/-1;display:flex;gap:4px;margin-top:12px}
 .steps button{flex:var(--n) 1 0;min-width:0;height:44px;padding:0;border:0;border-radius:5px;background:var(--track);overflow:hidden;cursor:pointer;position:relative}
 .steps button i{position:absolute;inset:auto 0 0 0;background:var(--tick)}
 .steps button:hover{box-shadow:0 0 0 2px var(--accent)}
-.path .cap{grid-column:2/-1;color:var(--muted);font-size:15px}
+/* the six modules: two open ones with their full map, four that come later */
+.trk{background:var(--surface);border:1px solid var(--line);border-radius:18px;list-style:none;margin:0;padding:0}
+.trk>li{padding:30px 32px 32px}.trk>li+li{border-top:1px solid var(--line)}
+.mh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.mno{font:800 34px/1 var(--display);color:var(--accentInk)}
+.mh h3,.soon h3{font:800 34px/1.1 var(--display);letter-spacing:-.015em;margin:0}
+.mh p{grid-column:1/-1;margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--muted)}
+.mh .open{padding:11px 20px;border-radius:9px;border:1px solid var(--accent);color:var(--accentInk);font-weight:600;font-size:16px;text-decoration:none}
+.mh .open:hover{background:var(--accent);color:var(--onAccent)}
+.cap{display:block;margin-top:12px;color:var(--muted);font-size:16px;min-height:24px}
+.steps{display:flex;gap:5px;margin-top:22px}
+.lecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:24px}
+.lecs h4{margin:0 0 8px;font:600 16px var(--body)}
+.lecs div>div{display:flex;flex-wrap:wrap;gap:4px}
+.lecs a{width:25px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--track);color:var(--muted);font:600 13px var(--mono);text-decoration:none}
+.lecs a.on{background:var(--tick);color:#fff}.lecs a:hover{box-shadow:0 0 0 2px var(--accent)}:root[data-theme=dark] .lecs a.on{color:#06170d}
+.soon{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.soon li{display:flex;flex-direction:column;min-width:0}
+.soon svg{display:block;width:100%;height:auto;background:var(--surface2);border-radius:14px;margin-bottom:16px}
+.soon svg rect{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}.soon svg rect.k{fill:var(--accent)}
+.soon svg text{font:600 12px var(--body);fill:var(--ink);text-anchor:middle;dominant-baseline:central}.soon svg text.k{fill:var(--onAccent)}
+.soon svg path{fill:none;stroke:var(--accentInk);stroke-width:1.5}.soon svg path.h{fill:var(--accentInk);stroke:none}
+.soon h3{font-size:25px}.soon h3 span{color:var(--accentInk);margin-right:9px}
+.soon p{margin:7px 0 10px;font-size:16px;line-height:1.5;color:var(--muted)}
+.soon .st{margin-top:auto;font-weight:600;font-size:15px;color:var(--accentInk)}
+.gal .pic.fig{margin:0;padding:0;border:0;background:none}
+@media (max-width:860px){.gal .pic.fig{justify-content:flex-start}}
+@media (max-width:1000px){.soon,.lecs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trk>li{padding:22px 18px 24px}.lecs{grid-template-columns:1fr}.lecs a{width:40px;height:40px}.cta,.soon{grid-template-columns:1fr}.soon{gap:32px}.soon svg{max-width:340px}.mh h3,.mno{font-size:28px}}
 .demo .cd{margin:0 0 14px;background:#0f1420;color:#dfe4ee;border-radius:9px;padding:9px 0;font:500 13px/1.72 var(--mono);overflow-x:auto}
 .cd span{display:block;white-space:pre;padding:0 14px;border-left:3px solid transparent}
 .cd span.on{background:var(--codeOn);border-left-color:var(--accent);color:#fff}
@@ -220,26 +240,17 @@ body[data-mod=home] .sumrow{order:4;margin-top:12px}
  .heroin h1{font-size:clamp(46px,4.6vw,60px);line-height:1.04}
  .heroin>div>p{font-size:18px;line-height:1.6;margin:24px 0 34px}
  .demo{box-shadow:0 18px 44px rgba(15,33,69,.13)}.demo .dh{padding:13px 18px}.demo .db{padding:14px 18px 18px}.demo svg{height:96px}.demo .chk{font-size:14px;padding:8px 12px;min-height:0}.demo .nt{font-size:15px;margin:8px 0 10px}.demo .cd{font-size:12px;line-height:1.6;padding:7px 0}
- .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 44px}
- .path li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:26px 0 30px;border-bottom:0}
- .path li:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:34px}
- .path li:first-child h3,.path li:first-child .no{font-size:34px}
- .path li:first-child p{font-size:18px;color:var(--muted)}
- .path li:first-child :is(.steps,.cap){grid-column:1/-1}
- .path .steps{gap:5px;width:100%;margin-top:14px}
  .steps button{height:84px;border-radius:7px}
- .path .st{margin-top:auto;padding-top:8px;color:var(--accentInk);font-weight:600}
- .path .cap{font-size:16px;min-height:24px}
  .home h2{font-size:38px;margin-top:104px}.home .lead{font-size:18px;margin-bottom:36px}
 }
 .steps button b{position:absolute;left:0;right:0;bottom:6px;font:600 13px var(--mono);color:var(--muted);text-align:center;pointer-events:none}
 .steps button.l b{bottom:auto;top:6px}.steps button.f b{color:#fff}:root[data-theme=dark] .steps button.f b{color:#06170d}
-@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.demo .cd{display:none}.path li{grid-template-columns:32px 1fr auto}.path li>p{grid-column:2/-1;grid-row:2}
+@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.demo .cd{display:none}
  .steps{flex-wrap:wrap}.steps button{flex:0 0 calc((100% - 32px)/9);height:40px}
  .gal{grid-template-columns:1fr}.gal .tabs{border-right:0;border-bottom:1px solid var(--line)}.gal .tabs button{padding:13px 18px}.gal .pv{padding:18px}.gal .pic{height:220px}.gal .pic svg{max-height:220px}
  .what{grid-template-columns:1fr;gap:16px}}
 div.stephd{box-sizing:border-box;cursor:default}
-@media (max-width:640px){#acct span{display:none}#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px 8px}#nav a,#nav span{font-size:14px;padding:7px}}
+@media (max-width:640px){#acct span{display:none}#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px 8px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#nav a,#nav span{font-size:14px;padding:7px 6px;white-space:nowrap}}
 .notes .q,.notes .colhd{grid-template-columns:28px 1fr 60px 48px 44px 44px}
 @media (max-width:480px){.notes .q,.notes .colhd{grid-template-columns:22px 1fr 44px 36px 34px 34px}}
 .quick{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0}
@@ -408,8 +419,8 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=70"></script>
-<script src="data/modules.js?v=5"></script>
+<script src="data/java.js?v=71"></script>
+<script src="data/modules.js?v=6"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -446,6 +457,13 @@ function setMod(id){
   $('nav').innerHTML=`<a href="#home"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
   render();scrollTo(0,0);
 }
+const pic=(label,boxes,arrows)=>`<svg viewBox="0 0 250 160" role="img" aria-label="${label}">`+arrows.map(([x1,y1,x2,y2])=>{const a=Math.atan2(y2-y1,x2-x1),p=(r,t)=>(x2-r*Math.cos(a+t)).toFixed(1)+' '+(y2-r*Math.sin(a+t)).toFixed(1);return `<path d="M${x1} ${y1}L${p(5,0)}"/><path class="h" d="M${x2} ${y2}L${p(8,.45)}L${p(8,-.45)}z"/>`}).join('')+boxes.map(([x,y,w,h,t,k])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"${k?' class="k"':''}/><text x="${x+w/2}" y="${y+h/2}"${k?' class="k"':''}>${t}</text>`).join('')+'</svg>';
+const PIC={
+  springboot:pic('A request goes from the controller to the service, the repository and the database',[[16,16,84,28,'Controller',1],[58,54,84,28,'Service'],[100,92,84,28,'Repository'],[156,128,78,22,'Database']],[[80,44,80,54],[122,82,122,92],[172,120,172,128]]),
+  lld:pic('Checkout uses the Payment interface; UPI and Card implement it',[[14,24,84,32,'Checkout'],[146,24,88,32,'Payment',1],[108,106,56,30,'UPI'],[178,106,56,30,'Card']],[[98,40,146,40],[136,106,172,56],[206,106,206,56]]),
+  hld:pic('A load balancer spreads the users over three servers, which share a database',[[12,64,46,32,'Users'],[84,44,34,72,'LB',1],[144,16,44,30,'S1'],[144,65,44,30,'S2'],[144,114,44,30,'S3'],[212,58,28,44,'DB']],[[58,80,84,80],[118,62,144,36],[118,80,144,80],[118,98,144,124],[188,34,214,58],[188,80,212,80],[188,126,214,102]]),
+  genai:pic('A question first finds matching notes; the question and the notes go to the LLM, which writes the answer',[[14,20,78,30,'Question'],[14,108,78,30,'Your notes'],[128,58,46,44,'LLM',1],[196,64,44,32,'Reply']],[[53,50,53,108],[92,38,128,66],[92,120,128,94],[174,80,196,80]])
+};
 function renderHome(){
   const ql=query.trim().toLowerCase();
   if(ql){
@@ -453,38 +471,41 @@ function renderHome(){
       const rows=[...Object.values(m.pre).flatMap(p=>p.qs),...m.data.flatMap(s=>s.subs.flatMap(t=>t.qs))].filter(q=>hit(q,ql));
       return rows.length?`<section class="step${m.id==='dsa'?'':' notes'}"><div class="stephd"><span class="t">${esc(m.name)}</span><span class="c">${rows.length}</span></div><div class="body">${rows.map((q,i)=>rowHtml(q,i+1)).join('')}</div></section>`:'';
     }).join('')||'<div class="empty">Nothing found.</div>';return}
-  const dsa=MODULES[0],qs=dsa.data.flatMap(x=>x.subs.flatMap(t=>t.qs)),n=count(done,dsa.main);
-  // next = first pending question after the last one ticked, else the first pending one
-  let last=-1;qs.forEach((q,i)=>{if(done.has(q[3]))last=i});
-  const next=qs.slice(last+1).find(q=>!done.has(q[3]))||qs.find(q=>!done.has(q[3]));
+  const dsa=MODULES[0],WORDS=['','One','Two','Three','Four','Five','Six','Seven','Eight'];
+  // next = first pending one after the last one ticked, else the first pending one
+  const nextOf=m=>{const l=m.data.flatMap(x=>x.subs.flatMap(t=>t.qs));let k=-1;l.forEach((q,i)=>{if(done.has(q[3]))k=i});return l.slice(k+1).find(q=>!done.has(q[3]))||l.find(q=>!done.has(q[3]))};
   const arts=[...ARTS].filter(id=>dsa.all.has(id)).length;
-  $('heroT').innerHTML=`<h1>Become a full stack backend developer</h1><p>One place to learn and revise DSA, Java, Spring Boot, LLD and HLD. Every article goes step by step, in English and Hinglish.</p>`+
-    `<div class="cta"><a class="go" href="#dsa">${n?'Continue DSA':'Start with DSA'}</a>${next&&ARTS.has(next[3])?`<a href="#a/${next[3]}">Read the next article</a>`:''}</div>`+
-    (next?`<p class="nexton">Next for you: ${esc(next[0])}</p>`:'');
+  $('heroT').innerHTML=`<h1>Become a full stack backend developer</h1><p>One place to learn and revise DSA, Java, Spring Boot, LLD, HLD and GenAI. Every article goes step by step, in English and Hinglish.</p><div class="cta">`+
+    MODULES.filter(m=>m.data).map((m,i)=>{const q=nextOf(m),c=count(done,m.main);
+      return `<a class="${i?'':'go'}" href="#${q&&ARTS.has(q[3])?'a/'+q[3]:m.id}"><b>${q?(c?'Continue ':'Start ')+esc(m.name):esc(m.name)+' is complete'}</b><span>${q?esc((m===dsa?'':'Lecture '+q[3].match(/\d+/)[0]+': ')+q[0]):'Open it to revise'}</span></a>`}).join('')+'</div>';
   const strip=dsa.data.map((x,i)=>{const q=x.subs.flatMap(t=>t.qs),d=q.filter(y=>done.has(y[3])).length,t=esc(x.title.replace(/\s*\[.*$/,''))+', '+d+' of '+q.length+' done';
     return `<button type="button" style="--n:${q.length}" data-go="${i}" class="${d/q.length>.3?'f':d?'l':''}" data-t="${t}" aria-label="${t}"><i style="height:${d/q.length*100}%"></i><b aria-hidden="true">${i+1}</b></button>`}).join('');
-  $('list').innerHTML=`<div class="home"><h2>Five modules, in this order</h2><p class="lead">Start with problem solving, get solid in Java, then learn to build and design real systems.</p><ol class="path">`+
-    MODULES.map((m,i)=>{
-      if(!m.data)return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p><span class="st">${i===MODULES.findIndex(x=>!x.data)?'Up next':'Later'}</span></li>`;
-      const d=count(done,m.main),t=m.main.size,rv=count(rev,m.all);
-      return `<li><span class="no">${i+1}</span><h3>${esc(m.name)}</h3><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p><a class="open" href="#${m.id}">Open ${esc(m.name)}</a>${m===dsa?`<div class="steps">${strip}</div>`:''}<span class="cap"${m===dsa?' id="dsaCap"':''}>${d} of ${t} done${rv?`, ${rv} marked for revision`:''}${m===dsa?'. Each block is one step of the sheet; pick one to open it.':''}</span></li>`}).join('')+
-    `</ol><h2>See an idea, not just the code</h2><p class="lead">Dry runs are drawn in their real shape: graphs, trees, linked lists and grids.</p><div class="gal" id="gal"></div><dl class="what">`+
+  const byPart=m=>{const g=[];m.data.forEach((x,i)=>{const q=x.subs.flatMap(t=>t.qs)[0];if(!q)return;if(!g.length||g[g.length-1][0]!==x.part)g.push([x.part,'']);
+    g[g.length-1][1]+=`<a href="#a/${q[3]}"${done.has(q[3])?' class="on"':''} data-t="${esc(x.title)}${done.has(q[3])?', done':''}" aria-label="${esc(x.title)}${done.has(q[3])?', done':''}">${i+1}</a>`});
+    return g.map(x=>`<div><h4>${esc(x[0])}</h4><div>${x[1]}</div></div>`).join('')};
+  const live=MODULES.filter(m=>m.data),soon=MODULES.filter(m=>!m.data),no=m=>MODULES.indexOf(m)+1;
+  $('list').innerHTML=`<div class="home"><h2>${WORDS[MODULES.length]||MODULES.length} modules, in this order</h2><p class="lead">Start with problem solving, get solid in Java, learn to build and design real systems, then add AI to them.</p><ol class="trk">`+
+    live.map(m=>{const d=count(done,m.main),rv=count(rev,m.all);
+      return `<li><div class="mh"><span class="mno">${no(m)}</span><h3>${esc(m.name)}</h3><a class="open" href="#${m.id}">Open ${esc(m.name)}</a><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p></div>${m===dsa?`<div class="steps">${strip}</div>`:`<div class="lecs">${byPart(m)}</div>`}<span class="cap">${d} of ${m.main.size} done${rv?`, ${rv} marked for revision`:''}. ${m===dsa?'Each block is one step of the sheet; pick one to open it.':'Each number is one lecture; pick one to read it.'}</span></li>`}).join('')+
+    `</ol><ol class="soon" start="${live.length+1}">`+soon.map((m,i)=>`<li>${PIC[m.id]||''}<h3><span>${no(m)}</span>${esc(m.name)}</h3><p>${esc(m.about)}</p><span class="st">${i?'Later':'Up next'}</span></li>`).join('')+
+    `</ol><h2>See an idea, not just the code</h2><p class="lead">Every idea is drawn in its real shape: graphs, trees and linked lists in DSA, memory and threads in Java.</p><div class="gal" id="gal"></div><dl class="what">`+
     [['The problem','Explained with examples before any code'],['Every approach','From brute force to optimal, with the thinking behind each'],['Dry run','A table and a picture for each step'],['Code','Java and C++, with time and space complexity'],['Common mistakes','What usually goes wrong, and the fix']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+`</dl></div>`;
-  drawGal();
+  drawGal();capText='';
 }
-// pictures from real articles: [id, name, kind, step to show]
-const GAL=[['s15-t4-q3',"Dijkstra's Algorithm",'Shortest path in a graph',4],['s14-t2-q3','Insert into a BST','Walk down the tree',3],['s6-t3-q4','Detect a loop','Slow and fast pointers',1],['s3-t2-q13','Spiral matrix','Shrink the four borders',2]];
+// pictures from real articles: [id, name, kind, step or section to show]
+const GAL=[['s15-t4-q3',"Dijkstra's Algorithm",'DSA: shortest path in a graph',4],['s14-t2-q3','Insert into a BST','DSA: walk down the tree',3],['s6-t3-q4','Detect a loop','DSA: slow and fast pointers',1],['java-s33-t1-q1','Inside a HashMap','Java: buckets with linked lists',4],['java-s56-t1-q1','Thread pool','Java: few threads, many tasks',1]];
 let galAt=0,galC={};
 async function drawGal(){
   const el=$('gal');if(!el)return;const g=GAL[galAt];
-  if(!galC[g[0]])try{const A=await fetch(`articles/${g[0]}.json`).then(x=>x.json());galC[g[0]]=A.approaches.find(x=>x.key==='optimal').dry.steps[g[3]]}catch(e){}
+  if(!galC[g[0]])try{const A=await fetch(`articles/${g[0]}.json`).then(x=>x.json());galC[g[0]]=A.sections?{fig:A.sections[g[3]].fig}:A.approaches.find(x=>x.key==='optimal').dry.steps[g[3]]}catch(e){}
   if(g!==GAL[galAt]||!$('gal'))return;const st=galC[g[0]];
   $('gal').innerHTML=`<div class="tabs" role="group" aria-label="Example articles">`+GAL.map((x,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===galAt}">${x[1]}<span>${x[2]}</span></button>`).join('')+`</div><div class="pv">`+
-    (st?`<div class="pic">${st.trees?treesHtml(st.trees):st.mat?svgMatrix(st.mat):svgArrays(st.arrays)}</div>${st.check?`<div class="chk">${esc(st.check)}</div>`:''}`:'<p>The picture could not load. Open the article to see it.</p>')+`<a href="#a/${g[0]}">Read ${g[1]}</a></div>`;
+    (st?`<div class="pic${st.fig?' fig':''}">${st.fig?st.fig:st.trees?treesHtml(st.trees):st.mat?svgMatrix(st.mat):svgArrays(st.arrays)}</div>${st.check?`<div class="chk">${esc(st.check)}</div>`:''}`:'<p>The picture could not load. Open the article to see it.</p>')+`<a href="#a/${g[0]}">Read this article</a></div>`;
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b){galAt=+b.dataset.gal;drawGal().then(()=>{const f=$('gal').querySelector(`[data-gal="${galAt}"]`);if(f)f.focus({preventScroll:true})})}});
 let capText='';
-const capOn=e=>{const b=e.target.closest('[data-t]'),c=$('dsaCap');if(b&&c){capText=capText||c.textContent;c.textContent='Step '+b.dataset.t.replace(/^Step /,'')}},capOff=e=>{const c=$('dsaCap');if(e.target.closest('[data-t]')&&c&&capText){c.textContent=capText;capText=''}};
+const capOf=e=>{const b=e.target.closest('[data-t]');return b&&b.closest('li')&&[b,b.closest('li').querySelector('.cap')]};
+const capOn=e=>{const x=capOf(e);if(x&&x[1]){capText=capText||x[1].textContent;x[1].textContent=(x[0].dataset.go?'Step ':'')+x[0].dataset.t.replace(/^Step /,'')}},capOff=e=>{const x=capOf(e);if(x&&x[1]&&capText){x[1].textContent=capText;capText=''}};
 ['mouseover','focusin'].forEach(v=>$('list').addEventListener(v,capOn));['mouseout','focusout'].forEach(v=>$('list').addEventListener(v,capOff));
 // hero demo: the real dry run of the Two Sum article, one step at a time
 let demo=null,demoAt=1,demoCode=[];
