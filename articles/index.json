@@ -535,7 +535,9 @@
   "springboot-s35-t1-q1",
   "springboot-s36-t1-q1",
   "springboot-s37-t1-q1",
-  "springboot-s38-t1-q1"
+  "springboot-s38-t1-q1",
+  "springboot-s39-t1-q1",
+  "springboot-s40-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1073,6 +1075,8 @@
   "springboot-s35-t1-q1": "Introduction to Spring Security",
   "springboot-s36-t1-q1": "Database login and passwords",
   "springboot-s37-t1-q1": "Security internals and login flow",
-  "springboot-s38-t1-q1": "JWT authentication"
+  "springboot-s38-t1-q1": "JWT authentication",
+  "springboot-s39-t1-q1": "OAuth 2.0, OIDC and Google login",
+  "springboot-s40-t1-q1": "Testing with JUnit and Mockito"
  }
 }
