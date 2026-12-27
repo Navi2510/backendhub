@@ -20,6 +20,24 @@ def secs(t):
 def lecture(path, figs, n, vid):
     """one lecture file = many topics, each starting with '##### Title'"""
     return [topic(t, figs, n, vid, path.name) for t in re.split(r"^##### ", path.read_text(encoding="utf-8"), flags=re.M)[1:]]
+def one_page(T, title):
+    """join all topics of a lecture into one page: each topic becomes a part, revision points come first,
+    questions and common mistakes are collected at the end"""
+    if len(T) == 1: return T[0]
+    A = {"type": "topic", "title": title, "links": T[0]["links"], "sections": [], "parts": [], "quick": {"en": [], "hi": []}, "gotchas": []}
+    ask, no = {"en": [], "hi": []}, 0
+    for t in T:
+        A["parts"].append({"title": t["title"], "at": len(A["sections"]), "quick": len(t.get("quick", {"en": []})["en"])})
+        for k in ("en", "hi"): A["quick"][k] += t.get("quick", {k: []})[k]
+        A["gotchas"] += t.get("gotchas", [])
+        if "keyPoints" in t: raise SystemExit(f"{title}: key points are not joined yet")
+        for s in t["sections"]:
+            if s["h"]["en"] != "Check yourself": A["sections"].append(s); continue
+            for k in ("en", "hi"):
+                c = iter(range(no + 1, no + 99)); ask[k].append(re.sub(r"^\*\*\d+\.", lambda m: f"**{next(c)}.", s["body"][k], flags=re.M))
+            no += len(re.findall(r"^\*\*\d+\.", s["body"]["en"], flags=re.M))
+    A["ask"] = {k: "\n\n".join(v) for k, v in ask.items()}
+    return A
 def topic(text, figs, n, vid, path):
     parts = re.split(r"^=== ", text, flags=re.M)
     A = {"type": "topic", "title": parts[0].strip(), "links": [{"name": f"Lecture {n} on YouTube", "url": f"https://www.youtube.com/watch?v={vid}"}], "sections": []}

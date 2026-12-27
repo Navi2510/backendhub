@@ -346,6 +346,16 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .tw{overflow-x:auto}.tw .tbl:has(th:nth-child(3)){min-width:480px}
 .artin h2 .at{font:600 14px var(--body);white-space:nowrap;color:var(--accentInk);background:var(--surface2);border-radius:999px;padding:4px 11px;margin-left:6px;text-decoration:none;vertical-align:3px}
 .artin h2 .at:hover{text-decoration:underline}
+.nm small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted);font-weight:400}
+.ptoc{margin:18px 0;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.artin .ptoc h2{margin:0 0 8px;padding:0;border:0;font-size:19px}.artin .ptoc ol{margin:0;padding-left:22px}.artin .ptoc li{margin:0 0 12px}
+.ptoc a{color:var(--ink);text-decoration:none}.ptoc a:hover{text-decoration:underline}.ptoc .pt{font-weight:700;color:var(--accentInk)}
+.ptoc div{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px;font-size:14px}.ptoc div a{color:var(--muted)}.ptoc .end a{font-weight:600;color:var(--ink)}
+.artin .quick h3{margin:14px 0 2px;font-size:15px}
+.part{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:52px 0 0;padding:16px 20px;border-radius:10px;background:var(--surface2)}
+.artin .part h2{margin:0;padding:0;border:0;font-size:24px;line-height:1.25;min-width:0}.part a{flex:none;font-size:14px;font-weight:600;color:var(--accentInk);text-decoration:none}.part a:hover{text-decoration:underline}
+.artin .part+h2{margin-top:22px;border-top:0;padding-top:0}
+@media(max-width:600px){.ptoc{padding:14px 16px}.part{display:block;padding:14px 16px;margin-top:40px}.artin .part h2{font-size:21px}.part a{display:inline-block;margin-top:6px}}
 .lec{margin:0 0 6px;color:var(--accentInk);font-weight:600}
 .np{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
 .np a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.35;background:var(--bg)}.np a:last-child{text-align:right}.np a:hover{border-color:var(--accent)}
@@ -398,7 +408,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=37"></script>
+<script src="data/java.js?v=38"></script>
 <script src="data/modules.js?v=5"></script>
 <script>
 
@@ -414,12 +424,13 @@ DATA.forEach((s,si)=>{let k=0;s.subs.forEach((t,ti)=>t.qs.forEach((q,qi)=>{q.pus
 // DSA keeps its old ids (s3-t1-q2) so saved progress still matches; other modules are prefixed (java-s1-t1-q2)
 MODULES.forEach(m=>{
   if(m.id==='dsa'){m.data=DATA;m.pre=PRE}
-  else{m.pre={};(m.data||[]).forEach((s,si)=>s.subs.forEach((t,ti)=>{t.qs=t.qs.map((q,qi)=>[q[0],'','',`${m.id}-s${si+1}-t${ti+1}-q${qi+1}`,q[1]||null])}))}
+  else{m.pre={};(m.data||[]).forEach((s,si)=>s.subs.forEach((t,ti)=>{t.qs=t.qs.map((q,qi)=>[q[0],'','',`${m.id}-s${si+1}-t${ti+1}-q${qi+1}`,q[1]||null,q[2]||''])}))}
   m.main=new Set((m.data||[]).flatMap(s=>s.subs.flatMap(t=>t.qs.map(q=>q[3]))));
   m.all=new Set([...m.main,...Object.values(m.pre).flatMap(p=>p.qs.map(q=>q[3]))]);
 });
 const modOf=id=>MODULES.find(m=>m.all.has(id));
 const count=(set,ids)=>[...set].filter(x=>ids.has(x)).length;
+const hit=(q,s)=>(q[0]+' '+(q[5]||'')).toLowerCase().includes(s); // q[5]: the parts of a one-page lecture
 let cur=null; // open module, null = home
 const openKey=()=>cur.id==='dsa'?'a2z-open':'a2z-open-'+cur.id;
 function setMod(id){
@@ -439,7 +450,7 @@ function renderHome(){
   const ql=query.trim().toLowerCase();
   if(ql){
     $('list').innerHTML=MODULES.filter(m=>m.data).map(m=>{
-      const rows=[...Object.values(m.pre).flatMap(p=>p.qs),...m.data.flatMap(s=>s.subs.flatMap(t=>t.qs))].filter(q=>q[0].toLowerCase().includes(ql));
+      const rows=[...Object.values(m.pre).flatMap(p=>p.qs),...m.data.flatMap(s=>s.subs.flatMap(t=>t.qs))].filter(q=>hit(q,ql));
       return rows.length?`<section class="step${m.id==='dsa'?'':' notes'}"><div class="stephd"><span class="t">${esc(m.name)}</span><span class="c">${rows.length}</span></div><div class="body">${rows.map((q,i)=>rowHtml(q,i+1)).join('')}</div></section>`:'';
     }).join('')||'<div class="empty">Nothing found.</div>';return}
   const dsa=MODULES[0],qs=dsa.data.flatMap(x=>x.subs.flatMap(t=>t.qs)),n=count(done,dsa.main);
@@ -504,7 +515,7 @@ $('dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('mousedown',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))dlg.close()});
 function rowHtml(q,num,cls){const d=done.has(q[3]);
-  return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
+  return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}${q[5]?`<small>${esc(q[5])}</small>`:''}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (!q[3].startsWith('s')?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
         `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`;
 }
@@ -520,9 +531,9 @@ function render(){
     let inner='';
     s.subs.forEach((t,ti)=>{
       const pre=PRE[si+'-'+ti];
-      if(pre){const pr=pre.qs.filter(q=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||q[0].toLowerCase().includes(ql)));
+      if(pre){const pr=pre.qs.filter(q=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||hit(q,ql)));
         if(pr.length){inner+=`<div class="sub pre"><span>${esc(pre.title)}</span><span>${pre.qs.filter(q=>done.has(q[3])).length}/${pre.qs.length}</span></div>`;pr.forEach(q=>{inner+=rowHtml(q,'P'+q[3].split('-p')[1],' preq')})}}
-      const rows=t.qs.map((q,qi)=>[q,qi]).filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||q[0].toLowerCase().includes(ql)));
+      const rows=t.qs.map((q,qi)=>[q,qi]).filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||hit(q,ql)));
       if(!rows.length)return;
       const td=t.qs.filter(q=>done.has(q[3])).length;
       if(!s.part)inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
@@ -876,13 +887,20 @@ function nextPrev(A){
 }
 function topicHtml(A){
   const m=modOf(A.id),st=m&&m.id!=='dsa'&&m.data.find(s=>s.subs.some(t=>t.qs.some(q=>q[3]===A.id)));
-  let h=`${st?`<p class="lec">${esc(st.title)}</p>`:''}<h1>${esc(A.title)}</h1><div class="artmeta">`+(A.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')+`<span>${L('Concept','Concept')}</span></div>`;
-  h+=`<div class="toc">`+A.sections.map((x,i)=>`<a href="#" data-jump="sec${i}">${esc(T(x.h))}</a>`).join('')+(!A.gotchas&&!A.keyPoints?'':`<a href="#" data-jump="kp">${L('Important notes','Important notes')}</a>`)+'</div>';
-  if(A.quick)h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${md(T(A.quick).map(x=>'- '+x).join('\n'))}</div>`;
-  A.sections.forEach((x,i)=>{h+=`<h2 id="sec${i}">${esc(T(x.h))}${x.at?` <a class="at" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${L('Watch this part, from','Ye part video me dekho,')} ${x.at}">▶ ${x.at}</a>`:''}</h2>${x.fig?`<div class="fig">${x.fig}</div>`:''}${md(x.body)}`;
+  let h=`${st?`<p class="lec">${esc(A.parts?st.title.split(':')[0]:st.title)}</p>`:''}<h1>${esc(A.title)}</h1><div class="artmeta">`+(A.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')+`<span>${L('Concept','Concept')}</span></div>`;
+  const P=A.parts,sl=(x,i)=>`<a href="#" data-jump="sec${i}">${esc(T(x.h))}</a>`,end=(A.ask?`<a href="#" data-jump="ask">${L('Check yourself','Khud ko check karo')}</a>`:'')+(!A.gotchas&&!A.keyPoints?'':`<a href="#" data-jump="kp">${L('Important notes','Important notes')}</a>`);
+  const li=t=>md(T(A.quick).slice(...t).map(x=>'- '+x).join('\n'));
+  if(P){let k=0;const rng=P.map(p=>[k,k+=p.quick]);
+    h+=`<nav class="ptoc" id="top" aria-label="${L('On this page','Is page pe')}"><h2>${L('On this page','Is page pe')}</h2><ol>`+P.map((p,i)=>`<li><a class="pt" href="#" data-jump="part${i}">${esc(p.title)}</a><div>${A.sections.map(sl).slice(p.at,P[i+1]?P[i+1].at:undefined).join('')}</div></li>`).join('')+`</ol><div class="end">${end}</div></nav>`;
+    h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${P.map((p,i)=>`<h3>${esc(p.title)}</h3>${li(rng[i])}`).join('')}</div>`}
+  else{h+=`<div class="toc">`+A.sections.map(sl).join('')+end+'</div>';
+    if(A.quick)h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${li([0])}</div>`}
+  A.sections.forEach((x,i)=>{const pi=P?P.findIndex(p=>p.at===i):-1;if(pi>=0)h+=`<div class="part"><h2 id="part${pi}">${pi+1}. ${esc(P[pi].title)}</h2><a href="#" data-jump="top">↑ ${L('All topics','Saare topics')}</a></div>`;
+    h+=`<h2 id="sec${i}">${esc(T(x.h))}${x.at?` <a class="at" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${L('Watch this part, from','Ye part video me dekho,')} ${x.at}">▶ ${x.at}</a>`:''}</h2>${x.fig?`<div class="fig">${x.fig}</div>`:''}${md(x.body)}`;
     if(x.code){h+=`<div class="codetabs">`+['java','cpp'].filter(l=>x.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';const cl=x.code[codeLang]?codeLang:'java';h+=pre(x.code[cl],cl)}
     if(x.output)h+=`<div class="box ex"><b>Output</b><div class="io">${esc(x.output)}</div></div>`;
     if(x.dry)h+=`<h3>🔍 ${L('Dry Run','Dry Run')}</h3>`+dryHtml(x.dry)});
+  if(A.ask)h+=`<h2 id="ask">${L('Check yourself','Khud ko check karo')}</h2>${md(A.ask)}`;
   if(A.gotchas||A.keyPoints)h+=`<h2 id="kp">📒 ${L('Important Notes','Important Notes')}</h2>`;
   if(A.gotchas)h+=`<table class="tbl"><tr><th>${L('Common mistake','Galti')}</th><th>${L('Fix','Fix')}</th></tr>`+A.gotchas.map(g=>`<tr><td>${md(g.m)}</td><td>${md(g.f)}</td></tr>`).join('')+'</table>';
   if(A.keyPoints)h+=`<div class="box">${md(T(A.keyPoints).map(x=>'- '+x).join('\n'))}</div>`;
@@ -910,9 +928,9 @@ function artBar(A){
 }
 let curArt=null;
 function drawArt(keepScroll){
-  const el=$('art'),y=el.scrollTop;
+  const el=$('art'),y=el.scrollTop,near=keepScroll&&[...el.querySelectorAll('.artin h1,.artin h2[id]')].filter(h=>h.offsetTop<=y+120).pop(),nid=near&&near.id,gap=near?near.offsetTop-y:0; // stay at the same heading when the language changes
   el.innerHTML=artBar(curArt)+`<div class="artin">${curArt?articleHtml(curArt):`<div class="artload">${L('Loading article…','Article load ho raha hai…')}</div>`}</div>`;
-  tgPaint();if(keepScroll)el.scrollTop=y;hl();
+  tgPaint();if(keepScroll){const h=nid&&document.getElementById(nid);el.scrollTop=h?h.offsetTop-gap:y}hl();
 }
 async function openArt(id){
   const el=$('art');el.dataset.look=(modOf(id)||{}).id||'';el.hidden=false;document.body.style.overflow='hidden';
@@ -923,7 +941,9 @@ async function openArt(id){
   drawArt();
 }
 function closeArt(){const el=$('art');el.hidden=true;el.innerHTML='';curArt=null;document.body.style.overflow=''}
-function route(){const m=location.hash.match(/^#a\/([\w-]+)$/);if(m){const o=modOf(m[1]);if(!cur||document.body.dataset.mod===undefined)setMod(o?o.id:null);openArt(m[1]);return}if(!$('art').hidden)closeArt();setMod(location.hash.slice(1))}
+function route(){const m=location.hash.match(/^#a\/([\w-]+)$/);if(m){let o=modOf(m[1]);
+  if(!o){const f=m[1].replace(/^(java-s\d+-t1)-q\d+$/,'$1-q1');if(f!==m[1]&&modOf(f)){m[1]=f;o=modOf(f);history.replaceState(null,'','#a/'+f)}} // old links to a page that is now a part of its lecture
+  if(!cur||document.body.dataset.mod===undefined)setMod(o?o.id:null);openArt(m[1]);return}if(!$('art').hidden)closeArt();setMod(location.hash.slice(1))}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('art').hidden)$('art').querySelector('[data-close]').click()});
 $('art').addEventListener('click',e=>{
@@ -932,7 +952,7 @@ $('art').addEventListener('click',e=>{
   const lg=t.closest('[data-lang]');if(lg){artLang=lg.dataset.lang;try{localStorage.setItem('a2z-lang',artLang)}catch(e){}drawArt(true);return}
   const c=t.closest('[data-cl]');if(c){codeLang=c.dataset.cl;try{localStorage.setItem('a2z-code',codeLang)}catch(e){}drawArt(true);return}
   const nx=t.closest('[data-nx]');if(nx){e.preventDefault();history.replaceState(null,'','#a/'+nx.dataset.nx);route();return} // replace: Back still goes to the list
-  const j=t.closest('[data-jump]');if(j){e.preventDefault();const s=document.getElementById(j.dataset.jump);if(s)$('art').scrollTo({top:s.offsetTop-60,behavior:'smooth'});return}
+  const j=t.closest('[data-jump]');if(j){e.preventDefault();const s=document.getElementById(j.dataset.jump);if(s){const box=s.closest('.part')||s,ab=$('art').querySelector('.artbar');$('art').scrollTo({top:box.offsetTop-(ab?ab.offsetHeight:48)-14,behavior:'smooth'})};return}
   const cp=t.closest('.cp');if(cp){const code=cp.parentElement.querySelector('code').innerText;navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{cp.textContent='Copied ✓';setTimeout(()=>cp.textContent='Copy',1200)});return}
 });
 route();

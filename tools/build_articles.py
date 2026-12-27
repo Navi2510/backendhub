@@ -46,23 +46,27 @@ for d in sorted((p for p in src.iterdir() if p.is_dir() and p.name != "java-lect
     (out / f"{d.name}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ids.append(d.name); titles[d.name] = a["title"]
 # Java: article-src/java-lectures/plan.json lists all lectures; NN.md holds the topics of lecture NN
+ONE_PAGE = set(range(1, 11))   # lectures shown as one single page
 jl = src / "java-lectures"; steps = []
 for sec in json.loads((jl / "plan.json").read_text(encoding="utf-8")):
     for lec in sec["lectures"]:
         n, md, fg = lec["n"], jl / f"{lec['n']:02d}.md", jl / f"{lec['n']:02d}_figs.py"
         step = {"title": f"Lecture {n}: {lec['title']}", "part": sec["title"], "subs": []}
         if md.exists():
-            T = topicmd.lecture(md, runpy.run_path(str(fg))["FIG"] if fg.exists() else {}, n, lec["video"]); qs = []
+            T = topicmd.lecture(md, runpy.run_path(str(fg))["FIG"] if fg.exists() else {}, n, lec["video"]); qs = []; inside = ""
+            if n in ONE_PAGE: inside = " · ".join(a["title"] for a in T) if len(T) > 1 else ""; T = [topicmd.one_page(T, lec["title"])]
             for k, a in enumerate(T, 1):
                 a["id"] = f"java-s{n}-t1-q{k}"
                 for it in a["sections"]:
                     if it.get("codeKey"): it["code"] = code_for(jl, it["codeKey"])
                 at = next((x["url"] for x in a["sections"] if x.get("url")), a["links"][0]["url"])
-                qs.append([a["title"], at])  # no hinglish_walk: it turns "seedha" into "simple"
+                qs.append([a["title"], at] + ([inside] if inside else []))  # no hinglish_walk: it turns "seedha" into "simple"
                 (out / f"{a['id']}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 ids.append(a["id"]); titles[a["id"]] = a["title"]
             step["subs"].append({"title": lec["title"], "qs": qs})
         steps.append(step)
 (root / "data" / "java.js").write_text("// made by tools/build_articles.py from article-src/java-lectures, do not edit by hand\nconst JAVA=" + json.dumps(steps, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+for f in out.glob("java-*.json"):
+    if f.stem not in titles: f.unlink()   # pages that became part of a one-page lecture
 (out / "index.json").write_text(json.dumps({"ids": ids, "titles": titles}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"built {len(ids)} articles")
