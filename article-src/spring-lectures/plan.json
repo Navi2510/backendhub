@@ -1,0 +1,272 @@
+[
+ {
+  "title": "Start here",
+  "lectures": [
+   {
+    "n": 1,
+    "video": "Q04sTEwC7Kg",
+    "title": "Introduction to Spring and Spring Boot"
+   },
+   {
+    "n": 2,
+    "video": "PVreyET_Q6I",
+    "title": "First Spring Boot application"
+   },
+   {
+    "n": 3,
+    "video": "N2EXGMJVwUU",
+    "title": "Maven"
+   }
+  ]
+ },
+ {
+  "title": "Spring core",
+  "lectures": [
+   {
+    "n": 4,
+    "video": "dT10m_5POfs",
+    "title": "Dependency injection and IoC"
+   },
+   {
+    "n": 5,
+    "video": "Az9tIgCdaRU",
+    "title": "IoC container, beans and annotations"
+   },
+   {
+    "n": 6,
+    "video": "ass8cR52Cf8",
+    "title": "Circular dependency and bean scopes"
+   },
+   {
+    "n": 7,
+    "video": "WXg3uyZPqYI",
+    "title": "Bean lifecycle"
+   },
+   {
+    "n": 8,
+    "video": "HqBh9hV7rik",
+    "title": "XML configuration"
+   }
+  ]
+ },
+ {
+  "title": "Spring Boot basics and CRUD",
+  "lectures": [
+   {
+    "n": 9,
+    "video": "a06KMY209AA",
+    "title": "@SpringBootApplication and auto configuration"
+   },
+   {
+    "n": 10,
+    "video": "4naCY3vCSfk",
+    "title": "application.properties, @Value and runners"
+   },
+   {
+    "n": 11,
+    "video": "6kCCIdLLGRs",
+    "title": "CRUD project: API and layers"
+   },
+   {
+    "n": 12,
+    "video": "uRr8_0x_HYw",
+    "title": "CRUD project with MySQL"
+   },
+   {
+    "n": 13,
+    "video": "1lUBVZkDANg",
+    "title": "Soft delete"
+   }
+  ]
+ },
+ {
+  "title": "Web layer",
+  "lectures": [
+   {
+    "n": 14,
+    "video": "TSHrq65q5dw",
+    "title": "Servlets, Tomcat and WAR files"
+   },
+   {
+    "n": 15,
+    "video": "M7_XxF6Zczw",
+    "title": "Spring MVC architecture"
+   },
+   {
+    "n": 16,
+    "video": "vXA78rtCeTY",
+    "title": "DTOs and validation"
+   },
+   {
+    "n": 17,
+    "video": "1au7XK_b1sI",
+    "title": "Exception handling"
+   },
+   {
+    "n": 18,
+    "video": "K3H-rqhndEM",
+    "title": "Configuration, YAML and profiles"
+   },
+   {
+    "n": 19,
+    "video": "ma-macdL9DI",
+    "title": "Filters"
+   },
+   {
+    "n": 20,
+    "video": "fXcDynZ8C-g",
+    "title": "Filters, part 2"
+   },
+   {
+    "n": 21,
+    "video": "XE4xsgbArCQ",
+    "title": "Interceptors"
+   }
+  ]
+ },
+ {
+  "title": "AOP",
+  "lectures": [
+   {
+    "n": 22,
+    "video": "s4B-WbUWEFs",
+    "title": "Introduction to Spring AOP"
+   },
+   {
+    "n": 23,
+    "video": "hMsALeV_uG0",
+    "title": "Advice types"
+   },
+   {
+    "n": 24,
+    "video": "Kf2V2QYikVY",
+    "title": "Pointcut expressions"
+   },
+   {
+    "n": 25,
+    "video": "TT-b9ob-lN8",
+    "title": "Custom annotations and binding"
+   }
+  ]
+ },
+ {
+  "title": "Databases",
+  "lectures": [
+   {
+    "n": 26,
+    "video": "IbCHISQOMUA",
+    "title": "JDBC and CRUD"
+   },
+   {
+    "n": 27,
+    "video": "OPjnbYbcb2E",
+    "title": "Spring JDBC and JdbcTemplate"
+   },
+   {
+    "n": 28,
+    "video": "XVQ27D8IIWU",
+    "title": "Introduction to Hibernate"
+   },
+   {
+    "n": 29,
+    "video": "0Ko1Ux1otqE",
+    "title": "Hibernate internals"
+   },
+   {
+    "n": 30,
+    "video": "cMwR23y85qk",
+    "title": "JPA relationships"
+   },
+   {
+    "n": 31,
+    "video": "mB4NMgaZE8U",
+    "title": "Cascading, lazy loading and N+1"
+   },
+   {
+    "n": 32,
+    "video": "xugZno16FgQ",
+    "title": "Spring Data JPA"
+   },
+   {
+    "n": 33,
+    "video": "mpxdC8fKy1Y",
+    "title": "Transactions"
+   },
+   {
+    "n": 34,
+    "video": "E_Sb48BFoF0",
+    "title": "Propagation and isolation"
+   }
+  ]
+ },
+ {
+  "title": "Security and testing",
+  "lectures": [
+   {
+    "n": 35,
+    "video": "KVJuG95JSpM",
+    "title": "Introduction to Spring Security"
+   },
+   {
+    "n": 36,
+    "video": "iF8KMT51QtY",
+    "title": "Database login and passwords"
+   },
+   {
+    "n": 37,
+    "video": "0LLpt3OZ03g",
+    "title": "Security internals and login flow"
+   },
+   {
+    "n": 38,
+    "video": "pUWp1EuVnGs",
+    "title": "JWT authentication"
+   },
+   {
+    "n": 39,
+    "video": "t9kRN4wMVk0",
+    "title": "OAuth 2.0, OIDC and Google login"
+   },
+   {
+    "n": 40,
+    "video": "8MAjlB7g6uI",
+    "title": "Testing with JUnit and Mockito"
+   }
+  ]
+ },
+ {
+  "title": "GateKeeper project",
+  "lectures": [
+   {
+    "n": 41,
+    "video": "-Wv5uCu2PIg",
+    "title": "GateKeeper 1: architecture"
+   },
+   {
+    "n": 42,
+    "video": "ZxCcYHL96x8",
+    "title": "GateKeeper 2: API management and control plane"
+   },
+   {
+    "n": 43,
+    "video": "WraoofgLtBE",
+    "title": "GateKeeper 3"
+   },
+   {
+    "n": 44,
+    "video": "L9sz88b8kdM",
+    "title": "GateKeeper 4"
+   },
+   {
+    "n": 45,
+    "video": "Z_jSzbJ78FA",
+    "title": "GateKeeper 5"
+   },
+   {
+    "n": 46,
+    "video": "lRZghh2Ss5w",
+    "title": "GateKeeper 6"
+   }
+  ]
+ }
+]

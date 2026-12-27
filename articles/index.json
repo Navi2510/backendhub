@@ -497,7 +497,9 @@
   "java-s54-t1-q1",
   "java-s55-t1-q1",
   "java-s56-t1-q1",
-  "java-s57-t1-q1"
+  "java-s57-t1-q1",
+  "springboot-s1-t1-q1",
+  "springboot-s2-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -997,6 +999,8 @@
   "java-s54-t1-q1": "Atomic variables and CAS",
   "java-s55-t1-q1": "CAS retry and the ABA problem",
   "java-s56-t1-q1": "Executor framework",
-  "java-s57-t1-q1": "CompletableFuture and virtual threads"
+  "java-s57-t1-q1": "CompletableFuture and virtual threads",
+  "springboot-s1-t1-q1": "Introduction to Spring and Spring Boot",
+  "springboot-s2-t1-q1": "First Spring Boot application"
  }
 }

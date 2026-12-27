@@ -158,6 +158,7 @@ body[data-mod=home] .wrap{display:none}
 .cta a{display:block;padding:14px 18px;border-radius:11px;text-decoration:none;color:inherit;border:1px solid var(--heroLine)}
 .cta b{display:block;font-weight:600;font-size:17px}.cta span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--heroSoft)}
 .cta a.go{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}.cta a.go span{color:inherit}
+.cta a:nth-child(3):last-child{grid-column:1/-1}
 .cta a:hover{border-color:currentColor}
 .cards{list-style:none;margin:0;padding:0 0 36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cards li{display:grid}.cards li:nth-child(even){position:relative;top:36px}
@@ -392,7 +393,8 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
 <script src="data/java.js?v=74"></script>
-<script src="data/modules.js?v=6"></script>
+<script src="data/springboot.js?v=2"></script>
+<script src="data/modules.js?v=7"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -459,7 +461,7 @@ function drawRoad(up,go){
     `</div><div class="rend"><h2>Full stack backend developer</h2>${go}</div>`;
   $('foot').innerHTML=`<div class="fin"><div><h2>BackendHub</h2><p>Notes and a progress tracker for backend developers, in English and Hinglish. It works with or without an account.</p></div>`+
     `<nav aria-label="Modules in the footer"><h3>Modules</h3><ul>${MODULES.map(m=>`<li>${m.data?`<a href="#${m.id}">${esc(m.name)}</a>`:esc(m.name)+', soon'}</li>`).join('')}</ul></nav>`+
-    `<div><h3>Based on</h3><ul><li><a href="https://takeuforward.org/" target="_blank" rel="noopener">Striver's A2Z sheet</a></li><li><a href="https://www.youtube.com/watch?v=LBqE4YOvhyc" target="_blank" rel="noopener">Coder Army, Java course</a></li></ul></div>`+
+    `<div><h3>Based on</h3><ul><li><a href="https://takeuforward.org/" target="_blank" rel="noopener">Striver's A2Z sheet</a></li><li><a href="https://www.youtube.com/watch?v=LBqE4YOvhyc" target="_blank" rel="noopener">Coder Army, Java course</a></li><li><a href="https://www.youtube.com/playlist?list=PLEYgx5hMdopw" target="_blank" rel="noopener">Coder Army, Spring Boot course</a></li></ul></div>`+
     `<div><h3>Project</h3><ul><li><a href="https://github.com/Navi2510/backendhub" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="https://github.com/Navi2510/backendhub/issues" target="_blank" rel="noopener">Report a mistake</a></li></ul></div></div>`;
 }
 function renderHome(){
@@ -489,7 +491,7 @@ dlg.addEventListener('mousedown',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))dlg.close()});
 function rowHtml(q,num,cls){const d=done.has(q[3]);
   return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}${q[5]?`<small>${esc(q[5])}</small>`:''}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
-        (!q[3].startsWith('s')?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
+        (!/^s\d/.test(q[3])?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
         `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`;
 }
 function render(){
