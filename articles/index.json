@@ -512,7 +512,9 @@
   "springboot-s12-t1-q1",
   "springboot-s13-t1-q1",
   "springboot-s14-t1-q1",
-  "springboot-s15-t1-q1"
+  "springboot-s15-t1-q1",
+  "springboot-s16-t1-q1",
+  "springboot-s17-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1027,6 +1029,8 @@
   "springboot-s12-t1-q1": "CRUD project with MySQL",
   "springboot-s13-t1-q1": "Soft delete",
   "springboot-s14-t1-q1": "Servlets, Tomcat and WAR files",
-  "springboot-s15-t1-q1": "Spring MVC architecture"
+  "springboot-s15-t1-q1": "Spring MVC architecture",
+  "springboot-s16-t1-q1": "DTOs and validation",
+  "springboot-s17-t1-q1": "Exception handling"
  }
 }
