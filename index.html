@@ -279,7 +279,10 @@ div.stephd{box-sizing:border-box;cursor:default}
 :root[data-theme="dark"] .artin{box-shadow:0 12px 36px rgba(0,0,0,.45)}
 .artin .box,.artin .card,.artin .tbl td{background:var(--bg)}
 .artin .toc a,.artin .artmeta a,.artin .artmeta span{background:var(--bg)}
-.artin h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,4.5vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+.artin{overflow-wrap:break-word}
+.artin nav.np>*{min-width:0;overflow-wrap:anywhere}
+.artin td code,.artin td p{overflow-wrap:anywhere}
+.artin h1{overflow-wrap:break-word;font-family:var(--display);font-weight:800;font-size:clamp(24px,4.5vw,32px);margin:0 0 6px;letter-spacing:-.01em}
 .artin h2{font-family:var(--display);font-weight:800;font-size:22px;margin:36px 0 10px;padding-top:12px;border-top:3px solid var(--accent)}
 .artin h3{font-family:var(--display);font-weight:700;font-size:17px;margin:24px 0 8px;color:var(--accentInk)}
 .artin p{margin:8px 0}.artin ul,.artin ol{margin:8px 0;padding-left:22px}.artin li{margin:4px 0}
@@ -395,7 +398,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=33"></script>
+<script src="data/java.js?v=37"></script>
 <script src="data/modules.js?v=5"></script>
 <script>
 

@@ -540,7 +540,12 @@
   "java-s29-t1-q2",
   "java-s29-t1-q3",
   "java-s29-t1-q4",
-  "java-s29-t1-q5"
+  "java-s29-t1-q5",
+  "java-s30-t1-q1",
+  "java-s30-t1-q2",
+  "java-s30-t1-q3",
+  "java-s30-t1-q4",
+  "java-s30-t1-q5"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1083,6 +1088,11 @@
   "java-s29-t1-q2": "Linked list",
   "java-s29-t1-q3": "Set and map: finding things at once",
   "java-s29-t1-q4": "Stack and queue",
-  "java-s29-t1-q5": "Trees, and the whole collection framework"
+  "java-s29-t1-q5": "Trees, and the whole collection framework",
+  "java-s30-t1-q1": "Why an index loop is not enough: the iterator",
+  "java-s30-t1-q2": "Iterable and Iterator: how it works inside",
+  "java-s30-t1-q3": "Your own iterable class, and the for-each loop",
+  "java-s30-t1-q4": "Removing in a loop: ConcurrentModificationException",
+  "java-s30-t1-q5": "Why two interfaces and not one?"
  }
 }
