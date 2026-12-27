@@ -468,7 +468,11 @@
   "java-s9-t1-q3",
   "java-s9-t1-q4",
   "java-s10-t1-q1",
-  "java-s10-t1-q2"
+  "java-s10-t1-q2",
+  "java-s11-t1-q1",
+  "java-s11-t1-q2",
+  "java-s11-t1-q3",
+  "java-s11-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -939,6 +943,10 @@
   "java-s9-t1-q3": "Rows of different length and 3-D arrays",
   "java-s9-t1-q4": "A first look at Strings",
   "java-s10-t1-q1": "Random access: how an array jumps to any index",
-  "java-s10-t1-q2": "2-D arrays and String arrays in memory"
+  "java-s10-t1-q2": "2-D arrays and String arrays in memory",
+  "java-s11-t1-q1": "Functions: write once, use many times",
+  "java-s11-t1-q2": "Function overloading",
+  "java-s11-t1-q3": "Function chaining and scope of variables",
+  "java-s11-t1-q4": "Recursion: a function that calls itself"
  }
 }
