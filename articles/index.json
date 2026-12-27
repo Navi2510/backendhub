@@ -528,7 +528,10 @@
   "springboot-s28-t1-q1",
   "springboot-s29-t1-q1",
   "springboot-s30-t1-q1",
-  "springboot-s31-t1-q1"
+  "springboot-s31-t1-q1",
+  "springboot-s32-t1-q1",
+  "springboot-s33-t1-q1",
+  "springboot-s34-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1059,6 +1062,9 @@
   "springboot-s28-t1-q1": "Introduction to Hibernate",
   "springboot-s29-t1-q1": "Hibernate internals",
   "springboot-s30-t1-q1": "JPA relationships",
-  "springboot-s31-t1-q1": "Cascading, lazy loading and N+1"
+  "springboot-s31-t1-q1": "Cascading, lazy loading and N+1",
+  "springboot-s32-t1-q1": "Spring Data JPA",
+  "springboot-s33-t1-q1": "Transactions",
+  "springboot-s34-t1-q1": "Propagation and isolation"
  }
 }
