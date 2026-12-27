@@ -522,7 +522,9 @@
   "springboot-s22-t1-q1",
   "springboot-s23-t1-q1",
   "springboot-s24-t1-q1",
-  "springboot-s25-t1-q1"
+  "springboot-s25-t1-q1",
+  "springboot-s26-t1-q1",
+  "springboot-s27-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1047,6 +1049,8 @@
   "springboot-s22-t1-q1": "Introduction to Spring AOP",
   "springboot-s23-t1-q1": "Advice types",
   "springboot-s24-t1-q1": "Pointcut expressions",
-  "springboot-s25-t1-q1": "Custom annotations and binding"
+  "springboot-s25-t1-q1": "Custom annotations and binding",
+  "springboot-s26-t1-q1": "JDBC and CRUD",
+  "springboot-s27-t1-q1": "Spring JDBC and JdbcTemplate"
  }
 }
