@@ -54,6 +54,8 @@ header p{margin:4px 0 0;color:var(--muted)}
 .step.closed .stephd{border-radius:8px}
 .stephd .t{font-family:var(--display);font-weight:700;font-size:16px;flex:1}
 .stephd .c{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.part{font:800 20px var(--display);margin:34px 0 -4px}
+.step.soon{margin-top:10px}.step.soon .stephd{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:default}.step.soon .t{font-weight:600}
 .stephd .chev{transition:transform .2s}
 .step.closed .chev{transform:rotate(-90deg)}
 .step.closed .body{display:none}
@@ -338,6 +340,20 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
 .tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .tbl td p{margin:0}
+.tw{overflow-x:auto}.tw .tbl:has(th:nth-child(3)){min-width:480px}
+.artin h2 .at{font:600 14px var(--body);white-space:nowrap;color:var(--accentInk);background:var(--surface2);border-radius:999px;padding:4px 11px;margin-left:6px;text-decoration:none;vertical-align:3px}
+.artin h2 .at:hover{text-decoration:underline}
+.lec{margin:0 0 6px;color:var(--accentInk);font-weight:600}
+.np{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.np a{border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.35;background:var(--bg)}.np a:last-child{text-align:right}.np a:hover{border-color:var(--accent)}
+.np small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:4px}
+.fig{overflow-x:auto;margin:16px 0 18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.fb{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.fb.a{fill:var(--surface2);stroke:var(--accent)}.fb.k{fill:var(--sel);stroke:var(--sel)}.fb.o{fill:none;stroke:var(--muted);stroke-dasharray:5 4}
+.ft{font:600 15px var(--body);fill:var(--ink);text-anchor:middle}.ft.k{fill:#fff}
+.fs{font:500 13px var(--body);fill:var(--muted);text-anchor:middle}.fs.k{fill:#fff;opacity:.85}.fs.m{font-family:var(--mono)}.fs.x{fill:var(--accentInk);font-weight:600}
+.ff{fill:none;stroke:var(--line);stroke-width:2}.ff.a{stroke:var(--accent);fill:var(--surface2)}.ff.b{fill:var(--surface);stroke:var(--muted)}.fh{font:700 15px var(--display);fill:var(--ink)}
+.fl{stroke:var(--muted);stroke-width:2}.fm{fill:var(--muted)}
 .tbl th{background:var(--head);color:var(--headInk);font-weight:600}
 .tbl td{background:var(--surface)}
 .apphd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -379,7 +395,8 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/modules.js?v=3"></script>
+<script src="data/java.js?v=1"></script>
+<script src="data/modules.js?v=4"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -492,8 +509,10 @@ function render(){
   paintProgress();
   if(!cur)return renderHome();
   const DATA=cur.data,PRE=cur.pre,dsa=cur.id==='dsa';
-  const ql=query.trim().toLowerCase();let html='';
+  const ql=query.trim().toLowerCase();let html='',part='';
   DATA.forEach((s,si)=>{
+    if(s.part&&s.part!==part&&!ql&&!onlyPending&&!onlyRev){part=s.part;html+=`<h2 class="part">${esc(part)}</h2>`}
+    if(!s.subs.length){if(!ql&&!onlyPending&&!onlyRev)html+=`<section class="step soon"><div class="stephd"><span class="t">${esc(s.title)}</span><span class="c">Coming soon</span></div></section>`;return}
     const all=s.subs.flatMap(t=>t.qs);const dn=all.filter(q=>done.has(q[3])).length;
     let inner='';
     s.subs.forEach((t,ti)=>{
@@ -503,7 +522,7 @@ function render(){
       const rows=t.qs.map((q,qi)=>[q,qi]).filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||q[0].toLowerCase().includes(ql)));
       if(!rows.length)return;
       const td=t.qs.filter(q=>done.has(q[3])).length;
-      inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
+      if(!s.part)inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
       rows.forEach(([q,qi])=>{inner+=rowHtml(q,qi+1)});
     });
     if(!inner&&(ql||onlyPending||onlyRev))return;
@@ -692,6 +711,7 @@ function md(s){
   s=T(s);if(Array.isArray(s))s=s.join('\n');
   const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,:;)]|$)/g,'$1<i>$2</i>');
   const blk=b=>{if(/^```(tree|graph)/.test(b)){const e=b.indexOf('\n```',3);try{const J=JSON.parse(b.slice(b.indexOf('\n')+1,e<0?undefined:e));return treesHtml(Array.isArray(J)?J:[J])+(e>=0&&b.slice(e+4).trim()?blk(b.slice(e+4).replace(/^[^\n]*\n?/,'')):'')}catch(_){}}if(/^```/.test(b)){const e=b.indexOf('\n```',3);if(e<0)return '<pre class="ascii">'+esc(b.replace(/^```\w*\n?/,''))+'</pre>';const rest=b.slice(e+4).replace(/^[^\n]*\n?/,'');return '<pre class="ascii">'+esc(b.slice(0,e).replace(/^```\w*\n?/,''))+'</pre>'+(rest.trim()?blk(rest):'')}const ls=b.split('\n');
+    if(ls.length>2&&ls.every(l=>/^\|.*\|$/.test(l))){const c=l=>l.slice(1,-1).split('|').map(x=>inl(x.trim()));return '<div class="tw"><table class="tbl"><tr>'+c(ls[0]).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+ls.slice(2).map(l=>'<tr>'+c(l).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
     const k=ls.findIndex(l=>/^(\d+\.|-) /.test(l));
     if(k>0&&ls.slice(k).every(l=>/^(\d+\.|-) /.test(l)||/^\s/.test(l)))return '<p>'+ls.slice(0,k).map(inl).join('<br>')+'</p>'+blk(ls.slice(k).join('\n'));
     if(ls.every(l=>/^- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';
@@ -845,18 +865,25 @@ function approachHtml(a,i){
   h+=`<h3>⏱️ ${L('Complexity','Complexity')}</h3><div class="box cx"><b>Time: ${esc(a.tc.v)}</b><span>${md(a.tc.why).replace(/^<p>|<\/p>$/g,'')}</span><b>Space: ${esc(a.sc.v)}</b><span>${md(a.sc.why).replace(/^<p>|<\/p>$/g,'')}</span></div>`;
   return h;
 }
+function nextPrev(A){
+  const m=modOf(A.id);if(!m||m.id==='dsa')return '';
+  const list=m.data.flatMap(s=>s.subs.flatMap(t=>t.qs.map(q=>[q[3],q[0],s.title]))).filter(q=>ARTS.has(q[0])||q[0]===A.id),i=list.findIndex(q=>q[0]===A.id);
+  const b=(q,l)=>q?`<a href="#a/${q[0]}" data-nx="${q[0]}"><small>${l}</small>${esc(q[1])}</a>`:'<span></span>';
+  return `<nav class="np" aria-label="${L('Other topics','Doosre topics')}">${b(list[i-1],L('← Previous','← Previous'))}${b(list[i+1],L('Next →','Next →'))}</nav>`;
+}
 function topicHtml(A){
-  let h=`<h1>${esc(A.title)}</h1><div class="artmeta">`+(A.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')+`<span>${L('Concept','Concept')}</span></div>`;
-  h+=`<div class="toc">`+A.sections.map((x,i)=>`<a href="#" data-jump="sec${i}">${esc(T(x.h))}</a>`).join('')+`<a href="#" data-jump="kp">${L('Important notes','Important notes')}</a></div>`;
+  const m=modOf(A.id),st=m&&m.id!=='dsa'&&m.data.find(s=>s.subs.some(t=>t.qs.some(q=>q[3]===A.id)));
+  let h=`${st?`<p class="lec">${esc(st.title)}</p>`:''}<h1>${esc(A.title)}</h1><div class="artmeta">`+(A.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')+`<span>${L('Concept','Concept')}</span></div>`;
+  h+=`<div class="toc">`+A.sections.map((x,i)=>`<a href="#" data-jump="sec${i}">${esc(T(x.h))}</a>`).join('')+(!A.gotchas&&!A.keyPoints?'':`<a href="#" data-jump="kp">${L('Important notes','Important notes')}</a>`)+'</div>';
   if(A.quick)h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${md(T(A.quick).map(x=>'- '+x).join('\n'))}</div>`;
-  A.sections.forEach((x,i)=>{h+=`<h2 id="sec${i}">${esc(T(x.h))}</h2>${md(x.body)}`;
+  A.sections.forEach((x,i)=>{h+=`<h2 id="sec${i}">${esc(T(x.h))}${x.at?` <a class="at" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${L('Watch this part, from','Ye part video me dekho,')} ${x.at}">▶ ${x.at}</a>`:''}</h2>${x.fig?`<div class="fig">${x.fig}</div>`:''}${md(x.body)}`;
     if(x.code){h+=`<div class="codetabs">`+['java','cpp'].filter(l=>x.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';const cl=x.code[codeLang]?codeLang:'java';h+=pre(x.code[cl],cl)}
     if(x.output)h+=`<div class="box ex"><b>Output</b><div class="io">${esc(x.output)}</div></div>`;
     if(x.dry)h+=`<h3>🔍 ${L('Dry Run','Dry Run')}</h3>`+dryHtml(x.dry)});
-  h+=`<h2 id="kp">📒 ${L('Important Notes','Important Notes')}</h2>`;
+  if(A.gotchas||A.keyPoints)h+=`<h2 id="kp">📒 ${L('Important Notes','Important Notes')}</h2>`;
   if(A.gotchas)h+=`<table class="tbl"><tr><th>${L('Common mistake','Galti')}</th><th>${L('Fix','Fix')}</th></tr>`+A.gotchas.map(g=>`<tr><td>${md(g.m)}</td><td>${md(g.f)}</td></tr>`).join('')+'</table>';
   if(A.keyPoints)h+=`<div class="box">${md(T(A.keyPoints).map(x=>'- '+x).join('\n'))}</div>`;
-  return h;
+  return h+nextPrev(A);
 }
 function articleHtml(A){
   if(A.type==='topic')return topicHtml(A);
@@ -901,6 +928,7 @@ $('art').addEventListener('click',e=>{
   if(t.closest('[data-close]')){if(history.length>1&&/^#a\//.test(location.hash))history.back();else{history.replaceState(null,'',location.pathname+location.search+'#'+(cur?cur.id:'home'));closeArt()}return}
   const lg=t.closest('[data-lang]');if(lg){artLang=lg.dataset.lang;try{localStorage.setItem('a2z-lang',artLang)}catch(e){}drawArt(true);return}
   const c=t.closest('[data-cl]');if(c){codeLang=c.dataset.cl;try{localStorage.setItem('a2z-code',codeLang)}catch(e){}drawArt(true);return}
+  const nx=t.closest('[data-nx]');if(nx){e.preventDefault();history.replaceState(null,'','#a/'+nx.dataset.nx);route();return} // replace: Back still goes to the list
   const j=t.closest('[data-jump]');if(j){e.preventDefault();const s=document.getElementById(j.dataset.jump);if(s)$('art').scrollTo({top:s.offsetTop-60,behavior:'smooth'});return}
   const cp=t.closest('.cp');if(cp){const code=cp.parentElement.querySelector('code').innerText;navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{cp.textContent='Copied ✓';setTimeout(()=>cp.textContent='Copy',1200)});return}
 });

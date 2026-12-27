@@ -1,0 +1,332 @@
+[
+ {
+  "title": "Java basics",
+  "lectures": [
+   {
+    "n": 1,
+    "video": "LBqE4YOvhyc",
+    "title": "Introduction to Java"
+   },
+   {
+    "n": 2,
+    "video": "pdS8_smlsXA",
+    "title": "JVM, JRE and JDK"
+   },
+   {
+    "n": 3,
+    "video": "NtmULLvsABc",
+    "title": "Variables and data types"
+   },
+   {
+    "n": 4,
+    "video": "iV8hy9DdKFM",
+    "title": "Negative and floating point numbers"
+   },
+   {
+    "n": 5,
+    "video": "QpWha2cLS1c",
+    "title": "Type conversion"
+   },
+   {
+    "n": 6,
+    "video": "Tdq4fmDCJH8",
+    "title": "Operators"
+   },
+   {
+    "n": 7,
+    "video": "cdNhXVb5j7o",
+    "title": "Conditional statements"
+   },
+   {
+    "n": 8,
+    "video": "d6hNDJrj1bw",
+    "title": "Loops and jump statements"
+   }
+  ]
+ },
+ {
+  "title": "Arrays and functions",
+  "lectures": [
+   {
+    "n": 9,
+    "video": "ajNs-dylWIM",
+    "title": "Introduction to arrays"
+   },
+   {
+    "n": 10,
+    "video": "Qg73uiG9b6A",
+    "title": "How arrays work in memory"
+   },
+   {
+    "n": 11,
+    "video": "IhtjMWXwNCc",
+    "title": "Functions"
+   }
+  ]
+ },
+ {
+  "title": "Object oriented programming",
+  "lectures": [
+   {
+    "n": 12,
+    "video": "tmXD7Kzun54",
+    "title": "Classes and objects"
+   },
+   {
+    "n": 13,
+    "video": "RADpqk79IzQ",
+    "title": "Constructors"
+   },
+   {
+    "n": 14,
+    "video": "7yd5qO2TPr0",
+    "title": "Objects in depth"
+   },
+   {
+    "n": 15,
+    "video": "Lyg4ZcrjUBw",
+    "title": "Static and final"
+   },
+   {
+    "n": 16,
+    "video": "jfLpzL1VW7Q",
+    "title": "Encapsulation and inheritance"
+   },
+   {
+    "n": 17,
+    "video": "-L9BcU6Xk2c",
+    "title": "Abstraction and polymorphism"
+   },
+   {
+    "n": 18,
+    "video": "crVwHNW-fX8",
+    "title": "Autoboxing, abstract classes and POJOs"
+   },
+   {
+    "n": 19,
+    "video": "0LaBK28_470",
+    "title": "Nested classes"
+   }
+  ]
+ },
+ {
+  "title": "Core classes and strings",
+  "lectures": [
+   {
+    "n": 20,
+    "video": "yfMWLZGEPwo",
+    "title": "Input and output"
+   },
+   {
+    "n": 21,
+    "video": "vgQVz5OdFws",
+    "title": "Immutable classes"
+   },
+   {
+    "n": 22,
+    "video": "541Zpv6sOKo",
+    "title": "Object class"
+   },
+   {
+    "n": 23,
+    "video": "oXhy5dT-0Qs",
+    "title": "Enums"
+   },
+   {
+    "n": 24,
+    "video": "YLLFHuStkW8",
+    "title": "Interfaces in depth"
+   },
+   {
+    "n": 25,
+    "video": "N0b8lRXtK_Y",
+    "title": "Strings"
+   },
+   {
+    "n": 26,
+    "video": "JcAD9a22Rks",
+    "title": "String methods, StringBuilder and StringBuffer"
+   }
+  ]
+ },
+ {
+  "title": "Generics and collections",
+  "lectures": [
+   {
+    "n": 27,
+    "video": "Y7X_ReDF3x8",
+    "title": "Generics"
+   },
+   {
+    "n": 28,
+    "video": "Opb2q2WSyes",
+    "title": "Wildcards in generics"
+   },
+   {
+    "n": 29,
+    "video": "mW2OO6d6_BE",
+    "title": "Collection framework"
+   },
+   {
+    "n": 30,
+    "video": "LVwpxEZ6uMQ",
+    "title": "Iterable and Iterator"
+   },
+   {
+    "n": 31,
+    "video": "cazzzwdLAkQ",
+    "title": "Collection interface"
+   },
+   {
+    "n": 32,
+    "video": "OfNtIOGDqzY",
+    "title": "List"
+   },
+   {
+    "n": 33,
+    "video": "kzZ1TlGTWmY",
+    "title": "Set and Map: internal working"
+   },
+   {
+    "n": 34,
+    "video": "b1Uj_2MPBwA",
+    "title": "Set and Map: methods"
+   },
+   {
+    "n": 35,
+    "video": "zj0-JIc5oPw",
+    "title": "Queue and PriorityQueue"
+   },
+   {
+    "n": 36,
+    "video": "uUo7AV02vJM",
+    "title": "Comparable"
+   }
+  ]
+ },
+ {
+  "title": "Lambdas and streams",
+  "lectures": [
+   {
+    "n": 37,
+    "video": "0V-w2BywAM0",
+    "title": "Lambdas and Comparator"
+   },
+   {
+    "n": 38,
+    "video": "IsC0Ms2iFi8",
+    "title": "Functional interfaces in depth"
+   },
+   {
+    "n": 39,
+    "video": "-jHyDEXHr_U",
+    "title": "Introduction to streams"
+   },
+   {
+    "n": 40,
+    "video": "xqfOH5EA8xo",
+    "title": "Stream methods"
+   },
+   {
+    "n": 41,
+    "video": "Q75kCaNa35Y",
+    "title": "Optional"
+   },
+   {
+    "n": 42,
+    "video": "zrtVQ1ev_0w",
+    "title": "Parallel streams"
+   }
+  ]
+ },
+ {
+  "title": "Exception handling",
+  "lectures": [
+   {
+    "n": 43,
+    "video": "mJg9iQZJEpw",
+    "title": "Exception handling"
+   },
+   {
+    "n": 44,
+    "video": "xTxscoajikw",
+    "title": "Exception hierarchy and custom exceptions"
+   }
+  ]
+ },
+ {
+  "title": "Memory and garbage collection",
+  "lectures": [
+   {
+    "n": 45,
+    "video": "kjETbH63Pco",
+    "title": "Memory management"
+   },
+   {
+    "n": 46,
+    "video": "b2HSqC0RGsM",
+    "title": "Heap memory and garbage collection"
+   }
+  ]
+ },
+ {
+  "title": "Multithreading",
+  "lectures": [
+   {
+    "n": 47,
+    "video": "fyAW0W526RM",
+    "title": "Process and thread"
+   },
+   {
+    "n": 48,
+    "video": "cVRdeQFP5IM",
+    "title": "Creating threads and their lifecycle"
+   },
+   {
+    "n": 49,
+    "video": "ZPxJby0GeOQ",
+    "title": "Thread methods"
+   },
+   {
+    "n": 50,
+    "video": "lrrdN_c0HQ4",
+    "title": "Problems in multithreading"
+   },
+   {
+    "n": 51,
+    "video": "k9sURAu0xT8",
+    "title": "Synchronized and monitor locks"
+   },
+   {
+    "n": 52,
+    "video": "EZS19NLnsvc",
+    "title": "wait, notify and notifyAll"
+   },
+   {
+    "n": 53,
+    "video": "JW6-TCU0iS4",
+    "title": "Locks"
+   },
+   {
+    "n": 54,
+    "video": "ujF2gNsCfBE",
+    "title": "Atomic variables and CAS"
+   },
+   {
+    "n": 55,
+    "video": "2nBJPpERul4",
+    "title": "CAS retry and the ABA problem"
+   },
+   {
+    "n": 56,
+    "video": "VPtaTUSaBOM",
+    "title": "Executor framework"
+   },
+   {
+    "n": 57,
+    "video": "FGN225TiXaE",
+    "title": "CompletableFuture and virtual threads"
+   }
+  ]
+ }
+]
