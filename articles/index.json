@@ -471,7 +471,8 @@
   "java-s28-t1-q1",
   "java-s29-t1-q1",
   "java-s30-t1-q1",
-  "java-s31-t1-q1"
+  "java-s31-t1-q1",
+  "java-s32-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -945,6 +946,7 @@
   "java-s28-t1-q1": "Wildcards in generics",
   "java-s29-t1-q1": "Collection framework",
   "java-s30-t1-q1": "Iterable and Iterator",
-  "java-s31-t1-q1": "Collection interface"
+  "java-s31-t1-q1": "Collection interface",
+  "java-s32-t1-q1": "List"
  }
 }
