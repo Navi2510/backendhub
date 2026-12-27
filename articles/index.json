@@ -524,7 +524,9 @@
   "springboot-s24-t1-q1",
   "springboot-s25-t1-q1",
   "springboot-s26-t1-q1",
-  "springboot-s27-t1-q1"
+  "springboot-s27-t1-q1",
+  "springboot-s28-t1-q1",
+  "springboot-s29-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1051,6 +1053,8 @@
   "springboot-s24-t1-q1": "Pointcut expressions",
   "springboot-s25-t1-q1": "Custom annotations and binding",
   "springboot-s26-t1-q1": "JDBC and CRUD",
-  "springboot-s27-t1-q1": "Spring JDBC and JdbcTemplate"
+  "springboot-s27-t1-q1": "Spring JDBC and JdbcTemplate",
+  "springboot-s28-t1-q1": "Introduction to Hibernate",
+  "springboot-s29-t1-q1": "Hibernate internals"
  }
 }
