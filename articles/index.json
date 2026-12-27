@@ -538,7 +538,9 @@
   "java-s28-t1-q4",
   "java-s29-t1-q1",
   "java-s29-t1-q2",
-  "java-s29-t1-q3"
+  "java-s29-t1-q3",
+  "java-s29-t1-q4",
+  "java-s29-t1-q5"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1079,6 +1081,8 @@
   "java-s28-t1-q4": "Type erasure: the JVM does not know generics",
   "java-s29-t1-q1": "Why data structures? And the dynamic array",
   "java-s29-t1-q2": "Linked list",
-  "java-s29-t1-q3": "Set and map: finding things at once"
+  "java-s29-t1-q3": "Set and map: finding things at once",
+  "java-s29-t1-q4": "Stack and queue",
+  "java-s29-t1-q5": "Trees, and the whole collection framework"
  }
 }
