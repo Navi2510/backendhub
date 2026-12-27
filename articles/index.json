@@ -488,7 +488,8 @@
   "java-s45-t1-q1",
   "java-s46-t1-q1",
   "java-s47-t1-q1",
-  "java-s48-t1-q1"
+  "java-s48-t1-q1",
+  "java-s49-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -979,6 +980,7 @@
   "java-s45-t1-q1": "Memory management",
   "java-s46-t1-q1": "Heap memory and garbage collection",
   "java-s47-t1-q1": "Process and thread",
-  "java-s48-t1-q1": "Creating threads and their lifecycle"
+  "java-s48-t1-q1": "Creating threads and their lifecycle",
+  "java-s49-t1-q1": "Thread methods"
  }
 }
