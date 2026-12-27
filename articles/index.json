@@ -475,7 +475,8 @@
   "java-s32-t1-q1",
   "java-s33-t1-q1",
   "java-s34-t1-q1",
-  "java-s35-t1-q1"
+  "java-s35-t1-q1",
+  "java-s36-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -953,6 +954,7 @@
   "java-s32-t1-q1": "List",
   "java-s33-t1-q1": "Set and Map: internal working",
   "java-s34-t1-q1": "Set and Map: methods",
-  "java-s35-t1-q1": "Queue and PriorityQueue"
+  "java-s35-t1-q1": "Queue and PriorityQueue",
+  "java-s36-t1-q1": "Comparable"
  }
 }
