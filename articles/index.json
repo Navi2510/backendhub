@@ -486,7 +486,8 @@
   "java-s43-t1-q1",
   "java-s44-t1-q1",
   "java-s45-t1-q1",
-  "java-s46-t1-q1"
+  "java-s46-t1-q1",
+  "java-s47-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -975,6 +976,7 @@
   "java-s43-t1-q1": "Exception handling",
   "java-s44-t1-q1": "Exception hierarchy and custom exceptions",
   "java-s45-t1-q1": "Memory management",
-  "java-s46-t1-q1": "Heap memory and garbage collection"
+  "java-s46-t1-q1": "Heap memory and garbage collection",
+  "java-s47-t1-q1": "Process and thread"
  }
 }
