@@ -161,18 +161,18 @@ body[data-mod=home] .wrap{display:none}
 .cta a:hover{border-color:currentColor}
 .cards{list-style:none;margin:0;padding:0 0 36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cards li{display:grid}.cards li:nth-child(even){position:relative;top:36px}
-.card{--k:#0f2145;--w:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:200px;box-sizing:border-box;border-radius:22px;padding:20px 22px;text-decoration:none;color:var(--k);transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,33,69,.2)}
-.card svg{display:block;width:100%;max-width:220px;height:74px}
-.card b{display:block;font:800 27px/1.1 var(--display)}.card span span{display:block;margin-top:6px;font-size:15px;line-height:1.4;text-wrap:balance}
-.card.dsa{background:var(--accent);color:var(--onAccent)}.card.java{background:#ffc62e}.card.springboot{background:#c4f1d1}.card.lld{background:#ffd0c0}.card.hld{background:var(--w)}.card.genai{background:#0f2145;color:#fff}
-:root[data-color=orange] .card.dsa{--l:#ffd3b0}.card.dsa{--l:#9cc0ff}
-:root[data-theme=dark] .card.genai{background:#2f4a94}:root[data-theme=dark][data-color=orange] .card.genai{background:#4a3629}
+.mcard{--k:#0f2145;--w:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:200px;box-sizing:border-box;border-radius:22px;padding:20px 22px;text-decoration:none;color:var(--k);transition:transform .15s,box-shadow .15s}
+a.mcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,33,69,.2)}
+.mcard svg{display:block;width:100%;max-width:220px;height:74px}
+.mcard b{display:block;font:800 27px/1.1 var(--display)}.mcard span span{display:block;margin-top:6px;font-size:15px;line-height:1.4;text-wrap:balance}
+.mcard.dsa{background:var(--accent);color:var(--onAccent)}.mcard.java{background:#ffc62e}.mcard.springboot{background:#c4f1d1}.mcard.lld{background:#ffd0c0}.mcard.hld{background:var(--w)}.mcard.genai{background:#0f2145;color:#fff}
+:root[data-color=orange] .mcard.dsa{--l:#ffd3b0}.mcard.dsa{--l:#9cc0ff}
+:root[data-theme=dark] .mcard.genai{background:#2f4a94}:root[data-theme=dark][data-color=orange] .mcard.genai{background:#4a3629}
 #hero :focus-visible,#acct:focus-visible{outline:3px solid var(--heroInk);outline-offset:3px}
 /* laptop screens: all six cards fit without scrolling */
-@media (min-width:1001px) and (max-height:860px){.heroin{padding-block:26px}.cards{gap:14px}.card{min-height:170px;gap:8px;padding:16px 20px}.card svg{height:54px}.card b{font-size:25px}.card span span{margin-top:4px}}
+@media (min-width:1001px) and (max-height:860px){.heroin{padding-block:26px}.cards{gap:14px}.mcard{min-height:170px;gap:8px;padding:16px 20px}.mcard svg{height:54px}.mcard b{font-size:25px}.mcard span span{margin-top:4px}}
 @media (max-width:1000px){.heroin{grid-template-columns:1fr;gap:40px;padding:40px 24px}.cards{max-width:620px}body[data-mod=home] #hero{min-height:0}}
-@media (max-width:640px){.heroin{padding:32px 16px}.cta{grid-template-columns:1fr}.cards{gap:12px;padding-bottom:24px}.cards li:nth-child(even){top:24px}.card{min-height:176px;padding:16px;border-radius:18px}.card svg{height:56px}.card b{font-size:22px}.card span span{font-size:14px}}
+@media (max-width:640px){.heroin{padding:32px 16px}.cta{grid-template-columns:1fr}.cards{gap:12px;padding-bottom:24px}.cards li:nth-child(even){top:24px}.mcard{min-height:176px;padding:16px;border-radius:18px}.mcard svg{height:56px}.mcard b{font-size:22px}.mcard span span{font-size:14px}}
 @media (min-width:1000px){
  .navin{max-width:1160px;box-sizing:border-box;padding-inline:32px}
  .topnav{position:sticky;top:0}.navin{min-height:68px}#nav{gap:4px;margin-left:10px}
@@ -348,7 +348,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=72"></script>
+<script src="data/java.js?v=73"></script>
 <script src="data/modules.js?v=6"></script>
 <script>
 
@@ -404,7 +404,7 @@ function renderHome(){
       return `<a class="${i?'':'go'}" href="#${q&&ARTS.has(q[3])?'a/'+q[3]:m.id}"><b>${q?(c?'Continue ':'Start ')+esc(m.name):esc(m.name)+' is complete'}</b><span>${q?esc((m.id==='dsa'?'':'Lecture '+q[3].match(/\d+/)[0]+': ')+q[0]):'Open it to revise'}</span></a>`}).join('')+'</div>';
   const up=MODULES.find(m=>!m.data);
   $('heroC').innerHTML=MODULES.map(m=>{const [line,pic]=CARDS[m.id]||['',''],tag=m.data?'a':'div';
-    return `<li><${tag} class="card ${m.id}"${m.data?` href="#${m.id}"`:''}><svg viewBox="0 0 220 74" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${pic}</svg><span><b>${esc(m.name)}</b><span>${line}. ${m.data?`${count(done,m.main)} of ${m.main.size} done`:m===up?'Up next':'Later'}</span></span></${tag}></li>`}).join('');
+    return `<li><${tag} class="mcard ${m.id}"${m.data?` href="#${m.id}"`:''}><svg viewBox="0 0 220 74" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${pic}</svg><span><b>${esc(m.name)}</b><span>${line}. ${m.data?`${count(done,m.main)} of ${m.main.size} done`:m===up?'Up next':'Later'}</span></span></${tag}></li>`}).join('');
   $('list').innerHTML='';
 }
 // login and profile open in one popup card, on top of whatever page is open
