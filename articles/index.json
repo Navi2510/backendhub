@@ -505,7 +505,9 @@
   "springboot-s5-t1-q1",
   "springboot-s6-t1-q1",
   "springboot-s7-t1-q1",
-  "springboot-s8-t1-q1"
+  "springboot-s8-t1-q1",
+  "springboot-s9-t1-q1",
+  "springboot-s10-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1013,6 +1015,8 @@
   "springboot-s5-t1-q1": "IoC container, beans and annotations",
   "springboot-s6-t1-q1": "Circular dependency and bean scopes",
   "springboot-s7-t1-q1": "Bean lifecycle",
-  "springboot-s8-t1-q1": "XML configuration"
+  "springboot-s8-t1-q1": "XML configuration",
+  "springboot-s9-t1-q1": "@SpringBootApplication and auto configuration",
+  "springboot-s10-t1-q1": "application.properties, @Value and runners"
  }
 }
