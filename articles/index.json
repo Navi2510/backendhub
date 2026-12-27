@@ -472,7 +472,13 @@
   "java-s11-t1-q1",
   "java-s11-t1-q2",
   "java-s11-t1-q3",
-  "java-s11-t1-q4"
+  "java-s11-t1-q4",
+  "java-s12-t1-q1",
+  "java-s12-t1-q2",
+  "java-s12-t1-q3",
+  "java-s13-t1-q1",
+  "java-s13-t1-q2",
+  "java-s13-t1-q3"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -947,6 +953,12 @@
   "java-s11-t1-q1": "Functions: write once, use many times",
   "java-s11-t1-q2": "Function overloading",
   "java-s11-t1-q3": "Function chaining and scope of variables",
-  "java-s11-t1-q4": "Recursion: a function that calls itself"
+  "java-s11-t1-q4": "Recursion: a function that calls itself",
+  "java-s12-t1-q1": "Why object-oriented programming?",
+  "java-s12-t1-q2": "Classes and objects, and how they sit in memory",
+  "java-s12-t1-q3": "Behaviour: functions inside a class",
+  "java-s13-t1-q1": "Default values and constructors",
+  "java-s13-t1-q2": "Parameterized constructors and overloading",
+  "java-s13-t1-q3": "this keyword and constructor chaining"
  }
 }
