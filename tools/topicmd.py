@@ -40,8 +40,8 @@ def topic(text, figs, n, vid, path):
                 elif c[1] == "fig": s["fig"] = figs[c[2].strip()]
                 elif c[1] == "code": s["codeKey"] = c[2].strip()
                 else: s["output"] = c[2].replace("\\n", "\n")
-            en, sep, hi = "\n".join(keep).partition("\n~~~\n")
+            t = "\n".join(keep).split("```"); t[1::2] = [x.replace("\n\n", "\n \n") for x in t[1::2]]   # the page splits paragraphs at empty lines
+            en, sep, hi = "```".join(t).partition("\n~~~\n")
             if not sep: raise SystemExit(f"{path}: no ~~~ in section {h}")
-            if any("\n\n" in x for x in "\n".join(keep).split("```")[1::2]): raise SystemExit(f"{path}: blank line inside a code block, section {h}")
             s["body"] = {"en": en.strip(), "hi": hi.strip()}; A["sections"].append(s)
     return A

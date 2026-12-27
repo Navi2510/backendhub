@@ -1,0 +1,21 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from fig import Fig
+FIG = {}
+f = Fig(720, 230, "The reference is on the stack, the array is on the heap")
+f.frame(20, 20, 200, 190, "stack").frame(280, 20, 420, 190, "heap").box(40, 55, 160, 46, "x = 4", "", "holds the value").box(40, 135, 160, 50, "arr = 100", "k", "holds an address")
+for k, v in enumerate((10, 20, 30, 40, 50)): f.box(320 + k * 72, 125, 68, 50, str(v), "a").text(354 + k * 72, 196, str(k)).text(320 + k * 72, 115, str(100 + 4 * k))
+f.arrow(200, 160, 316, 152); FIG["heap"] = f.svg()
+f = Fig(720, 210, "Jumping straight to arr[3]")
+for k, v in enumerate((10, 20, 30, 40, 50)): f.box(60 + k * 120, 95, 112, 54, str(v), "k" if k == 3 else "a", f"index {k}").text(62 + k * 120, 175, str(100 + 4 * k))
+f.text(476, 25, "100 + (4 x 3) = 112", "x").arrow(476, 34, 476, 93).text(360, 200, "start address of each box, every int takes 4 bytes"); FIG["formula"] = f.svg()
+f = Fig(720, 300, "Finding arr[1][2] in two jumps")
+f.text(20, 55, "arr", "x", "start")
+for k, v in enumerate((200, 300, 400)): f.box(80 + k * 110, 28, 104, 50, str(v), "k" if k == 1 else "a", f"arr[{k}]").text(82 + k * 110, 98, str(100 + 4 * k))
+f.text(450, 45, "jump 1: 100 + (4 x 1) = 104", "x", "start").text(450, 65, "read the address: 300", "", "start")
+for k, v in enumerate((1, 10, 6, 3)): f.box(190 + k * 100, 175, 94, 50, str(v), "k" if k == 2 else "", f"[1][{k}]").text(192 + k * 100, 246, str(300 + 4 * k))
+f.arrow(242, 104, 230, 173).text(360, 282, "jump 2: 300 + (4 x 2) = 308, the value is 6", "x"); FIG["two"] = f.svg()
+f = Fig(720, 230, "An array of strings holds addresses, the strings live elsewhere on the heap")
+f.text(20, 58, "names", "x", "start")
+for k, (a, t) in enumerate(((100, '"Aditya"'), (200, '"Abhay"'), (300, '"Rohit"'))): f.box(130 + k * 170, 30, 160, 50, str(a), "a", f"names[{k}]").box(130 + k * 170, 150, 160, 50, t, "k", f"at address {a}").arrow(210 + k * 170, 80, 210 + k * 170, 148)
+FIG["strings"] = f.svg()
