@@ -531,7 +531,9 @@
   "springboot-s31-t1-q1",
   "springboot-s32-t1-q1",
   "springboot-s33-t1-q1",
-  "springboot-s34-t1-q1"
+  "springboot-s34-t1-q1",
+  "springboot-s35-t1-q1",
+  "springboot-s36-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1065,6 +1067,8 @@
   "springboot-s31-t1-q1": "Cascading, lazy loading and N+1",
   "springboot-s32-t1-q1": "Spring Data JPA",
   "springboot-s33-t1-q1": "Transactions",
-  "springboot-s34-t1-q1": "Propagation and isolation"
+  "springboot-s34-t1-q1": "Propagation and isolation",
+  "springboot-s35-t1-q1": "Introduction to Spring Security",
+  "springboot-s36-t1-q1": "Database login and passwords"
  }
 }
