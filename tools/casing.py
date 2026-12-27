@@ -35,7 +35,9 @@ def title(s, methods=()):
             last = words and i == words[-1]
             if start or last or core.lower() not in SMALL:
                 bits = core.split("-")
-                new = "-".join(cap(b) if b and (k == 0 or b.lower() not in SMALL) else b for k, b in enumerate(bits))
+                small = SMALL | {"th", "ta", "te", "ti", "mail"}   # K-th, jeet-ta, e-mail
+                new = "-".join(cap(b) if b and (k == 0 or b.lower() not in small) else b for k, b in enumerate(bits))
+                if re.fullmatch(r"[a-z]-th", core): new = core if core[0] in "ij" else new
                 p = p.replace(core, new, 1)
             else: p = p.replace(core, core.lower(), 1)
         out.append(p)
