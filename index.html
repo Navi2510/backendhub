@@ -373,7 +373,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 @media (max-width:480px){.artin{font-size:15px}.dry{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topnav"><div class="navin"><a class="brand" href="#home">BackendHub</a><nav id="nav" aria-label="Modules"></nav><span class="navr"><button class="tg" type="button" data-tg="color"></button><button class="tg" type="button" data-tg="theme"></button><button id="acct" type="button" hidden></button></span></div></div>
+<div class="topnav"><div class="navin"><a class="brand" href="./">BackendHub</a><nav id="nav" aria-label="Modules"></nav><span class="navr"><button class="tg" type="button" data-tg="color"></button><button class="tg" type="button" data-tg="theme"></button><button id="acct" type="button" hidden></button></span></div></div>
 <section id="hero"></section>
 <section id="road" aria-label="All modules"></section>
 <div class="wrap">
@@ -434,7 +434,7 @@ function setMod(id){
   $('modT').textContent=cur?cur.title:'BackendHub';
   $('modP').textContent=cur?cur.desc:'Everything to become a full stack backend developer, in English and Hinglish';
   $('q').placeholder=cur?cur.id==='dsa'?'Search questions…':'Search '+cur.name+'…':'';
-  $('nav').innerHTML=`<a href="#home"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
+  $('nav').innerHTML=`<a href="./"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
   render();scrollTo(0,0);
 }
 // one small picture and one line for each module; a module without data is not a link yet, same as in the top bar
@@ -927,14 +927,16 @@ async function openArt(id){
   drawArt();
 }
 function closeArt(){const el=$('art');el.hidden=true;el.innerHTML='';curArt=null;document.body.style.overflow=''}
-function route(){const m=location.hash.match(/^#a\/([\w-]+)$/);if(m){let o=modOf(m[1]);
+// Home has the clean address without #home; old #home links are tidied up
+document.addEventListener('click',e=>{const h=e.target.closest('a[href="./"]');if(!h||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname);route();scrollTo(0,0)});
+function route(){if(location.hash==='#home')history.replaceState(null,'',location.pathname+location.search);const m=location.hash.match(/^#a\/([\w-]+)$/);if(m){let o=modOf(m[1]);
   if(!o){const f=m[1].replace(/^(java-s\d+-t1)-q\d+$/,'$1-q1');if(f!==m[1]&&modOf(f)){m[1]=f;o=modOf(f);history.replaceState(null,'','#a/'+f)}} // old links to a page that is now a part of its lecture
   if(!cur||document.body.dataset.mod===undefined)setMod(o?o.id:null);openArt(m[1]);return}if(!$('art').hidden)closeArt();setMod(location.hash.slice(1))}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('art').hidden)$('art').querySelector('[data-close]').click()});
 $('art').addEventListener('click',e=>{
   const t=e.target;
-  if(t.closest('[data-close]')){if(history.length>1&&/^#a\//.test(location.hash))history.back();else{history.replaceState(null,'',location.pathname+location.search+'#'+(cur?cur.id:'home'));closeArt()}return}
+  if(t.closest('[data-close]')){if(history.length>1&&/^#a\//.test(location.hash))history.back();else{history.replaceState(null,'',location.pathname+location.search+(cur?'#'+cur.id:''));closeArt()}return}
   const lg=t.closest('[data-lang]');if(lg){artLang=lg.dataset.lang;try{localStorage.setItem('a2z-lang',artLang)}catch(e){}drawArt(true);return}
   const c=t.closest('[data-cl]');if(c){codeLang=c.dataset.cl;try{localStorage.setItem('a2z-code',codeLang)}catch(e){}drawArt(true);return}
   const nx=t.closest('[data-nx]');if(nx){e.preventDefault();history.replaceState(null,'','#a/'+nx.dataset.nx);route();return} // replace: Back still goes to the list
