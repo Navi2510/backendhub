@@ -1,0 +1,27 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from fig import Fig
+FIG = {}
+f = Fig(720, 230, "Postfix gives the old value first, prefix increases first")
+f.text(10, 25, "k = j++", "x", "start").box(10, 40, 90, 52, "j = 9").box(190, 40, 190, 52, "k = 9", "k", "give the value first").box(470, 40, 190, 52, "j = 10", "a", "then increase").arrow(100, 66, 188, 66).arrow(380, 66, 468, 66)
+f.text(10, 135, "l = ++j", "x", "start").box(10, 150, 90, 52, "j = 10").box(190, 150, 190, 52, "j = 11", "a", "increase first").box(470, 150, 190, 52, "l = 11", "k", "then give the value").arrow(100, 176, 188, 176).arrow(380, 176, 468, 176); FIG["incdec"] = f.svg()
+def row(f, y, s, label, right="", on="k", x0=130):
+    f.text(x0 - 16, y + 27, label, "x", "end")
+    for k, b in enumerate(s): f.box(x0 + k * 56, y, 48, 42, b, on if b == "1" else "")
+    if right: f.text(x0 + len(s) * 56 + 8, y + 27, right, "x", "start")
+f = Fig(720, 260, "8 shifted left by one becomes 16")
+for k, p in enumerate((128, 64, 32, 16, 8, 4, 2, 1)): f.text(154 + k * 56, 20, str(p))
+row(f, 32, "00001000", "b", "= 8"); row(f, 150, "00010000", "b << 1", "= 16")
+for k in range(1, 8): f.arrow(154 + k * 56, 76, 154 + (k - 1) * 56, 146)
+f.text(546, 222, "new 0", "x").text(154, 222, "the old first bit falls out"); FIG["left"] = f.svg()
+f = Fig(720, 190, "A byte is shifted as an int and then cut back to 8 bits")
+f.box(10, 55, 110, 64, "byte b", "", "8 bits").box(200, 55, 130, 64, "int", "a", "32 bits").box(410, 55, 130, 64, "int", "a", "shifted").box(620, 55, 90, 64, "byte", "k", "8 bits")
+f.arrow(120, 87, 198, 87, "promoted").arrow(330, 87, 408, 87, "<<").arrow(540, 87, 618, 87, "cast").text(580, 150, "the other 24 bits are cut", "x"); FIG["promo"] = f.svg()
+f = Fig(720, 260, "-128 shifted right by one becomes -64 because the sign bit is copied")
+for k, p in enumerate((128, 64, 32, 16, 8, 4, 2, 1)): f.text(154 + k * 56, 20, str(p))
+row(f, 32, "10000000", "b", "= -128"); row(f, 150, "11000000", "b >> 1", "= -64")
+for k in range(0, 7): f.arrow(154 + k * 56, 76, 154 + (k + 1) * 56, 146)
+f.text(154, 222, "copy of the sign bit", "x"); FIG["right"] = f.svg()
+f = Fig(720, 200, "Short circuit: with && a false first part ends the check")
+f.box(10, 60, 150, 60, "first part", "a").box(290, 15, 160, 56, "check second part", "").box(290, 125, 160, 56, "stop", "k", "answer is false").box(560, 15, 150, 56, "answer")
+f.arrow(160, 80, 288, 45, "true", -5, -8).arrow(160, 100, 288, 150, "false", -5, 18).arrow(450, 43, 558, 43); FIG["short"] = f.svg()

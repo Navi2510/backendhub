@@ -395,7 +395,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=5"></script>
+<script src="data/java.js?v=8"></script>
 <script src="data/modules.js?v=5"></script>
 <script>
 
@@ -709,9 +709,9 @@ function mdList(ls,inl){
 }
 function md(s){
   s=T(s);if(Array.isArray(s))s=s.join('\n');
-  const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,:;)]|$)/g,'$1<i>$2</i>');
+  const inl=t=>{const C=[];return esc(t).replace(/`([^`]+)`/g,(_,c)=>'\u0001'+(C.push(c)-1)+'\u0001').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,:;)]|$)/g,'$1<i>$2</i>').replace(/\u0001(\d+)\u0001/g,(_,k)=>'<code>'+C[k]+'</code>')};
   const blk=b=>{if(/^```(tree|graph)/.test(b)){const e=b.indexOf('\n```',3);try{const J=JSON.parse(b.slice(b.indexOf('\n')+1,e<0?undefined:e));return treesHtml(Array.isArray(J)?J:[J])+(e>=0&&b.slice(e+4).trim()?blk(b.slice(e+4).replace(/^[^\n]*\n?/,'')):'')}catch(_){}}if(/^```/.test(b)){const e=b.indexOf('\n```',3);if(e<0)return '<pre class="ascii">'+esc(b.replace(/^```\w*\n?/,''))+'</pre>';const rest=b.slice(e+4).replace(/^[^\n]*\n?/,'');return '<pre class="ascii">'+esc(b.slice(0,e).replace(/^```\w*\n?/,''))+'</pre>'+(rest.trim()?blk(rest):'')}const ls=b.split('\n');
-    if(ls.length>2&&ls.every(l=>/^\|.*\|$/.test(l))){const c=l=>l.slice(1,-1).split('|').map(x=>inl(x.trim()));return '<div class="tw"><table class="tbl"><tr>'+c(ls[0]).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+ls.slice(2).map(l=>'<tr>'+c(l).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+    if(ls.length>2&&ls.every(l=>/^\|.*\|$/.test(l))){const c=l=>l.slice(1,-1).split(/(?<!\\)\|/).map(x=>inl(x.trim().replace(/\\\|/g,'|')));return '<div class="tw"><table class="tbl"><tr>'+c(ls[0]).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+ls.slice(2).map(l=>'<tr>'+c(l).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
     const k=ls.findIndex(l=>/^(\d+\.|-) /.test(l));
     if(k>0&&ls.slice(k).every(l=>/^(\d+\.|-) /.test(l)||/^\s/.test(l)))return '<p>'+ls.slice(0,k).map(inl).join('<br>')+'</p>'+blk(ls.slice(k).join('\n'));
     if(ls.every(l=>/^- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';

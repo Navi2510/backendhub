@@ -11,7 +11,8 @@ The page id is java-s<lecture>-t1-q<position>. Ticks are saved by id, so add new
 """
 import re
 def pair(t):
-    a, _, b = t.partition("||"); return {"en": a.strip(), "hi": (b or a).strip()}
+    a, _, b = t.partition("||"); u = lambda x: x.strip().replace("\\|", "|")   # write \\|\\| for the || operator here
+    return {"en": u(a), "hi": u(b or a)}
 def secs(t):
     n = 0
     for p in t.split(":"): n = n * 60 + int(p)
