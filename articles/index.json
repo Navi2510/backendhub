@@ -481,7 +481,8 @@
   "java-s38-t1-q1",
   "java-s39-t1-q1",
   "java-s40-t1-q1",
-  "java-s41-t1-q1"
+  "java-s41-t1-q1",
+  "java-s42-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -965,6 +966,7 @@
   "java-s38-t1-q1": "Functional interfaces in depth",
   "java-s39-t1-q1": "Introduction to streams",
   "java-s40-t1-q1": "Stream methods",
-  "java-s41-t1-q1": "Optional"
+  "java-s41-t1-q1": "Optional",
+  "java-s42-t1-q1": "Parallel streams"
  }
 }
