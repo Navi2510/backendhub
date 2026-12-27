@@ -478,7 +478,13 @@
   "java-s12-t1-q3",
   "java-s13-t1-q1",
   "java-s13-t1-q2",
-  "java-s13-t1-q3"
+  "java-s13-t1-q3",
+  "java-s14-t1-q1",
+  "java-s14-t1-q2",
+  "java-s14-t1-q3",
+  "java-s15-t1-q1",
+  "java-s15-t1-q2",
+  "java-s15-t1-q3"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -959,6 +965,12 @@
   "java-s12-t1-q3": "Behaviour: functions inside a class",
   "java-s13-t1-q1": "Default values and constructors",
   "java-s13-t1-q2": "Parameterized constructors and overloading",
-  "java-s13-t1-q3": "this keyword and constructor chaining"
+  "java-s13-t1-q3": "this keyword and constructor chaining",
+  "java-s14-t1-q1": "How much memory does an object take?",
+  "java-s14-t1-q2": "Call by value: how Java passes arguments",
+  "java-s14-t1-q3": "Copying an object: same object or a new one?",
+  "java-s15-t1-q1": "static: one for the whole class",
+  "java-s15-t1-q2": "static block, and why main is static",
+  "java-s15-t1-q3": "final: a value that does not change"
  }
 }
