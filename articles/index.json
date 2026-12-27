@@ -511,7 +511,11 @@
   "java-s22-t1-q1",
   "java-s22-t1-q2",
   "java-s22-t1-q3",
-  "java-s22-t1-q4"
+  "java-s22-t1-q4",
+  "java-s23-t1-q1",
+  "java-s23-t1-q2",
+  "java-s23-t1-q3",
+  "java-s23-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1025,6 +1029,10 @@
   "java-s22-t1-q1": "The Object class and toString",
   "java-s22-t1-q2": "equals: when are two objects the same?",
   "java-s22-t1-q3": "hashCode, and its contract with equals",
-  "java-s22-t1-q4": "getClass, instanceof, clone and finalize"
+  "java-s22-t1-q4": "getClass, instanceof, clone and finalize",
+  "java-s23-t1-q1": "Why do we need enums?",
+  "java-s23-t1-q2": "Inside an enum: it is a class",
+  "java-s23-t1-q3": "Enums with fields and methods",
+  "java-s23-t1-q4": "values, valueOf, name and ordinal"
  }
 }
