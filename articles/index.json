@@ -473,7 +473,8 @@
   "java-s30-t1-q1",
   "java-s31-t1-q1",
   "java-s32-t1-q1",
-  "java-s33-t1-q1"
+  "java-s33-t1-q1",
+  "java-s34-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -949,6 +950,7 @@
   "java-s30-t1-q1": "Iterable and Iterator",
   "java-s31-t1-q1": "Collection interface",
   "java-s32-t1-q1": "List",
-  "java-s33-t1-q1": "Set and Map: internal working"
+  "java-s33-t1-q1": "Set and Map: internal working",
+  "java-s34-t1-q1": "Set and Map: methods"
  }
 }
