@@ -488,7 +488,16 @@
   "java-s16-t1-q1",
   "java-s16-t1-q2",
   "java-s16-t1-q3",
-  "java-s16-t1-q4"
+  "java-s16-t1-q4",
+  "java-s17-t1-q1",
+  "java-s17-t1-q2",
+  "java-s17-t1-q3",
+  "java-s17-t1-q4",
+  "java-s18-t1-q1",
+  "java-s18-t1-q2",
+  "java-s18-t1-q3",
+  "java-s18-t1-q4",
+  "java-s18-t1-q5"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -979,6 +988,15 @@
   "java-s16-t1-q1": "Encapsulation: data and methods in one capsule",
   "java-s16-t1-q2": "Access modifiers and packages",
   "java-s16-t1-q3": "Inheritance: a child gets what the parent has",
-  "java-s16-t1-q4": "The super keyword"
+  "java-s16-t1-q4": "The super keyword",
+  "java-s17-t1-q1": "Abstraction: what it does, not how it does it",
+  "java-s17-t1-q2": "Abstract classes",
+  "java-s17-t1-q3": "Interfaces, and how they differ from abstract classes",
+  "java-s17-t1-q4": "Polymorphism: one call, many forms",
+  "java-s18-t1-q1": "Why only one public class in a file?",
+  "java-s18-t1-q2": "Wrapper classes, autoboxing and unboxing",
+  "java-s18-t1-q3": "== or equals? And the Integer cache",
+  "java-s18-t1-q4": "Abstract class: six interview questions",
+  "java-s18-t1-q5": "POJO: a plain class that carries data"
  }
 }
