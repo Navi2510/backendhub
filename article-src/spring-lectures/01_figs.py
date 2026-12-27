@@ -5,7 +5,7 @@ FIG = {}
 f = Fig(720, 190, "The client asks, the server answers")
 f.box(20, 60, 170, 70, "Client", "a", "asks").box(530, 60, 170, 70, "Server", "k", "answers")
 f.arrow(192, 80, 528, 80, "HTTP request: GET /courses", 0, -10).arrow(528, 112, 192, 112, "HTTP response: 200 OK + data", 0, 22)
-f.text(105, 160, "browser, app, Postman, another server", "x").text(615, 160, "the computer with the application", "x"); FIG["cs"] = f.svg()
+f.text(20, 160, "browser, app, Postman, another server", "x", "start").text(615, 160, "the computer with the application", "x"); FIG["cs"] = f.svg()
 f = Fig(720, 230, "A normal program ends, a website keeps running")
 for k, t in enumerate(("start", "run", "stop", "exit")):
     f.box(20 + k * 82, 60, 68, 40, t, "a")

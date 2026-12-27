@@ -499,7 +499,8 @@
   "java-s56-t1-q1",
   "java-s57-t1-q1",
   "springboot-s1-t1-q1",
-  "springboot-s2-t1-q1"
+  "springboot-s2-t1-q1",
+  "springboot-s3-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1001,6 +1002,7 @@
   "java-s56-t1-q1": "Executor framework",
   "java-s57-t1-q1": "CompletableFuture and virtual threads",
   "springboot-s1-t1-q1": "Introduction to Spring and Spring Boot",
-  "springboot-s2-t1-q1": "First Spring Boot application"
+  "springboot-s2-t1-q1": "First Spring Boot application",
+  "springboot-s3-t1-q1": "Maven"
  }
 }
