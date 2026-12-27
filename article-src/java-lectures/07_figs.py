@@ -1,0 +1,26 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from fig import Fig
+FIG = {}
+f = Fig(720, 230, "Flow of control has three kinds of statements")
+f.box(260, 15, 200, 50, "Flow of control", "k")
+for x, t, s in ((20, "Selection", "if, if-else, switch"), (260, "Iteration", "loops"), (500, "Jump", "break, continue, return")): f.box(x, 140, 200, 60, t, "a", s).arrow(360, 65, x + 100, 138)
+FIG["flow"] = f.svg()
+f = Fig(720, 240, "if-else gives two roads and only one is taken")
+f.box(20, 90, 140, 60, "condition", "a").box(290, 20, 170, 56, "if block").box(290, 160, 170, 56, "else block").box(580, 90, 130, 60, "rest of code", "k")
+f.arrow(160, 110, 288, 50, "true", 0, -10).arrow(160, 130, 288, 186, "false", 0, 18).arrow(460, 48, 578, 108).arrow(460, 188, 578, 132); FIG["ifelse"] = f.svg()
+f = Fig(720, 250, "In a ladder the first true condition wins and the rest are skipped, age is 50")
+for k, (t, s, y) in enumerate((("age > 80", "false", ""), ("age > 60", "false", ""), ("age > 40", "true", "k"), ("age > 20", "not checked", "o"))):
+    f.box(15 + k * 178, 40, 150, 56, t, y, s)
+    if k < 2: f.arrow(165 + k * 178, 68, 191 + k * 178, 68)
+f.arrow(446, 96, 446, 158).box(330, 160, 232, 54, "You are becoming old", "a").text(640, 190, "then leave the ladder", "x"); FIG["ladder"] = f.svg()
+f = Fig(720, 220, "A ladder checks one by one, a switch jumps straight to the case, i is 3")
+f.text(10, 50, "ladder", "x", "start").text(10, 160, "switch", "x", "start")
+for k in range(3): f.box(120 + k * 160, 20, 130, 52, f"i == {k+1}", "k" if k == 2 else "", "true" if k == 2 else "false"); f.box(300 + k * 140, 130, 120, 52, f"case {k+1}", "k" if k == 2 else "")
+f.arrow(250, 46, 278, 46).arrow(410, 46, 438, 46).box(90, 130, 100, 52, "i = 3", "a")
+f.arrow(140, 182, 140, 205).arrow(640, 205, 640, 184).text(390, 210, "one jump", "x"); FIG["jump"] = f.svg()
+f = Fig(720, 210, "Table switch has a place for every number, lookup switch keeps only the cases")
+f.text(10, 46, "table switch", "x", "start").text(10, 146, "lookup switch", "x", "start")
+for k, t in enumerate(("case 1", "case 2", "case 3", "default")): f.box(150 + k * 125, 15, 115, 52, t, "a", f"index {k}")
+for k, t in enumerate(("1", "1000", "100000")): f.box(150 + k * 125, 115, 115, 52, t, "a", f"index {k}")
+f.text(530, 146, "sorted, so binary search works", "", "start"); FIG["tables"] = f.svg()
