@@ -501,7 +501,11 @@
   "java-s19-t1-q1",
   "java-s19-t1-q2",
   "java-s19-t1-q3",
-  "java-s19-t1-q4"
+  "java-s19-t1-q4",
+  "java-s20-t1-q1",
+  "java-s20-t1-q2",
+  "java-s20-t1-q3",
+  "java-s20-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1005,6 +1009,10 @@
   "java-s19-t1-q1": "Nested classes and the static nested class",
   "java-s19-t1-q2": "The inner class",
   "java-s19-t1-q3": "Local classes and the effectively final rule",
-  "java-s19-t1-q4": "Anonymous classes"
+  "java-s19-t1-q4": "Anonymous classes",
+  "java-s20-t1-q1": "What System.out.println really is",
+  "java-s20-t1-q2": "Streams, and reading with System.in",
+  "java-s20-t1-q3": "BufferedReader: a whole line at once",
+  "java-s20-t1-q4": "Scanner: the easy way"
  }
 }
