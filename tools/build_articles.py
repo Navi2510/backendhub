@@ -46,7 +46,7 @@ for d in sorted((p for p in src.iterdir() if p.is_dir() and p.name != "java-lect
     (out / f"{d.name}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ids.append(d.name); titles[d.name] = a["title"]
 # Java: article-src/java-lectures/plan.json lists all lectures; NN.md holds the topics of lecture NN
-ONE_PAGE = set(range(1, 11))   # lectures shown as one single page
+# every lecture is one single page; its "##### " topics become the parts of that page
 jl = src / "java-lectures"; steps = []
 for sec in json.loads((jl / "plan.json").read_text(encoding="utf-8")):
     for lec in sec["lectures"]:
@@ -54,7 +54,7 @@ for sec in json.loads((jl / "plan.json").read_text(encoding="utf-8")):
         step = {"title": f"Lecture {n}: {lec['title']}", "part": sec["title"], "subs": []}
         if md.exists():
             T = topicmd.lecture(md, runpy.run_path(str(fg))["FIG"] if fg.exists() else {}, n, lec["video"]); qs = []; inside = ""
-            if n in ONE_PAGE: inside = " · ".join(a["title"] for a in T) if len(T) > 1 else ""; T = [topicmd.one_page(T, lec["title"])]
+            inside = " · ".join(a["title"] for a in T) if len(T) > 1 else ""; T = [topicmd.one_page(T, lec["title"])]
             for k, a in enumerate(T, 1):
                 a["id"] = f"java-s{n}-t1-q{k}"
                 for it in a["sections"]:
