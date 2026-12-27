@@ -33,7 +33,7 @@
 :root[data-color="orange"][data-theme="dark"]{
   --bg:#12100e;--surface:#1c1815;--surface2:#2b2018;--ink:#f1ebe6;--muted:#aea299;--line:#352d27;--head:#0b0f17;--accent:#ff7a1f;--accentInk:#ff9a52;--nav:#1c1815;--hero:#2a1c13;--heroInk:#fff;--heroSoft:#e3d3c7;--heroLine:#8a6a55;--sel:#ff7a1f;--onAccent:#1a0d02;--codeOn:#6b3410;--track:#332b26}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
-.wrap{max-width:880px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
+.wrap{min-height:50vh;max-width:880px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
 header h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,5vw,36px);margin:0;color:var(--accent);letter-spacing:-.01em;text-wrap:balance}
 header p{margin:4px 0 0;color:var(--muted)}
 .sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-top:12px;border-bottom:1px solid var(--line)}
@@ -96,6 +96,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 #nav span{color:var(--muted)}
 #nav a:hover{background:var(--surface2)}#nav a[aria-current]{background:var(--surface2);color:var(--accentInk);font-weight:600}
 .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(body:not([data-mod=dsa])) :is(#exp,#col){display:none}
 body[data-mod=home] :is(.big,.pct,.revchip,.bar,#pend,#revf,#exp,#col){display:none}
 .navin{max-width:1120px}
 .navr{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -181,8 +182,8 @@ a.mcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,33,69,.2
  .sum{top:68px}
 }
 /* Home, below the cards: the road through all modules. It fills while scrolling where the browser can do that, else it is simply blue */
-#road,#foot{display:none}
-body[data-mod=home] :is(#road,#foot){display:block}
+#road{display:none}
+body[data-mod=home] #road{display:block}
 #road{--rd:#cfe1ff;background:var(--surface);color:var(--ink);overflow-x:clip}
 :root[data-theme=dark] #road{--rd:#24407a}:root[data-color=orange] #road{--rd:#ffd9bb}:root[data-color=orange][data-theme=dark] #road{--rd:#4a3629}
 .rin{max-width:1160px;margin:0 auto;padding:104px 32px 0;box-sizing:border-box}
@@ -210,21 +211,26 @@ body[data-mod=home] :is(#road,#foot){display:block}
 }}
 @keyframes fill{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pop{from{transform:scale(.86) rotate(-3deg)}to{transform:none}}
-#foot{background:#0f2145;color:#c6d3ee}
-:root[data-theme=dark] #foot{background:#0a1020}:root[data-color=orange] #foot{background:#2a1a10;color:#e6d6cb}:root[data-color=orange][data-theme=dark] #foot{background:#0c0a08}
+.foot{background:#0f2145;color:#c6d3ee}
+:root[data-theme=dark] .foot{background:#0a1020}:root[data-color=orange] .foot{background:#2a1a10;color:#e6d6cb}:root[data-color=orange][data-theme=dark] .foot{background:#0c0a08}
 .fin{max-width:1160px;margin:0 auto;padding:60px 32px 48px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px 48px}
 .fin h2{font:800 28px var(--display);color:#fff;margin:0}.fin p{margin:12px 0 0;font-size:16px;line-height:1.6;max-width:36ch}
 .fin h3{font:600 16px var(--body);color:#fff;margin:6px 0 8px}
 .fin ul{list-style:none;margin:0;padding:0}.fin li{font-size:16px;line-height:1.4;padding:7px 0}
 .fin a{color:inherit;text-underline-offset:4px}.fin a:hover{color:#fff}
-:is(#road,#foot) :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:is(#road,.foot) :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (max-width:1000px){.rin{padding:72px 16px 0}.rhd{margin-bottom:48px}.stop,.stop.r{grid-template-columns:minmax(0,1fr);gap:24px;padding:0 16px;max-width:460px;margin:0 auto}.stop.r .rdp{order:0}.rdp{padding:34px 30px;border-radius:30px}.way,.way.end{height:110px;margin:24px 0}.way.end{margin-bottom:0}.way path{stroke-width:20}
  .rend{padding:60px 20px 66px}.fin{grid-template-columns:1fr 1fr;padding:48px 20px 40px}.fin>:first-child{grid-column:1/-1}}
 @media (max-width:420px){.fin{grid-template-columns:1fr}}
 div.stephd{box-sizing:border-box;cursor:default}
 @media (max-width:640px){#acct span{display:none}#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px 8px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#nav a,#nav span{font-size:14px;padding:7px 6px;white-space:nowrap}}
-.notes .q,.notes .colhd{grid-template-columns:28px 1fr 60px 48px 44px 44px}
-@media (max-width:480px){.notes .q,.notes .colhd{grid-template-columns:22px 1fr 44px 36px 34px 34px}}
+.notes :is(.q,.ghd){grid-template-columns:30px 1fr 60px 48px 44px 44px}
+.grp{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:clip;background:var(--surface)}
+.ghd{display:grid;gap:8px;align-items:center;padding:13px 14px;background:var(--head);color:var(--headInk)}
+.ghd h2{font:800 20px/1.25 var(--display);margin:0;min-width:0}.ghd small{margin-left:12px;font:500 14px var(--body);opacity:.85;white-space:nowrap}
+.ghd>span{font-size:13px;font-weight:600;text-align:center}
+.grp .q{padding-block:12px}.grp .q .n{font-size:15px}.grp .nm{font-size:17px;font-weight:600}.grp .nm small{font-size:14px}.grp .nm a{all:unset;cursor:pointer}.grp .nm a:is(:hover,:focus-visible){text-decoration:underline;color:var(--accentInk)}
+@media (max-width:480px){.notes :is(.q,.ghd){grid-template-columns:22px 1fr 34px 34px 32px 30px;gap:6px}.ghd h2{font-size:18px}.ghd small{display:block;margin:2px 0 0}.ghd>span{font-size:11px}.grp .nm{font-size:16px}}
 .quick{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0}
 .artin .quick h2{margin:0 0 4px;padding:0;border:0;font-size:19px}
 .mem{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;font-family:var(--mono);font-size:12.5px}
@@ -394,7 +400,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <script src="data/dsa.js?v=1"></script>
 <script src="data/java.js?v=74"></script>
 <script src="data/springboot.js?v=12"></script>
-<script src="data/modules.js?v=7"></script>
+<script src="data/modules.js?v=8"></script>
 <script>
 
 const $=s=>document.getElementById(s);
@@ -440,7 +446,7 @@ const CARDS={
   hld:['Scale the system','<path d="M20 37H150M92 37L150 12M92 37L150 62" stroke="var(--k)" stroke-width="4" fill="none"/><circle cx="18" cy="37" r="12" fill="var(--k)"/><rect x="74" y="12" width="34" height="50" rx="10" fill="#1d56d8"/><rect x="146" y="2" width="36" height="20" rx="6" fill="#8db8ff"/><rect x="146" y="27" width="36" height="20" rx="6" fill="#8db8ff"/><rect x="146" y="52" width="36" height="20" rx="6" fill="#8db8ff"/>'],
   genai:['Add an LLM to it','<rect x="70" y="2" width="112" height="30" rx="12" fill="#3f78f2"/><path d="M160 28l14 14v-14z" fill="#3f78f2"/><rect x="6" y="40" width="112" height="30" rx="12" fill="#ffc62e"/><path d="M84 17H168" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M22 55H48M60 55H100" stroke="#0f2145" stroke-width="5" stroke-linecap="round"/>']
 };
-document.querySelector('.wrap').insertAdjacentHTML('afterend','<footer id="foot"></footer>');
+document.querySelector('.wrap').insertAdjacentHTML('afterend','<footer class="foot" id="foot"></footer>');
 $('hero').innerHTML='<div class="heroin"><div id="heroT"></div><ol class="cards" id="heroC"></ol></div>';
 // the road: what you learn at each stop
 const STOPS={
@@ -459,11 +465,13 @@ function drawRoad(up,go){
       (m.data?`<i><u style="width:${d/n*100}%"></u></i><div><span>${d} of ${n} done</span><a href="#${m.id}">Open ${esc(m.name)}</a></div>`:`<div><span>${m===up?'Up next':'Later'}</span></div>`)+`</div></div>`+
       (last?way(`M${x} 0C${x} 110 ${y} 40 ${y} 150`,150,' end'):way(`M${x} 0C${x} 110 ${y} 50 ${y} 160`,160,''))}).join('')+
     `</div><div class="rend"><h2>Full stack backend developer</h2>${go}</div>`;
-  $('foot').innerHTML=`<div class="fin"><div><h2>BackendHub</h2><p>Notes and a progress tracker for backend developers, in English and Hinglish. It works with or without an account.</p></div>`+
+}
+// the same footer closes every page: Home, the lists and the articles
+const FOOT=`<div class="fin"><div><h2>BackendHub</h2><p>Notes and a progress tracker for backend developers, in English and Hinglish. It works with or without an account.</p></div>`+
     `<nav aria-label="Modules in the footer"><h3>Modules</h3><ul>${MODULES.map(m=>`<li>${m.data?`<a href="#${m.id}">${esc(m.name)}</a>`:esc(m.name)+', soon'}</li>`).join('')}</ul></nav>`+
     `<div><h3>Based on</h3><ul><li><a href="https://takeuforward.org/" target="_blank" rel="noopener">Striver's A2Z sheet</a></li><li><a href="https://www.youtube.com/watch?v=LBqE4YOvhyc" target="_blank" rel="noopener">Coder Army, Java course</a></li><li><a href="https://www.youtube.com/playlist?list=PLEYgx5hMdopw" target="_blank" rel="noopener">Coder Army, Spring Boot course</a></li></ul></div>`+
     `<div><h3>Project</h3><ul><li><a href="https://github.com/Navi2510/backendhub" target="_blank" rel="noopener">Code on GitHub</a></li><li><a href="https://github.com/Navi2510/backendhub/issues" target="_blank" rel="noopener">Report a mistake</a></li></ul></div></div>`;
-}
+$('foot').innerHTML=FOOT;
 function renderHome(){
   // next = first pending one after the last one ticked, else the first pending one
   const nextOf=m=>{const l=m.data.flatMap(x=>x.subs.flatMap(t=>t.qs));let k=-1;l.forEach((q,i)=>{if(done.has(q[3]))k=i});return l.slice(k+1).find(q=>!done.has(q[3]))||l.find(q=>!done.has(q[3]))};
@@ -490,7 +498,7 @@ $('dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('mousedown',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))dlg.close()});
 function rowHtml(q,num,cls){const d=done.has(q[3]);
-  return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}${q[5]?`<small>${esc(q[5])}</small>`:''}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
+  return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${!/^s\d/.test(q[3])&&ARTS.has(q[3])?`<a href="#a/${q[3]}">${esc(q[0])}</a>`:esc(q[0])}${q[5]?`<small>${esc(q[5])}</small>`:''}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (!/^s\d/.test(q[3])?'':q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Watch the video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
         `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`;
 }
@@ -499,7 +507,11 @@ function render(){
   if(!cur)return renderHome();
   const DATA=cur.data,PRE=cur.pre,dsa=cur.id==='dsa';
   const ql=query.trim().toLowerCase();let html='',part='';
-  DATA.forEach((s,si)=>{
+  if(!dsa){ // one page per lecture: one row per lecture, grouped only by subject
+    const groups=[];DATA.forEach((s,si)=>{let g=groups[groups.length-1];if(!g||g.part!==s.part)groups.push(g={part:s.part,rows:[]});s.subs.forEach(t=>t.qs.forEach(q=>g.rows.push([q,si+1])))});
+    groups.forEach(g=>{const rows=g.rows.filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||hit(q,ql)));if(!rows.length)return;
+      html+=`<section class="grp notes"><div class="ghd"><span></span><h2>${esc(g.part)}<small>${g.rows.filter(([q])=>done.has(q[3])).length} of ${g.rows.length} done</small></h2><span>Article</span><span>Video</span><span>Done</span><span>Rev</span></div>${rows.map(([q,n])=>rowHtml(q,n)).join('')}</section>`});
+  }else DATA.forEach((s,si)=>{
     if(s.part&&s.part!==part&&!ql&&!onlyPending&&!onlyRev){part=s.part;html+=`<h2 class="part">${esc(part)}</h2>`}
     if(!s.subs.length){if(!ql&&!onlyPending&&!onlyRev)html+=`<section class="step soon"><div class="stephd"><span class="t">${esc(s.title)}</span><span class="c">Coming soon</span></div></section>`;return}
     const all=s.subs.flatMap(t=>t.qs);const dn=all.filter(q=>done.has(q[3])).length;
@@ -903,7 +915,7 @@ function artBar(A){
 let curArt=null;
 function drawArt(keepScroll){
   const el=$('art'),y=el.scrollTop,near=keepScroll&&[...el.querySelectorAll('.artin h1,.artin h2[id]')].filter(h=>h.offsetTop<=y+120).pop(),nid=near&&near.id,gap=near?near.offsetTop-y:0; // stay at the same heading when the language changes
-  el.innerHTML=artBar(curArt)+`<div class="artin">${curArt?articleHtml(curArt):`<div class="artload">${L('Loading article…','Article load ho raha hai…')}</div>`}</div>`;
+  el.innerHTML=artBar(curArt)+`<div class="artin">${curArt?articleHtml(curArt):`<div class="artload">${L('Loading article…','Article load ho raha hai…')}</div>`}</div>`+(curArt?`<footer class="foot">${FOOT}</footer>`:'');
   tgPaint();if(keepScroll){const h=nid&&document.getElementById(nid);el.scrollTop=h?h.offsetTop-gap:y}hl();
 }
 async function openArt(id){
