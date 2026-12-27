@@ -505,7 +505,13 @@
   "java-s20-t1-q1",
   "java-s20-t1-q2",
   "java-s20-t1-q3",
-  "java-s20-t1-q4"
+  "java-s20-t1-q4",
+  "java-s21-t1-q1",
+  "java-s21-t1-q2",
+  "java-s22-t1-q1",
+  "java-s22-t1-q2",
+  "java-s22-t1-q3",
+  "java-s22-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1013,6 +1019,12 @@
   "java-s20-t1-q1": "What System.out.println really is",
   "java-s20-t1-q2": "Streams, and reading with System.in",
   "java-s20-t1-q3": "BufferedReader: a whole line at once",
-  "java-s20-t1-q4": "Scanner: the easy way"
+  "java-s20-t1-q4": "Scanner: the easy way",
+  "java-s21-t1-q1": "Immutable class: an object that never changes",
+  "java-s21-t1-q2": "When a field is an object: defensive copy",
+  "java-s22-t1-q1": "The Object class and toString",
+  "java-s22-t1-q2": "equals: when are two objects the same?",
+  "java-s22-t1-q3": "hashCode, and its contract with equals",
+  "java-s22-t1-q4": "getClass, instanceof, clone and finalize"
  }
 }
