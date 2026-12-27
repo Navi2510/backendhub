@@ -1,0 +1,94 @@
+@@ StreamMiddleMethods | Stream: the intermediate methods || Stream: intermediate methods
+~ Each one returns a new `Stream`, so you can put them in a chain. || Har ek naya `Stream` deta hai, isliye inki chain bana sakte ho.
+%import java.util.*;
+%import java.util.stream.*;
+! List<Integer> n = List.of(5, 12, 8, 5, 20);
+-
+# filter(condition): keeps only the elements with true || filter(condition): jinke liye true aaye sirf wahi rakhta hai
+? n.stream().filter(x -> x > 7).toList()
+# map(f): changes each element, the number of elements stays the same || map(f): har element ko badalta hai, ginti same rehti hai
+? n.stream().map(x -> "n" + x).toList()
+# distinct(): throws out duplicates (with equals) || distinct(): duplicates hata deta hai (equals se)
+? n.stream().distinct().toList()
+# sorted(): natural order, or with a Comparator || sorted(): natural order, ya Comparator ke saath
+? n.stream().sorted().toList()
+? n.stream().sorted(Comparator.reverseOrder()).toList()
+# limit(k): only the first k.  skip(k): without the first k || limit(k): sirf pehle k.  skip(k): pehle k chhod ke
+? n.stream().limit(2).toList()
+? n.stream().skip(3).toList()
+-
+# takeWhile(c): takes until the first false, then stops || takeWhile(c): pehla false aane tak leta hai, phir ruk jaata hai
+? n.stream().takeWhile(x -> x != 8).toList()
+# dropWhile(c): drops until the first false, then takes all || dropWhile(c): pehla false aane tak chhodta hai, phir sab leta hai
+? n.stream().dropWhile(x -> x != 8).toList()
+# flatMap(f): each element becomes a stream, all are joined || flatMap(f): har element ek stream banta hai, sab jud jaate hain
+? Stream.of("a b", "c").flatMap(s -> Arrays.stream(s.split(" "))).toList()
+# peek(action): looks at each element, changes nothing || peek(action): har element ko dekhta hai, kuch nahi badalta
+? n.stream().peek(x -> System.out.print(x + "; ")).filter(x -> x > 10).toList()
+@@ StreamEndMethods | Stream: the terminal methods || Stream: terminal methods
+~ They start the stream and return the result. After that the stream is used up. || Ye stream chalate hain aur result dete hain. Uske baad stream khatam.
+%import java.util.*;
+%import java.util.stream.*;
+! List<Integer> n = List.of(5, 12, 8);
+! List<Integer> none = List.of();
+-
+# count(): how many, as a long || count(): kitne hain, long deta hai
+? n.stream().count()
+# forEach(action): runs it for each one. Returns nothing || forEach(action): har ek pe chalata hai. Kuch return nahi karta
+! n.stream().forEach(x -> System.out.print(x + " "));
+! System.out.println();
+# toArray(): an array of the elements || toArray(): elements ka array
+? n.stream().toArray().length
+-
+# anyMatch: true if at least one fits || anyMatch: kam se kam ek match kare to true
+? n.stream().anyMatch(x -> x > 10)
+# allMatch: true only if all fit || allMatch: saare match karein tabhi true
+? n.stream().allMatch(x -> x > 10)
+# noneMatch: true if not a single one fits || noneMatch: ek bhi match na kare to true
+? n.stream().noneMatch(x -> x > 50)
+# an empty stream: any is false, all and none are true || khali stream: any false, all aur none true
+? none.stream().anyMatch(x -> true) + " " + none.stream().allMatch(x -> false)
+-
+# findFirst(): an Optional with the first element, or empty || findFirst(): pehle element wala Optional, ya khali
+? n.stream().filter(x -> x > 6).findFirst()
+? none.stream().findFirst()
+# max(c) and min(c): need a Comparator, return an Optional || max(c) aur min(c): Comparator chahiye, Optional dete hain
+? n.stream().max(Integer::compare)
+? n.stream().min(Integer::compare).get()
+-
+# reduce(start, f): many become one, returns the value || reduce(start, f): bahut se ek banta hai, value deta hai
+? n.stream().reduce(0, Integer::sum)
+# reduce(f): without a start it returns an Optional || reduce(f): start na do to Optional deta hai
+? n.stream().reduce(Integer::sum)
+? none.stream().reduce(Integer::sum)
+# toList(): a list you cannot change || toList(): aisi list jo badal nahi sakte
+T UnsupportedOperationException | n.stream().toList().add(1);
+@@ CollectorsMethods | Collectors: every way to collect || Collectors: collect karne ke saare tareeke
+~ They all go into `collect(...)`. || Ye sab `collect(...)` ke andar jaate hain.
+%import java.util.*;
+%import java.util.stream.*;
+! List<String> f = List.of("fig", "kiwi", "plum", "fig");
+-
+# toList(), toSet(): a List, or a Set without duplicates || toList(), toSet(): List, ya bina duplicates wala Set
+? f.stream().collect(Collectors.toList())
+? f.stream().collect(Collectors.toSet()).size()
+# toCollection(maker): a collection of your choice || toCollection(maker): apni pasand ki collection
+! TreeSet<String> sorted = f.stream().collect(Collectors.toCollection(TreeSet::new));
+? sorted
+# joining(between, before, after): one String || joining(between, before, after): ek String
+? f.stream().collect(Collectors.joining(", ", "[", "]"))
+-
+# toMap(key, value): the same key twice is an exception || toMap(key, value): same key do baar aaye to exception
+T IllegalStateException | f.stream().collect(Collectors.toMap(s -> s, s -> 1));
+# with a merge function it works: here we count || merge function do to chalta hai: yahan hum gin rahe hain
+? new TreeMap<>(f.stream().collect(Collectors.toMap(s -> s, s -> 1, Integer::sum)))
+-
+# groupingBy(key): a Map from the key to a List || groupingBy(key): Map deta hai, key se List tak
+? f.stream().collect(Collectors.groupingBy(String::length))
+# groupingBy(key, counting()): how many in each group || groupingBy(key, counting()): har group me kitne
+? f.stream().collect(Collectors.groupingBy(String::length, Collectors.counting()))
+# partitioningBy(condition): always two groups, false and true || partitioningBy(condition): hamesha do groups, false aur true
+? f.stream().collect(Collectors.partitioningBy(s -> s.contains("i")))
+# averagingInt and summingInt: a number || averagingInt aur summingInt: ek number
+? f.stream().collect(Collectors.averagingInt(String::length))
+? f.stream().collect(Collectors.summingInt(String::length))

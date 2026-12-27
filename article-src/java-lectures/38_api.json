@@ -1,0 +1,70 @@
+[
+ {
+  "h": {
+   "en": "Function, BiFunction, UnaryOperator and BinaryOperator",
+   "hi": "Function, BiFunction, UnaryOperator aur BinaryOperator"
+  },
+  "body": {
+   "en": "Something goes in, something comes out.",
+   "hi": "Kuch andar jaata hai, kuch bahar aata hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.function.*;\n\npublic class FunctionMethods {\n    public static void main(String[] args) throws Exception {\n        // apply(t): runs the lambda and returns its result\n        Function<String, Integer> length = s -> s.length();\n        System.out.println(length.apply(\"notebook\"));  // 8\n\n        Function<Integer, Integer> plusOne = x -> x + 1;\n        Function<Integer, Integer> tenTimes = x -> x * 10;\n        // andThen(g): first this one, then g. Returns a new Function\n        System.out.println(plusOne.andThen(tenTimes).apply(4));         // 50\n        // compose(g): first g, then this one\n        System.out.println(plusOne.compose(tenTimes).apply(4));         // 41\n        // identity(): returns what it gets\n        System.out.println(Function.<String>identity().apply(\"same\"));  // same\n\n        // BiFunction: two inputs, one result\n        BiFunction<String, Integer, String> repeat = (s, n) -> s.repeat(n);\n        System.out.println(repeat.apply(\"ha\", 3));  // hahaha\n        // UnaryOperator: input and result have the same type\n        UnaryOperator<String> shout = s -> s.toUpperCase() + \"!\";\n        System.out.println(shout.apply(\"go\"));      // GO!\n        // BinaryOperator: two of the same type, result too\n        BinaryOperator<Integer> bigger = BinaryOperator.maxBy(Integer::compare);\n        System.out.println(bigger.apply(8, 5));     // 8\n    }\n}",
+    "hi": "import java.util.function.*;\n\npublic class FunctionMethods {\n    public static void main(String[] args) throws Exception {\n        // apply(t): lambda chalata hai aur uska result deta hai\n        Function<String, Integer> length = s -> s.length();\n        System.out.println(length.apply(\"notebook\"));  // 8\n\n        Function<Integer, Integer> plusOne = x -> x + 1;\n        Function<Integer, Integer> tenTimes = x -> x * 10;\n        // andThen(g): pehle ye, phir g. Naya Function deta hai\n        System.out.println(plusOne.andThen(tenTimes).apply(4));         // 50\n        // compose(g): pehle g, phir ye\n        System.out.println(plusOne.compose(tenTimes).apply(4));         // 41\n        // identity(): jo mila wahi wapas\n        System.out.println(Function.<String>identity().apply(\"same\"));  // same\n\n        // BiFunction: do inputs, ek result\n        BiFunction<String, Integer, String> repeat = (s, n) -> s.repeat(n);\n        System.out.println(repeat.apply(\"ha\", 3));  // hahaha\n        // UnaryOperator: input aur result ka type same\n        UnaryOperator<String> shout = s -> s.toUpperCase() + \"!\";\n        System.out.println(shout.apply(\"go\"));      // GO!\n        // BinaryOperator: do same type ke, result bhi wahi type\n        BinaryOperator<Integer> bigger = BinaryOperator.maxBy(Integer::compare);\n        System.out.println(bigger.apply(8, 5));     // 8\n    }\n}"
+   }
+  },
+  "output": "8\n50\n41\nsame\nhahaha\nGO!\n8"
+ },
+ {
+  "h": {
+   "en": "Predicate and BiPredicate: true or false",
+   "hi": "Predicate aur BiPredicate: true ya false"
+  },
+  "body": {
+   "en": "A question with yes or no.",
+   "hi": "Aisa sawaal jiska jawab haan ya na hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.function.*;\n\npublic class PredicateMethods {\n    public static void main(String[] args) throws Exception {\n        Predicate<Integer> even = x -> x % 2 == 0;\n        Predicate<Integer> big = x -> x > 100;\n\n        // test(t): runs the check and returns true or false\n        System.out.println(even.test(8));                                 // true\n        System.out.println(even.test(7));                                 // false\n        // and(other): both must be true\n        System.out.println(even.and(big).test(8));                        // false\n        // or(other): one is enough\n        System.out.println(even.or(big).test(8));                         // true\n        // negate(): turns the answer around\n        System.out.println(even.negate().test(8));                        // false\n        // not(p): the same as negate(), good with a method reference\n        System.out.println(Predicate.not(String::isEmpty).test(\"text\"));  // true\n        // isEqual(x): checks with equals(), safe for null\n        System.out.println(Predicate.isEqual(\"yes\").test(null));          // false\n\n        // BiPredicate: two inputs\n        BiPredicate<String, Integer> longer = (s, n) -> s.length() > n;\n        System.out.println(longer.test(\"mango\", 3));  // true\n    }\n}",
+    "hi": "import java.util.function.*;\n\npublic class PredicateMethods {\n    public static void main(String[] args) throws Exception {\n        Predicate<Integer> even = x -> x % 2 == 0;\n        Predicate<Integer> big = x -> x > 100;\n\n        // test(t): check chalata hai aur true ya false deta hai\n        System.out.println(even.test(8));                                 // true\n        System.out.println(even.test(7));                                 // false\n        // and(other): dono true hone chahiye\n        System.out.println(even.and(big).test(8));                        // false\n        // or(other): ek bhi true ho to kaafi hai\n        System.out.println(even.or(big).test(8));                         // true\n        // negate(): jawab ulta kar deta hai\n        System.out.println(even.negate().test(8));                        // false\n        // not(p): negate() jaisa hi, method reference ke saath achha\n        System.out.println(Predicate.not(String::isEmpty).test(\"text\"));  // true\n        // isEqual(x): equals() se check, null pe bhi safe\n        System.out.println(Predicate.isEqual(\"yes\").test(null));          // false\n\n        // BiPredicate: do inputs\n        BiPredicate<String, Integer> longer = (s, n) -> s.length() > n;\n        System.out.println(longer.test(\"mango\", 3));  // true\n    }\n}"
+   }
+  },
+  "output": "true\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue"
+ },
+ {
+  "h": {
+   "en": "Consumer, BiConsumer and Supplier",
+   "hi": "Consumer, BiConsumer aur Supplier"
+  },
+  "body": {
+   "en": "A `Consumer` takes and returns nothing. A `Supplier` takes nothing and returns something.",
+   "hi": "`Consumer` leta hai, deta kuch nahi. `Supplier` leta kuch nahi, par deta hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\nimport java.util.function.*;\n\npublic class ConsumerSupplier {\n    public static void main(String[] args) throws Exception {\n        List<String> log = new ArrayList<>();\n        // accept(t): does the action. Returns nothing\n        Consumer<String> save = s -> log.add(s);\n        save.accept(\"start\");\n        System.out.println(log);  // [start]\n        // andThen(next): both actions, one after the other\n        save.andThen(s -> System.out.println(\"saved \" + s)).accept(\"stop\");\n        System.out.println(log);  // [start, stop]\n\n        // BiConsumer: two inputs, no result\n        BiConsumer<String, Integer> bill = (item, price) -> System.out.println(item + \" Rs \" + price);\n        bill.accept(\"Tea\", 15);\n\n        // get(): runs the lambda and returns its value\n        Supplier<List<String>> maker = ArrayList::new;\n        System.out.println(maker.get());                 // []\n        // every call runs it again: two different objects\n        System.out.println(maker.get() == maker.get());  // false\n    }\n}",
+    "hi": "import java.util.*;\nimport java.util.function.*;\n\npublic class ConsumerSupplier {\n    public static void main(String[] args) throws Exception {\n        List<String> log = new ArrayList<>();\n        // accept(t): kaam karta hai. Kuch return nahi karta\n        Consumer<String> save = s -> log.add(s);\n        save.accept(\"start\");\n        System.out.println(log);  // [start]\n        // andThen(next): dono kaam, ek ke baad ek\n        save.andThen(s -> System.out.println(\"saved \" + s)).accept(\"stop\");\n        System.out.println(log);  // [start, stop]\n\n        // BiConsumer: do inputs, koi result nahi\n        BiConsumer<String, Integer> bill = (item, price) -> System.out.println(item + \" Rs \" + price);\n        bill.accept(\"Tea\", 15);\n\n        // get(): lambda chalata hai aur uski value deta hai\n        Supplier<List<String>> maker = ArrayList::new;\n        System.out.println(maker.get());                 // []\n        // har call pe dobara chalta hai: do alag objects\n        System.out.println(maker.get() == maker.get());  // false\n    }\n}"
+   }
+  },
+  "output": "[start]\nsaved stop\n[start, stop]\nTea Rs 15\n[]\nfalse"
+ },
+ {
+  "h": {
+   "en": "The primitive versions",
+   "hi": "Primitive versions"
+  },
+  "body": {
+   "en": "No boxing. Look at the name of the method, it tells the type.",
+   "hi": "Boxing nahi hoti. Method ka naam dekho, wahi type batata hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.function.*;\n\npublic class PrimitiveFunctions {\n    public static void main(String[] args) throws Exception {\n        // IntPredicate: test(int) returns a boolean\n        IntPredicate adult = age -> age >= 18;\n        System.out.println(adult.test(17));            // false\n        // IntFunction: int in, any object out\n        IntFunction<String> stars = n -> \"*\".repeat(n);\n        System.out.println(stars.apply(4));            // ****\n        // ToIntFunction: object in, applyAsInt returns an int\n        ToIntFunction<String> size = String::length;\n        System.out.println(size.applyAsInt(\"river\"));  // 5\n        // IntUnaryOperator and IntBinaryOperator: int in, int out\n        IntUnaryOperator half = x -> x / 2;\n        IntBinaryOperator times = (a, b) -> a * b;\n        System.out.println(half.applyAsInt(9));        // 4\n        System.out.println(times.applyAsInt(6, 7));    // 42\n        // IntToDoubleFunction: int in, double out\n        IntToDoubleFunction root = x -> Math.sqrt(x);\n        System.out.println(root.applyAsDouble(49));    // 7.0\n        // BooleanSupplier: getAsBoolean() returns true or false\n        BooleanSupplier ready = () -> true;\n        System.out.println(ready.getAsBoolean());      // true\n    }\n}",
+    "hi": "import java.util.function.*;\n\npublic class PrimitiveFunctions {\n    public static void main(String[] args) throws Exception {\n        // IntPredicate: test(int) boolean deta hai\n        IntPredicate adult = age -> age >= 18;\n        System.out.println(adult.test(17));            // false\n        // IntFunction: int andar, koi bhi object bahar\n        IntFunction<String> stars = n -> \"*\".repeat(n);\n        System.out.println(stars.apply(4));            // ****\n        // ToIntFunction: object andar, applyAsInt int deta hai\n        ToIntFunction<String> size = String::length;\n        System.out.println(size.applyAsInt(\"river\"));  // 5\n        // IntUnaryOperator aur IntBinaryOperator: int andar, int bahar\n        IntUnaryOperator half = x -> x / 2;\n        IntBinaryOperator times = (a, b) -> a * b;\n        System.out.println(half.applyAsInt(9));        // 4\n        System.out.println(times.applyAsInt(6, 7));    // 42\n        // IntToDoubleFunction: int andar, double bahar\n        IntToDoubleFunction root = x -> Math.sqrt(x);\n        System.out.println(root.applyAsDouble(49));    // 7.0\n        // BooleanSupplier: getAsBoolean() true ya false deta hai\n        BooleanSupplier ready = () -> true;\n        System.out.println(ready.getAsBoolean());      // true\n    }\n}"
+   }
+  },
+  "output": "false\n****\n5\n4\n42\n7.0\ntrue"
+ }
+]

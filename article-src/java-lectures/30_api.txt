@@ -1,0 +1,50 @@
+@@ IteratorMethods | Iterator: all its methods || Iterator: saare methods
+~ `Iterator` is an interface. You get one from any collection with `iterator()`. || `Iterator` ek interface hai. Kisi bhi collection se `iterator()` call karke milta hai.
+%import java.util.*;
+! List<String> cities = new ArrayList<>(List.of("Delhi", "Pune", "Agra"));
+# iterator(): gives a new iterator that stands before the first element || iterator(): naya iterator deta hai jo first element se pehle khada hota hai
+! Iterator<String> it = cities.iterator();
+-
+# hasNext(): is there one more element? true or false, it does not move || hasNext(): aur element bacha hai? true ya false deta hai, aage nahi badhta
+? it.hasNext()
+# next(): moves one step and returns that element || next(): ek step aage badhta hai aur wo element return karta hai
+? it.next()
+-
+# remove(): removes the element that next() gave last. Returns nothing || remove(): next() ne jo last element diya use hata deta hai. Kuch return nahi karta
+! it.remove();
+? cities
+-
+# forEachRemaining(action): runs the action for all that are left. Returns nothing || forEachRemaining(action): jitne bache hain sabpe action chalata hai. Kuch return nahi karta
+! it.forEachRemaining(city -> System.out.println("left: " + city));
+? it.hasNext()
+-
+# next() when nothing is left: exception || kuch bacha nahi aur next() bulaya: exception
+T NoSuchElementException | it.next();
+@@ IterableMethods | Iterable: what for-each needs || Iterable: for-each ko kya chahiye
+~ `Iterable` is the interface above `Collection`. A class that implements it works in a for-each loop. || `Iterable` interface `Collection` ke upar hai. Jo class ise implement kare wo for-each loop me chal jaati hai.
+%import java.util.*;
+%decl // our own Iterable: counts from 1 up to max || hamara apna Iterable: 1 se max tak ginta hai
+%decl static class CountTo implements Iterable<Integer> {
+%decl     private final int max;
+%decl     CountTo(int max) { this.max = max; }
+%decl 
+%decl     // iterator(): the only method you must write. Returns a new Iterator || iterator(): sirf yahi method likhna zaroori hai. Naya Iterator return karta hai
+%decl     public Iterator<Integer> iterator() {
+%decl         return new Iterator<>() {
+%decl             int now = 1;
+%decl             public boolean hasNext() { return now <= max; }
+%decl             public Integer next() { return now++; }
+%decl         };
+%decl     }
+%decl }
+! CountTo three = new CountTo(3);
+# for-each calls iterator(), hasNext() and next() by itself || for-each khud hi iterator(), hasNext() aur next() call karta hai
+! for (int n : three) System.out.print(n + " ");
+! System.out.println();
+-
+# forEach(action): comes free with Iterable. Returns nothing || forEach(action): Iterable ke saath free milta hai. Kuch return nahi karta
+! three.forEach(n -> System.out.print(n * 10 + " "));
+! System.out.println();
+-
+# spliterator(): an iterator that parallel streams can split || spliterator(): aisa iterator jise parallel streams tod sakte hain
+? three.spliterator().tryAdvance(n -> { })

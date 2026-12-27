@@ -1,0 +1,19 @@
+[
+ {
+  "h": {
+   "en": "wait(), notify() and notifyAll() on one object",
+   "hi": "wait(), notify() aur notifyAll() ek object pe"
+  },
+  "body": {
+   "en": "They belong to `Object`, so every object has them.",
+   "hi": "Ye `Object` ke methods hain, isliye har object ke paas hote hain."
+  },
+  "code": {
+   "java": {
+    "en": "public class WaitNotifyMethods {\n    static boolean ready = false;\n\n    public static void main(String[] args) throws Exception {\n        Object lock = new Object();\n        Thread cook = new Thread(() -> {\n            synchronized (lock) {\n                ready = true;\n                System.out.println(\"food is ready\");\n                // notifyAll(): wakes all who wait on lock. notify() wakes only one\n                lock.notifyAll();\n            }\n        });\n\n        synchronized (lock) {\n            cook.start();\n            // wait(): gives the lock back and sleeps until it is woken\n            while (!ready) lock.wait();\n            System.out.println(\"now I eat\");\n            // wait(ms): wakes up by itself after that time. Returns nothing\n            lock.wait(50);\n        }\n        // Thread.holdsLock(o): does this thread have the lock? true or false\n        System.out.println(Thread.holdsLock(lock));  // false\n        // without the lock all three give an exception\n        try {\n            lock.notifyAll();\n        } catch (IllegalMonitorStateException ex) {\n            System.out.println(\"IllegalMonitorStateException\");\n        }\n    }\n}",
+    "hi": "public class WaitNotifyMethods {\n    static boolean ready = false;\n\n    public static void main(String[] args) throws Exception {\n        Object lock = new Object();\n        Thread cook = new Thread(() -> {\n            synchronized (lock) {\n                ready = true;\n                System.out.println(\"food is ready\");\n                // notifyAll(): lock pe wait karne wale sabko jagata hai. notify() sirf ek\n                // ko\n                lock.notifyAll();\n            }\n        });\n\n        synchronized (lock) {\n            cook.start();\n            // wait(): lock chhod deta hai aur jagaye jaane tak sota hai\n            while (!ready) lock.wait();\n            System.out.println(\"now I eat\");\n            // wait(ms): itne time baad khud jaag jaata hai. Kuch return nahi karta\n            lock.wait(50);\n        }\n        // Thread.holdsLock(o): kya is thread ke paas lock hai? true ya false\n        System.out.println(Thread.holdsLock(lock));  // false\n        // lock ke bina teeno exception dete hain\n        try {\n            lock.notifyAll();\n        } catch (IllegalMonitorStateException ex) {\n            System.out.println(\"IllegalMonitorStateException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "food is ready\nnow I eat\nfalse\nIllegalMonitorStateException"
+ }
+]

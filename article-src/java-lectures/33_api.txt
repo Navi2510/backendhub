@@ -1,0 +1,82 @@
+@@ HashSetMethods | HashSet: what add() and remove() return || HashSet: add() aur remove() kya return karte hain
+~ A `Set` has the same methods as `Collection`, but it keeps each value only once. || `Set` ke methods `Collection` wale hi hain, par har value sirf ek baar rakhta hai.
+%import java.util.*;
+! Set<Integer> rolls = new HashSet<>();
+-
+# add(e): a new value, so true || add(e): value nayi hai, isliye true
+? rolls.add(7)
+# the same value again: not added, false || wahi value dobara: nahi judi, false
+? rolls.add(7)
+? rolls.size()
+-
+# null is allowed, once || null chalta hai, ek baar
+? rolls.add(null)
+? rolls.contains(null)
+-
+# remove(o): true if it was there, else false || remove(o): tha to true, warna false
+? rolls.remove(7)
+? rolls.remove(99)
+-
+# union, common part and difference of two sets || do sets ka union, common part aur difference
+! Set<Integer> a = new HashSet<>(Set.of(1, 2, 3));
+! Set<Integer> b = Set.of(3, 4);
+! Set<Integer> union = new HashSet<>(a);
+! union.addAll(b);
+? "union " + union
+! Set<Integer> common = new HashSet<>(a);
+! common.retainAll(b);
+? "common " + common
+! a.removeAll(b);
+? "only in a " + a
+@@ HashMapMethods | HashMap: all cases of put(), get() and remove() || HashMap: put(), get() aur remove() ke saare cases
+~ `put` does not return true or false. It returns the **old value**, or `null` if there was none. || `put` true ya false return nahi karta. Wo **purani value** deta hai, aur purani value na ho to `null`.
+%import java.util.*;
+! Map<String, Integer> stock = new HashMap<>();
+-
+# put(key, value), new key: there was no old value, so null || put(key, value), nayi key: purani value thi hi nahi, isliye null
+? stock.put("Pen", 10)
+# the same key again: value replaced, the OLD value comes back || wahi key dobara: value replace hui, PURANI value wapas aati hai
+? stock.put("Pen", 25)
+? stock
+-
+# get(key): returns the value, or null if the key is not there || get(key): value deta hai, key na ho to null
+? stock.get("Pen")
+? stock.get("Cup")
+# getOrDefault(key, x): x instead of null || getOrDefault(key, x): null ki jagah x
+? stock.getOrDefault("Cup", 0)
+-
+# containsKey(key) and containsValue(value): true or false || containsKey(key) aur containsValue(value): true ya false
+? stock.containsKey("Pen")
+? stock.containsValue(99)
+-
+# a value can be null too: then get() alone does not tell you || value bhi null ho sakti hai: tab sirf get() se pata nahi chalta
+? stock.put("Ink", null)
+? stock.get("Ink")
+? stock.containsKey("Ink")
+-
+# remove(key): removes it and returns its value, or null || remove(key): hatata hai aur uski value deta hai, na ho to null
+? stock.remove("Pen")
+? stock.remove("Pen")
+# size() and isEmpty(): how many pairs, and is it empty || size() aur isEmpty(): kitne pairs, aur khali hai ya nahi
+? stock.size() + " " + stock.isEmpty()
+# clear(): removes all. Returns nothing || clear(): sab hata deta hai. Kuch return nahi karta
+! stock.clear();
+? stock
+@@ LinkedHashDemo | LinkedHashSet and LinkedHashMap: they keep the order || LinkedHashSet aur LinkedHashMap: order yaad rakhte hain
+~ The methods are the same as in `HashSet` and `HashMap`. Only the order is new. || Methods `HashSet` aur `HashMap` wale hi hain. Sirf order naya hai.
+%import java.util.*;
+# LinkedHashSet: order of insertion || LinkedHashSet: jis order me daala wahi order
+! Set<Integer> set = new LinkedHashSet<>(List.of(90, 5, 40));
+? set.add(1)
+? set
+# adding 90 again: false, and its place does not change || 90 dobara daala: false, aur uski jagah nahi badalti
+? set.add(90)
+? set
+-
+# third argument true: the used key goes to the end || teesra argument true: jo key use hui wo end me chali jaati hai
+! Map<String, Integer> map = new LinkedHashMap<>(16, 0.75f, true);
+! map.put("a", 1);
+! map.put("b", 2);
+! map.put("c", 3);
+? map.get("a")
+? map

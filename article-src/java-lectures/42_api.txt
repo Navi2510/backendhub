@@ -1,0 +1,57 @@
+@@ SpliteratorMethods | Spliterator: all important methods || Spliterator: saare important methods
+~ You rarely write it yourself. Parallel streams use it inside. || Khud kam hi likhte hain. Parallel streams ise andar use karte hain.
+%import java.util.*;
+! List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+! Spliterator<Integer> right = list.spliterator();
+-
+# estimateSize(): how many elements are left, a long || estimateSize(): kitne elements bache hain, long deta hai
+? right.estimateSize()
+# trySplit(): gives the first half away, or null if it is too small || trySplit(): pehla half alag karke deta hai, bahut chhota ho to null
+! Spliterator<Integer> left = right.trySplit();
+? left.estimateSize() + " " + right.estimateSize()
+-
+# tryAdvance(action): one element. true if there was one || tryAdvance(action): ek element pe chalta hai. Element tha to true
+? left.tryAdvance(x -> System.out.println("got " + x))
+# forEachRemaining(action): all the rest. Returns nothing || forEachRemaining(action): bache hue saare. Kuch return nahi karta
+! left.forEachRemaining(x -> System.out.println("rest " + x));
+# nothing is left: false || kuch bacha nahi: false
+? left.tryAdvance(x -> { })
+-
+# hasCharacteristics(flag): true or false, here: is the order fixed? || hasCharacteristics(flag): true ya false, yahan: order fixed hai?
+? right.hasCharacteristics(Spliterator.ORDERED)
+? right.hasCharacteristics(Spliterator.SORTED)
+@@ ParallelMethods | Parallel streams: the methods || Parallel streams: methods
+~ The result is the same as with a normal stream. Only the way there is different. || Result normal stream jaisa hi hota hai. Sirf tareeka alag hai.
+%import java.util.*;
+%import java.util.stream.*;
+! List<Integer> n = List.of(1, 2, 3, 4, 5);
+-
+# parallelStream(): a parallel stream from a collection || parallelStream(): collection se parallel stream
+? n.parallelStream().isParallel()
+# parallel() and sequential(): switch it on or off || parallel() aur sequential(): on ya off karte hain
+? n.stream().parallel().isParallel()
+? n.parallelStream().sequential().isParallel()
+-
+# toList(): the order stays, also in parallel || toList(): order bana rehta hai, parallel me bhi
+? n.parallelStream().map(x -> x * x).toList()
+# forEachOrdered(action): in order. forEach() would mix it up || forEachOrdered(action): order me. forEach() order mix kar deta hai
+! n.parallelStream().forEachOrdered(x -> System.out.print(x + " "));
+! System.out.println();
+# reduce(0, sum): safe, because 0 changes nothing || reduce(0, sum): safe hai, kyunki 0 jodne se kuch nahi badalta
+? n.parallelStream().reduce(0, Integer::sum)
+@@ OptionalIntMethods | OptionalInt, OptionalLong and OptionalDouble || OptionalInt, OptionalLong aur OptionalDouble
+~ Like `Optional`, but for primitives. They have no `map` and no `filter`. || `Optional` jaisa, par primitives ke liye. Inme `map` aur `filter` nahi hote.
+%import java.util.*;
+! OptionalInt some = OptionalInt.of(42);
+! OptionalInt none = OptionalInt.empty();
+-
+# getAsInt(): returns an int. Not get()! || getAsInt(): int deta hai. get() nahi!
+? some.getAsInt()
+? some.isPresent() + " " + none.isPresent()
+# orElse(x): the value, or x || orElse(x): value, warna x
+? none.orElse(-1)
+T NoSuchElementException | none.getAsInt();
+-
+# the names for long and double || long aur double ke liye naam
+? OptionalLong.of(9L).getAsLong()
+? OptionalDouble.of(2.5).getAsDouble()

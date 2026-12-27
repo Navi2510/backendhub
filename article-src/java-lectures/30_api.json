@@ -1,0 +1,36 @@
+[
+ {
+  "h": {
+   "en": "Iterator: all its methods",
+   "hi": "Iterator: saare methods"
+  },
+  "body": {
+   "en": "`Iterator` is an interface. You get one from any collection with `iterator()`.",
+   "hi": "`Iterator` ek interface hai. Kisi bhi collection se `iterator()` call karke milta hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class IteratorMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> cities = new ArrayList<>(List.of(\"Delhi\", \"Pune\", \"Agra\"));\n        // iterator(): gives a new iterator that stands before the first element\n        Iterator<String> it = cities.iterator();\n\n        // hasNext(): is there one more element? true or false, it does not move\n        System.out.println(it.hasNext());  // true\n        // next(): moves one step and returns that element\n        System.out.println(it.next());     // Delhi\n\n        // remove(): removes the element that next() gave last. Returns nothing\n        it.remove();\n        System.out.println(cities);  // [Pune, Agra]\n\n        // forEachRemaining(action): runs the action for all that are left. Returns nothing\n        it.forEachRemaining(city -> System.out.println(\"left: \" + city));\n        System.out.println(it.hasNext());  // false\n\n        // next() when nothing is left: exception\n        try {\n            it.next();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class IteratorMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> cities = new ArrayList<>(List.of(\"Delhi\", \"Pune\", \"Agra\"));\n        // iterator(): naya iterator deta hai jo first element se pehle khada hota hai\n        Iterator<String> it = cities.iterator();\n\n        // hasNext(): aur element bacha hai? true ya false deta hai, aage nahi badhta\n        System.out.println(it.hasNext());  // true\n        // next(): ek step aage badhta hai aur wo element return karta hai\n        System.out.println(it.next());     // Delhi\n\n        // remove(): next() ne jo last element diya use hata deta hai. Kuch return nahi\n        // karta\n        it.remove();\n        System.out.println(cities);  // [Pune, Agra]\n\n        // forEachRemaining(action): jitne bache hain sabpe action chalata hai. Kuch return\n        // nahi karta\n        it.forEachRemaining(city -> System.out.println(\"left: \" + city));\n        System.out.println(it.hasNext());  // false\n\n        // kuch bacha nahi aur next() bulaya: exception\n        try {\n            it.next();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "true\nDelhi\n[Pune, Agra]\nleft: Pune\nleft: Agra\nfalse\nNoSuchElementException"
+ },
+ {
+  "h": {
+   "en": "Iterable: what for-each needs",
+   "hi": "Iterable: for-each ko kya chahiye"
+  },
+  "body": {
+   "en": "`Iterable` is the interface above `Collection`. A class that implements it works in a for-each loop.",
+   "hi": "`Iterable` interface `Collection` ke upar hai. Jo class ise implement kare wo for-each loop me chal jaati hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class IterableMethods {\n    // our own Iterable: counts from 1 up to max\n    static class CountTo implements Iterable<Integer> {\n        private final int max;\n        CountTo(int max) { this.max = max; }\n\n        // iterator(): the only method you must write. Returns a new Iterator\n        public Iterator<Integer> iterator() {\n            return new Iterator<>() {\n                int now = 1;\n                public boolean hasNext() { return now <= max; }\n                public Integer next() { return now++; }\n            };\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        CountTo three = new CountTo(3);\n        // for-each calls iterator(), hasNext() and next() by itself\n        for (int n : three) System.out.print(n + \" \");\n        System.out.println();\n\n        // forEach(action): comes free with Iterable. Returns nothing\n        three.forEach(n -> System.out.print(n * 10 + \" \"));\n        System.out.println();\n\n        // spliterator(): an iterator that parallel streams can split\n        System.out.println(three.spliterator().tryAdvance(n -> { }));  // true\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class IterableMethods {\n    // hamara apna Iterable: 1 se max tak ginta hai\n    static class CountTo implements Iterable<Integer> {\n        private final int max;\n        CountTo(int max) { this.max = max; }\n\n        // iterator(): sirf yahi method likhna zaroori hai. Naya Iterator return karta hai\n        public Iterator<Integer> iterator() {\n            return new Iterator<>() {\n                int now = 1;\n                public boolean hasNext() { return now <= max; }\n                public Integer next() { return now++; }\n            };\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        CountTo three = new CountTo(3);\n        // for-each khud hi iterator(), hasNext() aur next() call karta hai\n        for (int n : three) System.out.print(n + \" \");\n        System.out.println();\n\n        // forEach(action): Iterable ke saath free milta hai. Kuch return nahi karta\n        three.forEach(n -> System.out.print(n * 10 + \" \"));\n        System.out.println();\n\n        // spliterator(): aisa iterator jise parallel streams tod sakte hain\n        System.out.println(three.spliterator().tryAdvance(n -> { }));  // true\n    }\n}"
+   }
+  },
+  "output": "1 2 3 \n10 20 30 \ntrue"
+ }
+]

@@ -1,0 +1,53 @@
+[
+ {
+  "h": {
+   "en": "Queue: one group gives an exception, one gives null",
+   "hi": "Queue: ek group exception deta hai, ek null"
+  },
+  "body": {
+   "en": "First in, first out.",
+   "hi": "Jo pehle aaya wo pehle jayega."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class QueueMethods2 {\n    public static void main(String[] args) throws Exception {\n        Queue<String> line = new ArrayDeque<>();\n\n        // offer(e): goes to the end. Returns true, or false if there is no room\n        System.out.println(line.offer(\"Asha\"));  // true\n        // add(e): the same, but no room means an exception\n        System.out.println(line.add(\"Ravi\"));    // true\n\n        // peek(): shows the first one, does not remove it\n        System.out.println(line.peek());     // Asha\n        // element(): the same as peek(), but an exception if empty\n        System.out.println(line.element());  // Asha\n        // poll(): takes the first one out and returns it\n        System.out.println(line.poll());     // Asha\n        // remove(): the same as poll(), but an exception if empty\n        System.out.println(line.remove());   // Ravi\n\n        // now it is empty: these two give null\n        System.out.println(line.peek());  // null\n        System.out.println(line.poll());  // null\n        // and these two give an exception\n        try {\n            line.element();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n        try {\n            line.remove();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class QueueMethods2 {\n    public static void main(String[] args) throws Exception {\n        Queue<String> line = new ArrayDeque<>();\n\n        // offer(e): end me lagta hai. true deta hai, jagah na ho to false\n        System.out.println(line.offer(\"Asha\"));  // true\n        // add(e): same kaam, par jagah na ho to exception\n        System.out.println(line.add(\"Ravi\"));    // true\n\n        // peek(): sabse aage wala dikhata hai, hatata nahi\n        System.out.println(line.peek());     // Asha\n        // element(): peek() jaisa, par khali ho to exception\n        System.out.println(line.element());  // Asha\n        // poll(): sabse aage wala nikaal kar return karta hai\n        System.out.println(line.poll());     // Asha\n        // remove(): poll() jaisa, par khali ho to exception\n        System.out.println(line.remove());   // Ravi\n\n        // ab khali hai: ye dono null dete hain\n        System.out.println(line.peek());  // null\n        System.out.println(line.poll());  // null\n        // aur ye dono exception dete hain\n        try {\n            line.element();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n        try {\n            line.remove();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "true\ntrue\nAsha\nAsha\nAsha\nRavi\nnull\nnull\nNoSuchElementException\nNoSuchElementException"
+ },
+ {
+  "h": {
+   "en": "Deque and ArrayDeque: both ends, and a stack",
+   "hi": "Deque aur ArrayDeque: dono ends, aur stack"
+  },
+  "body": {
+   "en": "A `Deque` can work as a queue and as a stack.",
+   "hi": "`Deque` queue bhi ban sakta hai aur stack bhi."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class DequeMethods {\n    public static void main(String[] args) throws Exception {\n        Deque<Integer> d = new ArrayDeque<>();\n        // offerFirst(e) and offerLast(e): put in at one end. Return true\n        System.out.println(d.offerFirst(2));  // true\n        System.out.println(d.offerLast(3));   // true\n        // addFirst(e) and addLast(e): the same, but return nothing\n        d.addFirst(1);\n        System.out.println(d);                // [1, 2, 3]\n\n        // peekFirst() and peekLast(): only look, null if empty\n        System.out.println(d.peekFirst() + \" \" + d.peekLast());  // 1 3\n        // pollFirst() and pollLast(): take out and return, null if empty\n        System.out.println(d.pollFirst() + \" \" + d.pollLast());  // 1 3\n        System.out.println(d);                                   // [2]\n\n        // as a stack. push(e): on top (the front). Returns nothing\n        d.push(8);\n        d.push(9);\n        System.out.println(d);                              // [9, 8, 2]\n        // pop(): takes the top one out and returns it\n        System.out.println(d.pop());                        // 9\n        // descendingIterator(): walks from the end to the front\n        System.out.println(d.descendingIterator().next());  // 2\n        // ArrayDeque does not take null\n        try {\n            d.offer(null);\n        } catch (NullPointerException ex) {\n            System.out.println(\"NullPointerException\");\n        }\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class DequeMethods {\n    public static void main(String[] args) throws Exception {\n        Deque<Integer> d = new ArrayDeque<>();\n        // offerFirst(e) aur offerLast(e): ek end pe daalte hain. true dete hain\n        System.out.println(d.offerFirst(2));  // true\n        System.out.println(d.offerLast(3));   // true\n        // addFirst(e) aur addLast(e): same kaam, par kuch return nahi karte\n        d.addFirst(1);\n        System.out.println(d);                // [1, 2, 3]\n\n        // peekFirst() aur peekLast(): sirf dekhte hain, khali ho to null\n        System.out.println(d.peekFirst() + \" \" + d.peekLast());  // 1 3\n        // pollFirst() aur pollLast(): nikaal kar return, khali ho to null\n        System.out.println(d.pollFirst() + \" \" + d.pollLast());  // 1 3\n        System.out.println(d);                                   // [2]\n\n        // stack ki tarah. push(e): upar (aage) rakhta hai. Kuch return nahi karta\n        d.push(8);\n        d.push(9);\n        System.out.println(d);                              // [9, 8, 2]\n        // pop(): upar wala nikaal kar return karta hai\n        System.out.println(d.pop());                        // 9\n        // descendingIterator(): end se aage ki taraf chalta hai\n        System.out.println(d.descendingIterator().next());  // 2\n        // ArrayDeque null nahi leta\n        try {\n            d.offer(null);\n        } catch (NullPointerException ex) {\n            System.out.println(\"NullPointerException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "true\ntrue\n[1, 2, 3]\n1 3\n1 3\n[2]\n[9, 8, 2]\n9\n2\nNullPointerException"
+ },
+ {
+  "h": {
+   "en": "PriorityQueue: the smallest comes first",
+   "hi": "PriorityQueue: sabse chhota pehle"
+  },
+  "body": {
+   "en": "`peek` and `poll` always give the element with the highest priority.",
+   "hi": "`peek` aur `poll` hamesha sabse zyada priority wala element dete hain."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class PriorityQueueMethods {\n    public static void main(String[] args) throws Exception {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        // offer(e): puts it in at its place in the heap. Returns true\n        System.out.println(pq.offer(30));  // true\n        System.out.println(pq.offer(10));  // true\n        System.out.println(pq.offer(20));  // true\n\n        // peek(): the smallest one, stays in\n        System.out.println(pq.peek());        // 10\n        // poll(): takes the smallest out and returns it\n        System.out.println(pq.poll());        // 10\n        System.out.println(pq.poll());        // 20\n        // contains(o) and remove(o): true or false, both are slow, O(n)\n        System.out.println(pq.contains(99));  // false\n        System.out.println(pq.remove(30));    // true\n        // empty: null\n        System.out.println(pq.poll());        // null\n\n        // with a Comparator: the longest word first\n        PriorityQueue<String> words = new PriorityQueue<>((a, b) -> b.length() - a.length());\n        System.out.println(words.addAll(List.of(\"tea\", \"banana\", \"kiwi\")));  // true\n        System.out.println(words.poll());                                    // banana\n        // comparator(): the rule in use, null means natural order\n        System.out.println(pq.comparator());                                 // null\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class PriorityQueueMethods {\n    public static void main(String[] args) throws Exception {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        // offer(e): heap me uski jagah pe daalta hai. true deta hai\n        System.out.println(pq.offer(30));  // true\n        System.out.println(pq.offer(10));  // true\n        System.out.println(pq.offer(20));  // true\n\n        // peek(): sabse chhota, andar hi rehta hai\n        System.out.println(pq.peek());        // 10\n        // poll(): sabse chhota nikaal kar return karta hai\n        System.out.println(pq.poll());        // 10\n        System.out.println(pq.poll());        // 20\n        // contains(o) aur remove(o): true ya false, dono slow hain, O(n)\n        System.out.println(pq.contains(99));  // false\n        System.out.println(pq.remove(30));    // true\n        // khali: null\n        System.out.println(pq.poll());        // null\n\n        // Comparator ke saath: sabse lamba word pehle\n        PriorityQueue<String> words = new PriorityQueue<>((a, b) -> b.length() - a.length());\n        System.out.println(words.addAll(List.of(\"tea\", \"banana\", \"kiwi\")));  // true\n        System.out.println(words.poll());                                    // banana\n        // comparator(): kaunsa rule chal raha hai, null matlab natural order\n        System.out.println(pq.comparator());                                 // null\n    }\n}"
+   }
+  },
+  "output": "true\ntrue\ntrue\n10\n10\n20\nfalse\ntrue\nnull\ntrue\nbanana\nnull"
+ }
+]

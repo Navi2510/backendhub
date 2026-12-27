@@ -1,0 +1,53 @@
+[
+ {
+  "h": {
+   "en": "HashSet: what add() and remove() return",
+   "hi": "HashSet: add() aur remove() kya return karte hain"
+  },
+  "body": {
+   "en": "A `Set` has the same methods as `Collection`, but it keeps each value only once.",
+   "hi": "`Set` ke methods `Collection` wale hi hain, par har value sirf ek baar rakhta hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class HashSetMethods {\n    public static void main(String[] args) throws Exception {\n        Set<Integer> rolls = new HashSet<>();\n\n        // add(e): a new value, so true\n        System.out.println(rolls.add(7));  // true\n        // the same value again: not added, false\n        System.out.println(rolls.add(7));  // false\n        System.out.println(rolls.size());  // 1\n\n        // null is allowed, once\n        System.out.println(rolls.add(null));       // true\n        System.out.println(rolls.contains(null));  // true\n\n        // remove(o): true if it was there, else false\n        System.out.println(rolls.remove(7));   // true\n        System.out.println(rolls.remove(99));  // false\n\n        // union, common part and difference of two sets\n        Set<Integer> a = new HashSet<>(Set.of(1, 2, 3));\n        Set<Integer> b = Set.of(3, 4);\n        Set<Integer> union = new HashSet<>(a);\n        union.addAll(b);\n        System.out.println(\"union \" + union);    // union [1, 2, 3, 4]\n        Set<Integer> common = new HashSet<>(a);\n        common.retainAll(b);\n        System.out.println(\"common \" + common);  // common [3]\n        a.removeAll(b);\n        System.out.println(\"only in a \" + a);    // only in a [1, 2]\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class HashSetMethods {\n    public static void main(String[] args) throws Exception {\n        Set<Integer> rolls = new HashSet<>();\n\n        // add(e): value nayi hai, isliye true\n        System.out.println(rolls.add(7));  // true\n        // wahi value dobara: nahi judi, false\n        System.out.println(rolls.add(7));  // false\n        System.out.println(rolls.size());  // 1\n\n        // null chalta hai, ek baar\n        System.out.println(rolls.add(null));       // true\n        System.out.println(rolls.contains(null));  // true\n\n        // remove(o): tha to true, warna false\n        System.out.println(rolls.remove(7));   // true\n        System.out.println(rolls.remove(99));  // false\n\n        // do sets ka union, common part aur difference\n        Set<Integer> a = new HashSet<>(Set.of(1, 2, 3));\n        Set<Integer> b = Set.of(3, 4);\n        Set<Integer> union = new HashSet<>(a);\n        union.addAll(b);\n        System.out.println(\"union \" + union);    // union [1, 2, 3, 4]\n        Set<Integer> common = new HashSet<>(a);\n        common.retainAll(b);\n        System.out.println(\"common \" + common);  // common [3]\n        a.removeAll(b);\n        System.out.println(\"only in a \" + a);    // only in a [1, 2]\n    }\n}"
+   }
+  },
+  "output": "true\nfalse\n1\ntrue\ntrue\ntrue\nfalse\nunion [1, 2, 3, 4]\ncommon [3]\nonly in a [1, 2]"
+ },
+ {
+  "h": {
+   "en": "HashMap: all cases of put(), get() and remove()",
+   "hi": "HashMap: put(), get() aur remove() ke saare cases"
+  },
+  "body": {
+   "en": "`put` does not return true or false. It returns the **old value**, or `null` if there was none.",
+   "hi": "`put` true ya false return nahi karta. Wo **purani value** deta hai, aur purani value na ho to `null`."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class HashMapMethods {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> stock = new HashMap<>();\n\n        // put(key, value), new key: there was no old value, so null\n        System.out.println(stock.put(\"Pen\", 10));  // null\n        // the same key again: value replaced, the OLD value comes back\n        System.out.println(stock.put(\"Pen\", 25));  // 10\n        System.out.println(stock);                 // {Pen=25}\n\n        // get(key): returns the value, or null if the key is not there\n        System.out.println(stock.get(\"Pen\"));              // 25\n        System.out.println(stock.get(\"Cup\"));              // null\n        // getOrDefault(key, x): x instead of null\n        System.out.println(stock.getOrDefault(\"Cup\", 0));  // 0\n\n        // containsKey(key) and containsValue(value): true or false\n        System.out.println(stock.containsKey(\"Pen\"));  // true\n        System.out.println(stock.containsValue(99));   // false\n\n        // a value can be null too: then get() alone does not tell you\n        System.out.println(stock.put(\"Ink\", null));    // null\n        System.out.println(stock.get(\"Ink\"));          // null\n        System.out.println(stock.containsKey(\"Ink\"));  // true\n\n        // remove(key): removes it and returns its value, or null\n        System.out.println(stock.remove(\"Pen\"));                   // 25\n        System.out.println(stock.remove(\"Pen\"));                   // null\n        // size() and isEmpty(): how many pairs, and is it empty\n        System.out.println(stock.size() + \" \" + stock.isEmpty());  // 1 false\n        // clear(): removes all. Returns nothing\n        stock.clear();\n        System.out.println(stock);                                 // {}\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class HashMapMethods {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> stock = new HashMap<>();\n\n        // put(key, value), nayi key: purani value thi hi nahi, isliye null\n        System.out.println(stock.put(\"Pen\", 10));  // null\n        // wahi key dobara: value replace hui, PURANI value wapas aati hai\n        System.out.println(stock.put(\"Pen\", 25));  // 10\n        System.out.println(stock);                 // {Pen=25}\n\n        // get(key): value deta hai, key na ho to null\n        System.out.println(stock.get(\"Pen\"));              // 25\n        System.out.println(stock.get(\"Cup\"));              // null\n        // getOrDefault(key, x): null ki jagah x\n        System.out.println(stock.getOrDefault(\"Cup\", 0));  // 0\n\n        // containsKey(key) aur containsValue(value): true ya false\n        System.out.println(stock.containsKey(\"Pen\"));  // true\n        System.out.println(stock.containsValue(99));   // false\n\n        // value bhi null ho sakti hai: tab sirf get() se pata nahi chalta\n        System.out.println(stock.put(\"Ink\", null));    // null\n        System.out.println(stock.get(\"Ink\"));          // null\n        System.out.println(stock.containsKey(\"Ink\"));  // true\n\n        // remove(key): hatata hai aur uski value deta hai, na ho to null\n        System.out.println(stock.remove(\"Pen\"));                   // 25\n        System.out.println(stock.remove(\"Pen\"));                   // null\n        // size() aur isEmpty(): kitne pairs, aur khali hai ya nahi\n        System.out.println(stock.size() + \" \" + stock.isEmpty());  // 1 false\n        // clear(): sab hata deta hai. Kuch return nahi karta\n        stock.clear();\n        System.out.println(stock);                                 // {}\n    }\n}"
+   }
+  },
+  "output": "null\n10\n{Pen=25}\n25\nnull\n0\ntrue\nfalse\nnull\nnull\ntrue\n25\nnull\n1 false\n{}"
+ },
+ {
+  "h": {
+   "en": "LinkedHashSet and LinkedHashMap: they keep the order",
+   "hi": "LinkedHashSet aur LinkedHashMap: order yaad rakhte hain"
+  },
+  "body": {
+   "en": "The methods are the same as in `HashSet` and `HashMap`. Only the order is new.",
+   "hi": "Methods `HashSet` aur `HashMap` wale hi hain. Sirf order naya hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class LinkedHashDemo {\n    public static void main(String[] args) throws Exception {\n        // LinkedHashSet: order of insertion\n        Set<Integer> set = new LinkedHashSet<>(List.of(90, 5, 40));\n        System.out.println(set.add(1));   // true\n        System.out.println(set);          // [90, 5, 40, 1]\n        // adding 90 again: false, and its place does not change\n        System.out.println(set.add(90));  // false\n        System.out.println(set);          // [90, 5, 40, 1]\n\n        // third argument true: the used key goes to the end\n        Map<String, Integer> map = new LinkedHashMap<>(16, 0.75f, true);\n        map.put(\"a\", 1);\n        map.put(\"b\", 2);\n        map.put(\"c\", 3);\n        System.out.println(map.get(\"a\"));  // 1\n        System.out.println(map);           // {b=2, c=3, a=1}\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class LinkedHashDemo {\n    public static void main(String[] args) throws Exception {\n        // LinkedHashSet: jis order me daala wahi order\n        Set<Integer> set = new LinkedHashSet<>(List.of(90, 5, 40));\n        System.out.println(set.add(1));   // true\n        System.out.println(set);          // [90, 5, 40, 1]\n        // 90 dobara daala: false, aur uski jagah nahi badalti\n        System.out.println(set.add(90));  // false\n        System.out.println(set);          // [90, 5, 40, 1]\n\n        // teesra argument true: jo key use hui wo end me chali jaati hai\n        Map<String, Integer> map = new LinkedHashMap<>(16, 0.75f, true);\n        map.put(\"a\", 1);\n        map.put(\"b\", 2);\n        map.put(\"c\", 3);\n        System.out.println(map.get(\"a\"));  // 1\n        System.out.println(map);           // {b=2, c=3, a=1}\n    }\n}"
+   }
+  },
+  "output": "true\n[90, 5, 40, 1]\nfalse\n[90, 5, 40, 1]\n1\n{b=2, c=3, a=1}"
+ }
+]

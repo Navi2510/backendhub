@@ -1,0 +1,95 @@
+@@ ReentrantLockMethods | ReentrantLock: all methods || ReentrantLock: saare methods
+~ `Lock` is the interface, `ReentrantLock` the class. || `Lock` interface hai, `ReentrantLock` class.
+%import java.util.concurrent.*;
+%import java.util.concurrent.locks.*;
+! ReentrantLock lock = new ReentrantLock();
+-
+# lock(): takes it, waits if needed. Returns nothing || lock(): lock leta hai, zaroorat ho to wait. Kuch return nahi karta
+! lock.lock();
+# isLocked() and isHeldByCurrentThread(): true or false || isLocked() aur isHeldByCurrentThread(): true ya false
+? lock.isLocked() + " " + lock.isHeldByCurrentThread()
+# tryLock(): does not wait. true, because we already own it || tryLock(): wait nahi karta. true, kyunki lock hamare paas hi hai
+? lock.tryLock()
+# getHoldCount(): how many times we have it || getHoldCount(): humne kitni baar liya hai
+? lock.getHoldCount()
+-
+! Thread other = new Thread(() -> {
+!     // another thread: not free, false at once || doosra thread: free nahi, turant false
+!     System.out.println("other: " + lock.tryLock());
+! });
+! other.start();
+! other.join();
+-
+# unlock(): once for every lock(). Returns nothing || unlock(): har lock() ke liye ek baar. Kuch return nahi karta
+! lock.unlock();
+! lock.unlock();
+? lock.isLocked()
+# tryLock(time, unit): waits at most that long, true or false || tryLock(time, unit): zyada se zyada itna wait, true ya false
+? lock.tryLock(1, TimeUnit.SECONDS)
+! lock.unlock();
+# unlock() without the lock: exception || lock liye bina unlock(): exception
+T IllegalMonitorStateException | lock.unlock();
+@@ ReadWriteMethods | ReadWriteLock and StampedLock || ReadWriteLock aur StampedLock
+~ Many may read together, only one may write. || Kai saath padh sakte hain, likh sirf ek sakta hai.
+%import java.util.concurrent.locks.*;
+! ReentrantReadWriteLock rw = new ReentrantReadWriteLock();
+# readLock().lock(): readers share it || readLock().lock(): readers isse share karte hain
+! rw.readLock().lock();
+! rw.readLock().lock();
+? rw.getReadLockCount()
+# writeLock().tryLock(): somebody reads, so false || writeLock().tryLock(): koi padh raha hai, isliye false
+? rw.writeLock().tryLock()
+! rw.readLock().unlock();
+! rw.readLock().unlock();
+# now nobody reads: true || ab koi nahi padh raha: true
+? rw.writeLock().tryLock()
+! rw.writeLock().unlock();
+-
+! StampedLock st = new StampedLock();
+# tryOptimisticRead(): no lock, only a stamp (a long) || tryOptimisticRead(): lock nahi, sirf ek stamp (long)
+! long stamp = st.tryOptimisticRead();
+# validate(stamp): true if nobody has written since || validate(stamp): tab se kisi ne likha nahi to true
+? st.validate(stamp)
+# writeLock(): returns a stamp, you need it for unlockWrite(stamp) || writeLock(): stamp deta hai, unlockWrite(stamp) ke liye chahiye
+! long w = st.writeLock();
+! st.unlockWrite(w);
+# somebody has written: the old stamp is no good any more || kisi ne likh diya: purana stamp ab bekaar
+? st.validate(stamp)
+@@ SemaphoreMethods | Semaphore and Condition || Semaphore aur Condition
+~ A `Semaphore` counts permits. A `Condition` is `wait` and `notify` for a `Lock`. || `Semaphore` permits ginta hai. `Condition` matlab `Lock` ke liye `wait` aur `notify`.
+%import java.util.concurrent.*;
+%import java.util.concurrent.locks.*;
+%decl static boolean open = false;
+! Semaphore parking = new Semaphore(2);
+# acquire(): takes one permit, waits if there is none. Returns nothing || acquire(): ek permit leta hai, na ho to wait. Kuch return nahi karta
+! parking.acquire();
+# availablePermits(): how many are left || availablePermits(): kitne bache hain
+? parking.availablePermits()
+# tryAcquire(): does not wait, true or false || tryAcquire(): wait nahi karta, true ya false
+? parking.tryAcquire()
+? parking.tryAcquire()
+# release(): gives one permit back. Returns nothing || release(): ek permit wapas deta hai. Kuch return nahi karta
+! parking.release();
+? parking.availablePermits()
+-
+! ReentrantLock lock = new ReentrantLock();
+# newCondition(): returns a waiting queue of this lock || newCondition(): is lock ki ek waiting queue deta hai
+! Condition doorOpen = lock.newCondition();
+! Thread guest = new Thread(() -> {
+!     lock.lock();
+!     try {
+!         // await(): gives the lock back and waits || await(): lock chhodta hai aur wait karta hai
+!         while (!open) doorOpen.await();
+!         System.out.println("guest is in");
+!     } catch (InterruptedException e) {
+!     } finally {
+!         lock.unlock();
+!     }
+! });
+! guest.start();
+! lock.lock();
+! open = true;
+# signalAll(): wakes all of this queue. signal() wakes one || signalAll(): is queue ke sabko jagata hai. signal() ek ko
+! doorOpen.signalAll();
+! lock.unlock();
+! guest.join();

@@ -1,0 +1,19 @@
+[
+ {
+  "h": {
+   "en": "Thread: the methods and what they return",
+   "hi": "Thread: methods aur wo kya return karte hain"
+  },
+  "body": {
+   "en": "One sleeping thread, and all questions you can ask it.",
+   "hi": "Ek sota hua thread, aur usse jo bhi pooch sakte ho."
+  },
+  "code": {
+   "java": {
+    "en": "public class ThreadMethods {\n    public static void main(String[] args) throws Exception {\n        Thread t = new Thread(() -> {\n            try {\n                // sleep(ms): this thread rests. Returns nothing\n                Thread.sleep(5000);\n            } catch (InterruptedException e) {\n                System.out.println(\"woken up\");\n            }\n        });\n\n        // isAlive(): true from start() until the end\n        System.out.println(t.isAlive());  // false\n        // setName, setPriority, setDaemon: return nothing, daemon before start()\n        t.setName(\"cook\");\n        t.setPriority(8);\n        t.setDaemon(true);\n        System.out.println(t.getName() + \" \" + t.getPriority() + \" \" + t.isDaemon());\n        // => cook 8 true\n\n        t.start();\n        System.out.println(t.isAlive());  // true\n        // join(ms): waits at most that long, then goes on\n        t.join(100);\n        System.out.println(t.isAlive());  // true\n        // interrupt(): asks it to stop, wakes it from sleep. Returns nothing\n        t.interrupt();\n        t.join();\n        System.out.println(t.isAlive());  // false\n\n        // isInterrupted(): only reads the flag, it stays true\n        Thread.currentThread().interrupt();\n        System.out.println(Thread.currentThread().isInterrupted());  // true\n        // Thread.interrupted(): reads the flag AND clears it\n        System.out.println(Thread.interrupted());                    // true\n        System.out.println(Thread.interrupted());                    // false\n        // yield(): \"others may go first\", only a hint. Returns nothing\n        Thread.yield();\n    }\n}",
+    "hi": "public class ThreadMethods {\n    public static void main(String[] args) throws Exception {\n        Thread t = new Thread(() -> {\n            try {\n                // sleep(ms): ye thread aaram karta hai. Kuch return nahi karta\n                Thread.sleep(5000);\n            } catch (InterruptedException e) {\n                System.out.println(\"woken up\");\n            }\n        });\n\n        // isAlive(): start() se khatam hone tak true\n        System.out.println(t.isAlive());  // false\n        // setName, setPriority, setDaemon: kuch return nahi karte, daemon start() se pehle\n        t.setName(\"cook\");\n        t.setPriority(8);\n        t.setDaemon(true);\n        System.out.println(t.getName() + \" \" + t.getPriority() + \" \" + t.isDaemon());\n        // => cook 8 true\n\n        t.start();\n        System.out.println(t.isAlive());  // true\n        // join(ms): zyada se zyada itna wait, phir aage\n        t.join(100);\n        System.out.println(t.isAlive());  // true\n        // interrupt(): rukne ko kehta hai, neend se jagata hai. Kuch return nahi karta\n        t.interrupt();\n        t.join();\n        System.out.println(t.isAlive());  // false\n\n        // isInterrupted(): flag sirf padhta hai, true hi rehta hai\n        Thread.currentThread().interrupt();\n        System.out.println(Thread.currentThread().isInterrupted());  // true\n        // Thread.interrupted(): flag padhta hai AUR saaf bhi kar deta hai\n        System.out.println(Thread.interrupted());                    // true\n        System.out.println(Thread.interrupted());                    // false\n        // yield(): \"doosre pehle chalein\", sirf ek hint. Kuch return nahi karta\n        Thread.yield();\n    }\n}"
+   }
+  },
+  "output": "false\ncook 8 true\ntrue\ntrue\nwoken up\nfalse\ntrue\ntrue\nfalse"
+ }
+]

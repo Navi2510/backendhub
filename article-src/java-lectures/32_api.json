@@ -1,0 +1,87 @@
+[
+ {
+  "h": {
+   "en": "List and ArrayList: methods with an index",
+   "hi": "List aur ArrayList: index wale methods"
+  },
+  "body": {
+   "en": "These come on top of the methods of `Collection`.",
+   "hi": "Ye `Collection` ke methods ke alawa milte hain."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class ArrayListMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> team = new ArrayList<>(List.of(\"Asha\", \"Ravi\", \"Neha\"));\n\n        // get(index): returns the element at that place\n        System.out.println(team.get(1));           // Ravi\n        // set(index, e): replaces it and returns the OLD element\n        System.out.println(team.set(1, \"Kabir\"));  // Ravi\n        System.out.println(team);                  // [Asha, Kabir, Neha]\n\n        // add(index, e): inserts, the rest moves right. Returns nothing\n        team.add(1, \"Asha\");\n        System.out.println(team);                             // [Asha, Asha, Kabir, Neha]\n        // addAll(index, c): inserts many from that place. Returns true\n        System.out.println(team.addAll(0, List.of(\"Zoya\")));  // true\n\n        // indexOf(o): first place of the element, or -1\n        System.out.println(team.indexOf(\"Asha\"));      // 1\n        // lastIndexOf(o): last place of the element, or -1\n        System.out.println(team.lastIndexOf(\"Asha\"));  // 2\n        System.out.println(team.indexOf(\"Mohan\"));     // -1\n\n        // remove(index): removes by place and returns the removed element\n        System.out.println(team.remove(0));       // Zoya\n        // remove(object): removes by value and returns true or false\n        System.out.println(team.remove(\"Asha\"));  // true\n        System.out.println(team);                 // [Asha, Kabir, Neha]\n\n        // subList(from, to): a view, \"to\" is not included\n        System.out.println(team.subList(0, 2));  // [Asha, Kabir]\n        // sort(null): natural order. Returns nothing\n        team.sort(null);\n        // replaceAll(f): changes every element. Returns nothing\n        team.replaceAll(String::toUpperCase);\n        System.out.println(team);                // [ASHA, KABIR, NEHA]\n\n        // equals(): true if same elements in the same order\n        System.out.println(team.equals(List.of(\"ASHA\", \"KABIR\", \"NEHA\")));  // true\n        // a wrong index: exception\n        try {\n            team.get(9);\n        } catch (IndexOutOfBoundsException ex) {\n            System.out.println(\"IndexOutOfBoundsException\");\n        }\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class ArrayListMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> team = new ArrayList<>(List.of(\"Asha\", \"Ravi\", \"Neha\"));\n\n        // get(index): us jagah ka element return karta hai\n        System.out.println(team.get(1));           // Ravi\n        // set(index, e): replace karta hai aur PURANA element return karta hai\n        System.out.println(team.set(1, \"Kabir\"));  // Ravi\n        System.out.println(team);                  // [Asha, Kabir, Neha]\n\n        // add(index, e): beech me daalta hai, baaki right khisakte hain. Kuch return nahi\n        // karta\n        team.add(1, \"Asha\");\n        System.out.println(team);                             // [Asha, Asha, Kabir, Neha]\n        // addAll(index, c): us jagah se kai elements daalta hai. true return karta hai\n        System.out.println(team.addAll(0, List.of(\"Zoya\")));  // true\n\n        // indexOf(o): element ki first jagah, nahi mila to -1\n        System.out.println(team.indexOf(\"Asha\"));      // 1\n        // lastIndexOf(o): element ki last jagah, nahi mila to -1\n        System.out.println(team.lastIndexOf(\"Asha\"));  // 2\n        System.out.println(team.indexOf(\"Mohan\"));     // -1\n\n        // remove(index): index se hatata hai aur hataya hua element return karta hai\n        System.out.println(team.remove(0));       // Zoya\n        // remove(object): value se hatata hai aur true ya false deta hai\n        System.out.println(team.remove(\"Asha\"));  // true\n        System.out.println(team);                 // [Asha, Kabir, Neha]\n\n        // subList(from, to): list ka view, \"to\" shamil nahi hota\n        System.out.println(team.subList(0, 2));  // [Asha, Kabir]\n        // sort(null): natural order me. Kuch return nahi karta\n        team.sort(null);\n        // replaceAll(f): har element ko badalta hai. Kuch return nahi karta\n        team.replaceAll(String::toUpperCase);\n        System.out.println(team);                // [ASHA, KABIR, NEHA]\n\n        // equals(): same elements same order me hon to true\n        System.out.println(team.equals(List.of(\"ASHA\", \"KABIR\", \"NEHA\")));  // true\n        // galat index: exception\n        try {\n            team.get(9);\n        } catch (IndexOutOfBoundsException ex) {\n            System.out.println(\"IndexOutOfBoundsException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "Ravi\nRavi\n[Asha, Kabir, Neha]\n[Asha, Asha, Kabir, Neha]\ntrue\n1\n2\n-1\nZoya\ntrue\n[Asha, Kabir, Neha]\n[Asha, Kabir]\n[ASHA, KABIR, NEHA]\ntrue\nIndexOutOfBoundsException"
+ },
+ {
+  "h": {
+   "en": "A trap: remove(int) and remove(Object)",
+   "hi": "Ek trap: remove(int) aur remove(Object)"
+  },
+  "body": {
+   "en": "In a `List<Integer>` both look the same, but they do different things.",
+   "hi": "`List<Integer>` me dono same dikhte hain, par kaam alag karte hain."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class RemoveTwoWays {\n    public static void main(String[] args) throws Exception {\n        List<Integer> nums = new ArrayList<>(List.of(5, 1, 7));\n\n        // an int is an index: removes the element at place 1 and returns it\n        System.out.println(nums.remove(1));                   // 1\n        // an Integer is a value: removes the 5 and returns true\n        System.out.println(nums.remove(Integer.valueOf(5)));  // true\n        System.out.println(nums);                             // [7]\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class RemoveTwoWays {\n    public static void main(String[] args) throws Exception {\n        List<Integer> nums = new ArrayList<>(List.of(5, 1, 7));\n\n        // int matlab index: jagah 1 ka element hatata hai aur wahi return karta hai\n        System.out.println(nums.remove(1));                   // 1\n        // Integer matlab value: 5 ko hatata hai aur true deta hai\n        System.out.println(nums.remove(Integer.valueOf(5)));  // true\n        System.out.println(nums);                             // [7]\n    }\n}"
+   }
+  },
+  "output": "1\ntrue\n[7]"
+ },
+ {
+  "h": {
+   "en": "LinkedList: first and last",
+   "hi": "LinkedList: first aur last"
+  },
+  "body": {
+   "en": "`LinkedList` is a `List` and a `Deque` at the same time.",
+   "hi": "`LinkedList` ek saath `List` bhi hai aur `Deque` bhi."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class LinkedListMethods {\n    public static void main(String[] args) throws Exception {\n        LinkedList<Integer> list = new LinkedList<>(List.of(20, 30));\n\n        // addFirst(e) and addLast(e): put in at the front or the end. Return nothing\n        list.addFirst(10);\n        list.addLast(40);\n        System.out.println(list);  // [10, 20, 30, 40]\n\n        // getFirst() and getLast(): only look, return the element\n        System.out.println(list.getFirst() + \" \" + list.getLast());        // 10 40\n        // removeFirst() and removeLast(): take it out and return it\n        System.out.println(list.removeFirst() + \" \" + list.removeLast());  // 10 40\n        System.out.println(list);                                          // [20, 30]\n\n        // peekFirst() / pollFirst(): the same, but null instead of an exception\n        list.clear();\n        System.out.println(list.peekFirst());  // null\n        System.out.println(list.pollFirst());  // null\n        try {\n            list.getFirst();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class LinkedListMethods {\n    public static void main(String[] args) throws Exception {\n        LinkedList<Integer> list = new LinkedList<>(List.of(20, 30));\n\n        // addFirst(e) aur addLast(e): aage ya peeche daalte hain. Kuch return nahi karte\n        list.addFirst(10);\n        list.addLast(40);\n        System.out.println(list);  // [10, 20, 30, 40]\n\n        // getFirst() aur getLast(): sirf dekhte hain, element return karte hain\n        System.out.println(list.getFirst() + \" \" + list.getLast());        // 10 40\n        // removeFirst() aur removeLast(): nikaal kar wahi return karte hain\n        System.out.println(list.removeFirst() + \" \" + list.removeLast());  // 10 40\n        System.out.println(list);                                          // [20, 30]\n\n        // peekFirst() / pollFirst(): same kaam, par exception ki jagah null\n        list.clear();\n        System.out.println(list.peekFirst());  // null\n        System.out.println(list.pollFirst());  // null\n        try {\n            list.getFirst();\n        } catch (NoSuchElementException ex) {\n            System.out.println(\"NoSuchElementException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "[10, 20, 30, 40]\n10 40\n10 40\n[20, 30]\nnull\nnull\nNoSuchElementException"
+ },
+ {
+  "h": {
+   "en": "ListIterator: both ways",
+   "hi": "ListIterator: dono taraf"
+  },
+  "body": {
+   "en": "Only lists have it: `listIterator()`.",
+   "hi": "Sirf lists ke paas hota hai: `listIterator()`."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class ListIteratorMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> days = new ArrayList<>(List.of(\"Mon\", \"Wed\"));\n        ListIterator<String> it = days.listIterator();\n\n        // next(): returns the element and moves right\n        System.out.println(it.next());         // Mon\n        // nextIndex(): index of the element that next() would give\n        System.out.println(it.nextIndex());    // 1\n        // add(e): inserts right here. Returns nothing\n        it.add(\"Tue\");\n        System.out.println(days);              // [Mon, Tue, Wed]\n        // hasPrevious(): is there an element on the left?\n        System.out.println(it.hasPrevious());  // true\n        // previous(): returns the element on the left and moves left\n        System.out.println(it.previous());     // Tue\n        // set(e): replaces the last returned element. Returns nothing\n        it.set(\"TUE\");\n        System.out.println(days);              // [Mon, TUE, Wed]\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class ListIteratorMethods {\n    public static void main(String[] args) throws Exception {\n        List<String> days = new ArrayList<>(List.of(\"Mon\", \"Wed\"));\n        ListIterator<String> it = days.listIterator();\n\n        // next(): element return karta hai aur right badhta hai\n        System.out.println(it.next());         // Mon\n        // nextIndex(): next() jo element dega uska index\n        System.out.println(it.nextIndex());    // 1\n        // add(e): theek yahin daalta hai. Kuch return nahi karta\n        it.add(\"Tue\");\n        System.out.println(days);              // [Mon, Tue, Wed]\n        // hasPrevious(): left me koi element hai?\n        System.out.println(it.hasPrevious());  // true\n        // previous(): left ka element return karta hai aur left badhta hai\n        System.out.println(it.previous());     // Tue\n        // set(e): jo last element mila use replace karta hai. Kuch return nahi karta\n        it.set(\"TUE\");\n        System.out.println(days);              // [Mon, TUE, Wed]\n    }\n}"
+   }
+  },
+  "output": "Mon\n1\n[Mon, Tue, Wed]\ntrue\nTue\n[Mon, TUE, Wed]"
+ },
+ {
+  "h": {
+   "en": "Vector and Stack (old classes)",
+   "hi": "Vector aur Stack (purani classes)"
+  },
+  "body": {
+   "en": "For new code take `ArrayDeque`. You still see these in old code.",
+   "hi": "Naye code me `ArrayDeque` lo. Ye purane code me ab bhi dikhte hain."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.*;\n\npublic class StackMethods {\n    public static void main(String[] args) throws Exception {\n        Stack<String> plates = new Stack<>();\n        // push(e): puts it on top and returns that same element\n        System.out.println(plates.push(\"red\"));      // red\n        plates.push(\"blue\");\n        // peek(): shows the top one, does not remove it\n        System.out.println(plates.peek());           // blue\n        // search(o): distance from the top, starting at 1, or -1\n        System.out.println(plates.search(\"red\"));    // 2\n        System.out.println(plates.search(\"green\"));  // -1\n        // pop(): takes the top one out and returns it\n        System.out.println(plates.pop());            // blue\n        System.out.println(plates.pop());            // red\n        // empty(): true if nothing is left\n        System.out.println(plates.empty());          // true\n        try {\n            plates.pop();\n        } catch (EmptyStackException ex) {\n            System.out.println(\"EmptyStackException\");\n        }\n\n        // Vector: like ArrayList, but every method is synchronized\n        Vector<Integer> v = new Vector<>(List.of(1, 2, 3));\n        // elementAt(i): the old name of get(i)\n        System.out.println(v.elementAt(0));  // 1\n    }\n}",
+    "hi": "import java.util.*;\n\npublic class StackMethods {\n    public static void main(String[] args) throws Exception {\n        Stack<String> plates = new Stack<>();\n        // push(e): upar rakhta hai aur wahi element return karta hai\n        System.out.println(plates.push(\"red\"));      // red\n        plates.push(\"blue\");\n        // peek(): upar wala dikhata hai, hatata nahi\n        System.out.println(plates.peek());           // blue\n        // search(o): upar se kitni door, 1 se ginti, nahi mila to -1\n        System.out.println(plates.search(\"red\"));    // 2\n        System.out.println(plates.search(\"green\"));  // -1\n        // pop(): upar wala nikaal kar return karta hai\n        System.out.println(plates.pop());            // blue\n        System.out.println(plates.pop());            // red\n        // empty(): kuch na bacha ho to true\n        System.out.println(plates.empty());          // true\n        try {\n            plates.pop();\n        } catch (EmptyStackException ex) {\n            System.out.println(\"EmptyStackException\");\n        }\n\n        // Vector: ArrayList jaisa, par har method synchronized\n        Vector<Integer> v = new Vector<>(List.of(1, 2, 3));\n        // elementAt(i): get(i) ka purana naam\n        System.out.println(v.elementAt(0));  // 1\n    }\n}"
+   }
+  },
+  "output": "red\nblue\n2\n-1\nblue\nred\ntrue\nEmptyStackException\n1"
+ }
+]

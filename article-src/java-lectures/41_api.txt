@@ -1,0 +1,42 @@
+@@ OptionalMethods | Optional: every method with a value and without || Optional: har method, value ke saath aur bina value ke bhi
+~ `full` has a value, `empty` has none. Look at both answers. || `full` me value hai, `empty` me nahi. Dono ke jawab dekho.
+%import java.util.*;
+# of(x): x must not be null.  empty(): a box with nothing in it || of(x): x null nahi hona chahiye.  empty(): khali dabba
+! Optional<String> full = Optional.of("Java");
+! Optional<String> empty = Optional.empty();
+# ofNullable(x): takes both, null becomes empty || ofNullable(x): dono leta hai, null ho to khali
+? Optional.ofNullable(null)
+T NullPointerException | Optional.of(null);
+-
+# isPresent() and isEmpty(): true or false || isPresent() aur isEmpty(): true ya false
+? full.isPresent() + " " + empty.isPresent()
+? full.isEmpty() + " " + empty.isEmpty()
+# get(): the value, or an exception if empty || get(): value deta hai, khali ho to exception
+? full.get()
+T NoSuchElementException | empty.get();
+-
+# orElse(x): the value, or x || orElse(x): value, warna x
+? full.orElse("none")
+? empty.orElse("none")
+# orElseGet(supplier): the supplier runs only if it is empty || orElseGet(supplier): supplier sirf khali hone pe chalta hai
+? empty.orElseGet(() -> "made now")
+# orElseThrow(supplier): your own exception if empty || orElseThrow(supplier): khali ho to tumhari apni exception
+T IllegalStateException | empty.orElseThrow(IllegalStateException::new);
+-
+# ifPresent(action): runs only with a value. Returns nothing || ifPresent(action): value ho tabhi chalta hai. Kuch return nahi karta
+! full.ifPresent(v -> System.out.println("found " + v));
+! empty.ifPresent(v -> System.out.println("you never see this"));
+# ifPresentOrElse(action, other): one of the two always runs || ifPresentOrElse(action, other): dono me se ek zaroor chalta hai
+! empty.ifPresentOrElse(v -> System.out.println(v), () -> System.out.println("nothing"));
+-
+# map(f): changes the value, empty stays empty || map(f): value badalta hai, khali khali hi rehta hai
+? full.map(String::length)
+? empty.map(String::length)
+# filter(c): keeps the value only if the condition is true || filter(c): condition true ho tabhi value rakhta hai
+? full.filter(v -> v.startsWith("P"))
+# flatMap(f): when f returns an Optional itself, no box in a box || flatMap(f): jab f khud Optional de, dabbe me dabba nahi banta
+? full.flatMap(v -> Optional.of(v + " 21"))
+# or(supplier): another Optional if this one is empty || or(supplier): ye khali ho to doosra Optional
+? empty.or(() -> Optional.of("backup"))
+# stream(): one element or none || stream(): ek element ya koi nahi
+? full.stream().count() + " " + empty.stream().count()

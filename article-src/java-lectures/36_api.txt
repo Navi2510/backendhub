@@ -1,0 +1,61 @@
+@@ ComparableCases | Comparable: the three answers of compareTo() || Comparable: compareTo() ke teen jawab
+~ Negative: I come first. Zero: equal. Positive: I come later. || Negative: main pehle. Zero: barabar. Positive: main baad me.
+%import java.util.*;
+%decl // a book is sorted by its price || book apni price se sort hogi
+%decl record Book(String title, int price) implements Comparable<Book> {
+%decl     public int compareTo(Book other) {
+%decl         return Integer.compare(price, other.price);   // -1, 0 or 1 || -1, 0 ya 1
+%decl     }
+%decl }
+! Book thin = new Book("Thin", 100);
+! Book thick = new Book("Thick", 500);
+-
+# cheaper than the other: negative || doosri se sasti: negative
+? thin.compareTo(thick)
+# more expensive: positive || mehngi: positive
+? thick.compareTo(thin)
+# the same price: 0 || same price: 0
+? thin.compareTo(new Book("Other", 100))
+-
+# String and Integer are Comparable already || String aur Integer pehle se Comparable hain
+? "apple".compareTo("cat")
+? Integer.valueOf(7).compareTo(7)
+-
+# TreeSet uses compareTo too: 0 means "already there", so false || TreeSet bhi compareTo use karta hai: 0 matlab "pehle se hai", isliye false
+! Set<Book> shelf = new TreeSet<>(List.of(thin, thick));
+? shelf.add(new Book("Other", 100))
+@@ CollectionsMethods | Collections: the helper methods || Collections: helper methods
+~ `Collections` is a class with only static methods. Do not mix it up with the interface `Collection`. || `Collections` ek class hai jisme sirf static methods hain. Ise `Collection` interface se mat milana.
+%import java.util.*;
+! List<Integer> n = new ArrayList<>(List.of(4, 9, 2, 4));
+-
+# max, min and frequency: return the answer, the list stays the same || max, min aur frequency: jawab dete hain, list waisi hi rehti hai
+? Collections.max(n) + " " + Collections.min(n) + " " + Collections.frequency(n, 4)
+# sort(list): changes the list itself. Returns nothing || sort(list): isi list ko badalta hai. Kuch return nahi karta
+! Collections.sort(n);
+? n
+# binarySearch(list, key): index, only for a sorted list || binarySearch(list, key): index deta hai, list sorted honi chahiye
+? Collections.binarySearch(n, 9)
+# not found: a negative number, -(place where it would go) - 1 || nahi mila: negative number, -(jahan aana chahiye tha) - 1
+? Collections.binarySearch(n, 5)
+-
+# reverse, swap, rotate: change the list. Return nothing || reverse, swap, rotate: list badalte hain. Kuch return nahi karte
+! Collections.reverse(n);
+? n
+! Collections.swap(n, 0, 3);
+? n
+! Collections.rotate(n, 1);
+? n
+# addAll(c, elements...): true if the collection changed || addAll(c, elements...): collection badli to true
+? Collections.addAll(n, 7, 8)
+# replaceAll(list, old, new): true if the old value was found || replaceAll(list, old, new): purani value mili to true
+? Collections.replaceAll(n, 4, 0)
+? n
+# disjoint(a, b): true if they have nothing in common || disjoint(a, b): kuch bhi common na ho to true
+? Collections.disjoint(n, List.of(1, 3))
+-
+# nCopies, emptyList: return a new fixed list || nCopies, emptyList: nayi fixed list dete hain
+? Collections.nCopies(3, "Hi") + " " + Collections.emptyList()
+# unmodifiableList(list): a view you can only read || unmodifiableList(list): sirf padhne wala view
+! List<Integer> readOnly = Collections.unmodifiableList(n);
+T UnsupportedOperationException | readOnly.add(1);

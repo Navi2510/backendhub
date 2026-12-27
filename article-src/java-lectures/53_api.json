@@ -1,0 +1,53 @@
+[
+ {
+  "h": {
+   "en": "ReentrantLock: all methods",
+   "hi": "ReentrantLock: saare methods"
+  },
+  "body": {
+   "en": "`Lock` is the interface, `ReentrantLock` the class.",
+   "hi": "`Lock` interface hai, `ReentrantLock` class."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.concurrent.*;\nimport java.util.concurrent.locks.*;\n\npublic class ReentrantLockMethods {\n    public static void main(String[] args) throws Exception {\n        ReentrantLock lock = new ReentrantLock();\n\n        // lock(): takes it, waits if needed. Returns nothing\n        lock.lock();\n        // isLocked() and isHeldByCurrentThread(): true or false\n        System.out.println(lock.isLocked() + \" \" + lock.isHeldByCurrentThread());  // true true\n        // tryLock(): does not wait. true, because we already own it\n        System.out.println(lock.tryLock());                                        // true\n        // getHoldCount(): how many times we have it\n        System.out.println(lock.getHoldCount());                                   // 2\n\n        Thread other = new Thread(() -> {\n            // another thread: not free, false at once\n            System.out.println(\"other: \" + lock.tryLock());\n        });\n        other.start();\n        other.join();\n\n        // unlock(): once for every lock(). Returns nothing\n        lock.unlock();\n        lock.unlock();\n        System.out.println(lock.isLocked());                    // false\n        // tryLock(time, unit): waits at most that long, true or false\n        System.out.println(lock.tryLock(1, TimeUnit.SECONDS));  // true\n        lock.unlock();\n        // unlock() without the lock: exception\n        try {\n            lock.unlock();\n        } catch (IllegalMonitorStateException ex) {\n            System.out.println(\"IllegalMonitorStateException\");\n        }\n    }\n}",
+    "hi": "import java.util.concurrent.*;\nimport java.util.concurrent.locks.*;\n\npublic class ReentrantLockMethods {\n    public static void main(String[] args) throws Exception {\n        ReentrantLock lock = new ReentrantLock();\n\n        // lock(): lock leta hai, zaroorat ho to wait. Kuch return nahi karta\n        lock.lock();\n        // isLocked() aur isHeldByCurrentThread(): true ya false\n        System.out.println(lock.isLocked() + \" \" + lock.isHeldByCurrentThread());  // true true\n        // tryLock(): wait nahi karta. true, kyunki lock hamare paas hi hai\n        System.out.println(lock.tryLock());                                        // true\n        // getHoldCount(): humne kitni baar liya hai\n        System.out.println(lock.getHoldCount());                                   // 2\n\n        Thread other = new Thread(() -> {\n            // doosra thread: free nahi, turant false\n            System.out.println(\"other: \" + lock.tryLock());\n        });\n        other.start();\n        other.join();\n\n        // unlock(): har lock() ke liye ek baar. Kuch return nahi karta\n        lock.unlock();\n        lock.unlock();\n        System.out.println(lock.isLocked());                    // false\n        // tryLock(time, unit): zyada se zyada itna wait, true ya false\n        System.out.println(lock.tryLock(1, TimeUnit.SECONDS));  // true\n        lock.unlock();\n        // lock liye bina unlock(): exception\n        try {\n            lock.unlock();\n        } catch (IllegalMonitorStateException ex) {\n            System.out.println(\"IllegalMonitorStateException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "true true\ntrue\n2\nother: false\nfalse\ntrue\nIllegalMonitorStateException"
+ },
+ {
+  "h": {
+   "en": "ReadWriteLock and StampedLock",
+   "hi": "ReadWriteLock aur StampedLock"
+  },
+  "body": {
+   "en": "Many may read together, only one may write.",
+   "hi": "Kai saath padh sakte hain, likh sirf ek sakta hai."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.concurrent.locks.*;\n\npublic class ReadWriteMethods {\n    public static void main(String[] args) throws Exception {\n        ReentrantReadWriteLock rw = new ReentrantReadWriteLock();\n        // readLock().lock(): readers share it\n        rw.readLock().lock();\n        rw.readLock().lock();\n        System.out.println(rw.getReadLockCount());     // 2\n        // writeLock().tryLock(): somebody reads, so false\n        System.out.println(rw.writeLock().tryLock());  // false\n        rw.readLock().unlock();\n        rw.readLock().unlock();\n        // now nobody reads: true\n        System.out.println(rw.writeLock().tryLock());  // true\n        rw.writeLock().unlock();\n\n        StampedLock st = new StampedLock();\n        // tryOptimisticRead(): no lock, only a stamp (a long)\n        long stamp = st.tryOptimisticRead();\n        // validate(stamp): true if nobody has written since\n        System.out.println(st.validate(stamp));  // true\n        // writeLock(): returns a stamp, you need it for unlockWrite(stamp)\n        long w = st.writeLock();\n        st.unlockWrite(w);\n        // somebody has written: the old stamp is no good any more\n        System.out.println(st.validate(stamp));  // false\n    }\n}",
+    "hi": "import java.util.concurrent.locks.*;\n\npublic class ReadWriteMethods {\n    public static void main(String[] args) throws Exception {\n        ReentrantReadWriteLock rw = new ReentrantReadWriteLock();\n        // readLock().lock(): readers isse share karte hain\n        rw.readLock().lock();\n        rw.readLock().lock();\n        System.out.println(rw.getReadLockCount());     // 2\n        // writeLock().tryLock(): koi padh raha hai, isliye false\n        System.out.println(rw.writeLock().tryLock());  // false\n        rw.readLock().unlock();\n        rw.readLock().unlock();\n        // ab koi nahi padh raha: true\n        System.out.println(rw.writeLock().tryLock());  // true\n        rw.writeLock().unlock();\n\n        StampedLock st = new StampedLock();\n        // tryOptimisticRead(): lock nahi, sirf ek stamp (long)\n        long stamp = st.tryOptimisticRead();\n        // validate(stamp): tab se kisi ne likha nahi to true\n        System.out.println(st.validate(stamp));  // true\n        // writeLock(): stamp deta hai, unlockWrite(stamp) ke liye chahiye\n        long w = st.writeLock();\n        st.unlockWrite(w);\n        // kisi ne likh diya: purana stamp ab bekaar\n        System.out.println(st.validate(stamp));  // false\n    }\n}"
+   }
+  },
+  "output": "2\nfalse\ntrue\ntrue\nfalse"
+ },
+ {
+  "h": {
+   "en": "Semaphore and Condition",
+   "hi": "Semaphore aur Condition"
+  },
+  "body": {
+   "en": "A `Semaphore` counts permits. A `Condition` is `wait` and `notify` for a `Lock`.",
+   "hi": "`Semaphore` permits ginta hai. `Condition` matlab `Lock` ke liye `wait` aur `notify`."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.concurrent.*;\nimport java.util.concurrent.locks.*;\n\npublic class SemaphoreMethods {\n    static boolean open = false;\n\n    public static void main(String[] args) throws Exception {\n        Semaphore parking = new Semaphore(2);\n        // acquire(): takes one permit, waits if there is none. Returns nothing\n        parking.acquire();\n        // availablePermits(): how many are left\n        System.out.println(parking.availablePermits());  // 1\n        // tryAcquire(): does not wait, true or false\n        System.out.println(parking.tryAcquire());        // true\n        System.out.println(parking.tryAcquire());        // false\n        // release(): gives one permit back. Returns nothing\n        parking.release();\n        System.out.println(parking.availablePermits());  // 1\n\n        ReentrantLock lock = new ReentrantLock();\n        // newCondition(): returns a waiting queue of this lock\n        Condition doorOpen = lock.newCondition();\n        Thread guest = new Thread(() -> {\n            lock.lock();\n            try {\n                // await(): gives the lock back and waits\n                while (!open) doorOpen.await();\n                System.out.println(\"guest is in\");\n            } catch (InterruptedException e) {\n            } finally {\n                lock.unlock();\n            }\n        });\n        guest.start();\n        lock.lock();\n        open = true;\n        // signalAll(): wakes all of this queue. signal() wakes one\n        doorOpen.signalAll();\n        lock.unlock();\n        guest.join();\n    }\n}",
+    "hi": "import java.util.concurrent.*;\nimport java.util.concurrent.locks.*;\n\npublic class SemaphoreMethods {\n    static boolean open = false;\n\n    public static void main(String[] args) throws Exception {\n        Semaphore parking = new Semaphore(2);\n        // acquire(): ek permit leta hai, na ho to wait. Kuch return nahi karta\n        parking.acquire();\n        // availablePermits(): kitne bache hain\n        System.out.println(parking.availablePermits());  // 1\n        // tryAcquire(): wait nahi karta, true ya false\n        System.out.println(parking.tryAcquire());        // true\n        System.out.println(parking.tryAcquire());        // false\n        // release(): ek permit wapas deta hai. Kuch return nahi karta\n        parking.release();\n        System.out.println(parking.availablePermits());  // 1\n\n        ReentrantLock lock = new ReentrantLock();\n        // newCondition(): is lock ki ek waiting queue deta hai\n        Condition doorOpen = lock.newCondition();\n        Thread guest = new Thread(() -> {\n            lock.lock();\n            try {\n                // await(): lock chhodta hai aur wait karta hai\n                while (!open) doorOpen.await();\n                System.out.println(\"guest is in\");\n            } catch (InterruptedException e) {\n            } finally {\n                lock.unlock();\n            }\n        });\n        guest.start();\n        lock.lock();\n        open = true;\n        // signalAll(): is queue ke sabko jagata hai. signal() ek ko\n        doorOpen.signalAll();\n        lock.unlock();\n        guest.join();\n    }\n}"
+   }
+  },
+  "output": "1\ntrue\nfalse\n1\nguest is in"
+ }
+]

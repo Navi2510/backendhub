@@ -1,0 +1,38 @@
+@@ ComparatorMethods | Comparator: compare() and the ready-made methods || Comparator: compare() aur ready-made methods
+~ `Comparator` is a functional interface. You write `compare`, the other methods come free. || `Comparator` functional interface hai. `compare` tum likhte ho, baaki methods free milte hain.
+%import java.util.*;
+%decl record Phone(String name, int price, double rating) {
+%decl     public String toString() { return name; }
+%decl }
+! List<Phone> phones = new ArrayList<>(List.of(
+!         new Phone("Nova", 20000, 4.1), new Phone("Zed", 15000, 4.5), new Phone("Ace", 20000, 4.7)));
+-
+# compare(a, b): negative = a first, 0 = equal, positive = b first || compare(a, b): negative = a pehle, 0 = barabar, positive = b pehle
+! Comparator<Phone> byPrice = (a, b) -> Integer.compare(a.price(), b.price());
+? byPrice.compare(phones.get(0), phones.get(1))
+? byPrice.compare(phones.get(0), phones.get(2))
+-
+# comparing(key): returns a ready Comparator for that key || comparing(key): us key ka taiyaar Comparator deta hai
+! phones.sort(Comparator.comparing(Phone::name));
+? phones
+# comparingInt(key): the same for int, without boxing || comparingInt(key): int ke liye wahi, bina boxing ke
+! phones.sort(Comparator.comparingInt(Phone::price));
+? phones
+# reversed(): returns a Comparator with the opposite order || reversed(): ulte order wala Comparator deta hai
+! phones.sort(Comparator.comparingDouble(Phone::rating).reversed());
+? phones
+# thenComparing(next): asked only when the first one says 0 || thenComparing(next): tabhi poochha jaata hai jab pehla 0 bole
+! phones.sort(byPrice.thenComparing(Phone::name));
+? phones
+-
+! List<String> words = new ArrayList<>(Arrays.asList("kiwi", null, "Apple", "fig"));
+# nullsFirst(c): null does not crash, it comes first || nullsFirst(c): null pe crash nahi, null sabse pehle aata hai
+! words.sort(Comparator.nullsFirst(String.CASE_INSENSITIVE_ORDER));
+? words
+! List<Integer> nums = new ArrayList<>(List.of(3, 1, 2));
+# reverseOrder(): the natural order, backwards || reverseOrder(): natural order ka ulta
+! nums.sort(Comparator.reverseOrder());
+? nums
+# naturalOrder(): small to large || naturalOrder(): chhote se bada
+! nums.sort(Comparator.naturalOrder());
+? nums

@@ -1,0 +1,54 @@
+@@ AtomicIntegerMethods | AtomicInteger: which value comes back? || AtomicInteger: kaunsi value wapas aati hai?
+~ Name starts with `get`: the **old** value comes back. Name ends with `Get`: the **new** one. || Naam `get` se shuru ho to **purani** value wapas aati hai. Naam `Get` pe khatam ho to **nayi**.
+%import java.util.concurrent.atomic.*;
+! AtomicInteger n = new AtomicInteger(10);
+-
+# getAndIncrement(): returns 10, then it is 11 (like n++) || getAndIncrement(): 10 deta hai, phir 11 ho jaata hai (n++ jaisa)
+? n.getAndIncrement()
+# incrementAndGet(): first 12, returns 12 (like ++n) || incrementAndGet(): pehle 12, phir 12 deta hai (++n jaisa)
+? n.incrementAndGet()
+# decrementAndGet(): one less, new value || decrementAndGet(): ek kam, nayi value
+? n.decrementAndGet()
+# addAndGet(x): new value.  getAndAdd(x): old value || addAndGet(x): nayi value.  getAndAdd(x): purani value
+? n.addAndGet(9)
+? n.getAndAdd(5)
+# get(): only reads || get(): sirf padhta hai
+? n.get()
+-
+# set(x): stores. Returns nothing.  getAndSet(x): returns the old value || set(x): store karta hai, kuch return nahi.  getAndSet(x): purani value deta hai
+! n.set(3);
+? n.getAndSet(8)
+# compareAndSet(expected, new): true if it was the expected value || compareAndSet(expected, new): value expected wali thi to true
+? n.compareAndSet(8, 100)
+# it is 100 now, not 8: nothing changes, false || ab 100 hai, 8 nahi: kuch nahi badla, false
+? n.compareAndSet(8, 200)
+-
+# updateAndGet(f): new value with your own rule || updateAndGet(f): apne rule se nayi value
+? n.updateAndGet(x -> x / 2)
+# accumulateAndGet(x, f): old value and x go into f || accumulateAndGet(x, f): purani value aur x, dono f me jaate hain
+? n.accumulateAndGet(70, Math::max)
+@@ OtherAtomics | AtomicBoolean, AtomicReference and LongAdder || AtomicBoolean, AtomicReference aur LongAdder
+~ `AtomicLong` has the same methods as `AtomicInteger`. || `AtomicLong` ke methods `AtomicInteger` wale hi hain.
+%import java.util.concurrent.atomic.*;
+! AtomicBoolean started = new AtomicBoolean(false);
+# only the first caller gets true: good for "do it once" || sirf pehle wale ko true milta hai: "ek hi baar karo" ke liye achha
+? started.compareAndSet(false, true)
+? started.compareAndSet(false, true)
+? started.get()
+-
+! AtomicReference<String> owner = new AtomicReference<>("nobody");
+# compareAndSet compares with ==, not with equals() || compareAndSet == se compare karta hai, equals() se nahi
+? owner.compareAndSet("nobody", "Isha")
+? owner.compareAndSet("nobody", "Om")
+# getAndSet(x): stores x and returns the old object || getAndSet(x): x store karta hai aur purana object deta hai
+? owner.getAndSet("Tara")
+? owner.get()
+-
+! LongAdder clicks = new LongAdder();
+# increment() and add(x): return nothing || increment() aur add(x): kuch return nahi karte
+! clicks.increment();
+! clicks.add(9);
+# sum(): the total.  sumThenReset(): the total, then back to 0 || sum(): total.  sumThenReset(): total, phir wapas 0
+? clicks.sum()
+? clicks.sumThenReset()
+? clicks.sum()

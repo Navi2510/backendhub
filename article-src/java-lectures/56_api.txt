@@ -1,0 +1,89 @@
+@@ ExecutorMethods | ExecutorService: execute(), submit(), invokeAll() and shutdown() || ExecutorService: execute(), submit(), invokeAll() aur shutdown()
+~ `Executors` makes the pool, `ExecutorService` is the interface you work with. || `Executors` pool banata hai, `ExecutorService` wo interface hai jisse kaam lete ho.
+%import java.util.*;
+%import java.util.concurrent.*;
+! ExecutorService pool = Executors.newFixedThreadPool(2);
+-
+# execute(runnable): no answer. Returns nothing || execute(runnable): koi jawab nahi. Kuch return nahi karta
+! CountDownLatch done = new CountDownLatch(1);
+! pool.execute(() -> { System.out.println("mail sent"); done.countDown(); });
+! done.await();
+# submit(callable): returns a Future, the result comes later || submit(callable): Future deta hai, result baad me aata hai
+! Future<Integer> f = pool.submit(() -> 6 * 7);
+? f.get()
+# submit(runnable): get() returns null, there is no result || submit(runnable): get() null deta hai, result hai hi nahi
+? pool.submit(() -> { }).get()
+-
+! List<Callable<String>> jobs = List.of(() -> "one", () -> "two");
+# invokeAll(jobs): waits for all, returns a List of Futures || invokeAll(jobs): sabka wait karta hai, Futures ki List deta hai
+! for (Future<String> x : pool.invokeAll(jobs)) System.out.println(x.get());
+# invokeAny(jobs): the result of one that is finished || invokeAny(jobs): jo ek pura ho gaya uska result
+? List.of("one", "two").contains(pool.invokeAny(jobs))
+-
+# shutdown(): no new tasks, the old ones finish. Returns nothing || shutdown(): naye task nahi, purane pure honge. Kuch return nahi karta
+! pool.shutdown();
+? pool.isShutdown()
+# awaitTermination(time, unit): true if all finished in time || awaitTermination(time, unit): time ke andar sab khatam to true
+? pool.awaitTermination(2, TimeUnit.SECONDS)
+? pool.isTerminated()
+# a task after shutdown is rejected || shutdown ke baad task reject hota hai
+T RejectedExecutionException | pool.submit(() -> 1);
+@@ FutureMethods | Future and CountDownLatch || Future aur CountDownLatch
+~ A `Future` is a receipt for a result that is not there yet. || `Future` us result ki receipt hai jo abhi aaya nahi.
+%import java.util.concurrent.*;
+! ExecutorService pool = Executors.newSingleThreadExecutor();
+! CountDownLatch gate = new CountDownLatch(1);
+! Future<String> f = pool.submit(() -> { gate.await(); return "report"; });
+-
+# isDone(): finished? true or false, does not wait || isDone(): khatam hua? true ya false, wait nahi karta
+? f.isDone()
+# get(time, unit): waits at most that long, then an exception || get(time, unit): zyada se zyada itna wait, phir exception
+T TimeoutException | f.get(50, TimeUnit.MILLISECONDS);
+# getCount() and countDown(): at 0 the gate opens || getCount() aur countDown(): 0 pe gate khulta hai
+? gate.getCount()
+! gate.countDown();
+# get(): waits and returns the result || get(): wait karta hai aur result deta hai
+? f.get()
+? f.isDone()
+# cancel(true): too late, it is finished already, so false || cancel(true): der ho gayi, kaam ho chuka, isliye false
+? f.cancel(true)
+-
+! Future<?> slow = pool.submit(() -> { Thread.sleep(5000); return 0; });
+# still running: true || abhi chal raha hai: true
+? slow.cancel(true)
+? slow.isCancelled()
+# an exception inside the task comes out of get() || task ke andar ki exception get() se bahar aati hai
+! Future<Integer> bad = pool.submit(() -> 1 / 0);
+T ExecutionException | bad.get();
+! pool.shutdownNow();
+@@ PoolMethods | ThreadPoolExecutor and ScheduledExecutorService || ThreadPoolExecutor aur ScheduledExecutorService
+~ The first one shows you its numbers, the second one has a clock. || Pehla apne numbers dikhata hai, doosre ke paas ghadi hai.
+%import java.util.concurrent.*;
+! ThreadPoolExecutor pool = new ThreadPoolExecutor(
+!         1, 2, 5, TimeUnit.SECONDS, new ArrayBlockingQueue<>(1));
+! CountDownLatch gate = new CountDownLatch(1);
+! Callable<Boolean> job = () -> gate.await(3, TimeUnit.SECONDS);
+! for (int i = 1; i <= 3; i++) pool.submit(job);
+-
+# getPoolSize(): threads now. Queue full, so a second one was made || getPoolSize(): abhi kitne threads. Queue full thi, isliye doosra bana
+? pool.getPoolSize()
+# getQueue().size(): tasks that wait || getQueue().size(): kitne tasks wait kar rahe hain
+? pool.getQueue().size()
+? pool.getCorePoolSize() + " " + pool.getMaximumPoolSize()
+# a fourth one: both threads busy, queue full || chautha: dono threads busy, queue full
+T RejectedExecutionException | pool.submit(job);
+! gate.countDown();
+! pool.shutdown();
+! pool.awaitTermination(5, TimeUnit.SECONDS);
+# getCompletedTaskCount(): how many are finished || getCompletedTaskCount(): kitne pure hue
+? pool.getCompletedTaskCount()
+-
+! ScheduledExecutorService clock = Executors.newScheduledThreadPool(1);
+# schedule(task, delay, unit): once, later. Returns a ScheduledFuture || schedule(task, delay, unit): ek baar, thodi der baad. ScheduledFuture deta hai
+? clock.schedule(() -> "ding", 100, TimeUnit.MILLISECONDS).get()
+! CountDownLatch two = new CountDownLatch(2);
+# scheduleAtFixedRate(task, start, period, unit): again and again || scheduleAtFixedRate(task, start, period, unit): baar baar
+! ScheduledFuture<?> tick = clock.scheduleAtFixedRate(two::countDown, 0, 50, TimeUnit.MILLISECONDS);
+? two.await(3, TimeUnit.SECONDS)
+? tick.cancel(false)
+! clock.shutdown();

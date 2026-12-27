@@ -1,0 +1,115 @@
+@@ ArrayListMethods | List and ArrayList: methods with an index || List aur ArrayList: index wale methods
+~ These come on top of the methods of `Collection`. || Ye `Collection` ke methods ke alawa milte hain.
+%import java.util.*;
+! List<String> team = new ArrayList<>(List.of("Asha", "Ravi", "Neha"));
+-
+# get(index): returns the element at that place || get(index): us jagah ka element return karta hai
+? team.get(1)
+# set(index, e): replaces it and returns the OLD element || set(index, e): replace karta hai aur PURANA element return karta hai
+? team.set(1, "Kabir")
+? team
+-
+# add(index, e): inserts, the rest moves right. Returns nothing || add(index, e): beech me daalta hai, baaki right khisakte hain. Kuch return nahi karta
+! team.add(1, "Asha");
+? team
+# addAll(index, c): inserts many from that place. Returns true || addAll(index, c): us jagah se kai elements daalta hai. true return karta hai
+? team.addAll(0, List.of("Zoya"))
+-
+# indexOf(o): first place of the element, or -1 || indexOf(o): element ki first jagah, nahi mila to -1
+? team.indexOf("Asha")
+# lastIndexOf(o): last place of the element, or -1 || lastIndexOf(o): element ki last jagah, nahi mila to -1
+? team.lastIndexOf("Asha")
+? team.indexOf("Mohan")
+-
+# remove(index): removes by place and returns the removed element || remove(index): index se hatata hai aur hataya hua element return karta hai
+? team.remove(0)
+# remove(object): removes by value and returns true or false || remove(object): value se hatata hai aur true ya false deta hai
+? team.remove("Asha")
+? team
+-
+# subList(from, to): a view, "to" is not included || subList(from, to): list ka view, "to" shamil nahi hota
+? team.subList(0, 2)
+# sort(null): natural order. Returns nothing || sort(null): natural order me. Kuch return nahi karta
+! team.sort(null);
+# replaceAll(f): changes every element. Returns nothing || replaceAll(f): har element ko badalta hai. Kuch return nahi karta
+! team.replaceAll(String::toUpperCase);
+? team
+-
+# equals(): true if same elements in the same order || equals(): same elements same order me hon to true
+? team.equals(List.of("ASHA", "KABIR", "NEHA"))
+# a wrong index: exception || galat index: exception
+T IndexOutOfBoundsException | team.get(9);
+@@ RemoveTwoWays | A trap: remove(int) and remove(Object) || Ek trap: remove(int) aur remove(Object)
+~ In a `List<Integer>` both look the same, but they do different things. || `List<Integer>` me dono same dikhte hain, par kaam alag karte hain.
+%import java.util.*;
+! List<Integer> nums = new ArrayList<>(List.of(5, 1, 7));
+-
+# an int is an index: removes the element at place 1 and returns it || int matlab index: jagah 1 ka element hatata hai aur wahi return karta hai
+? nums.remove(1)
+# an Integer is a value: removes the 5 and returns true || Integer matlab value: 5 ko hatata hai aur true deta hai
+? nums.remove(Integer.valueOf(5))
+? nums
+@@ LinkedListMethods | LinkedList: first and last || LinkedList: first aur last
+~ `LinkedList` is a `List` and a `Deque` at the same time. || `LinkedList` ek saath `List` bhi hai aur `Deque` bhi.
+%import java.util.*;
+! LinkedList<Integer> list = new LinkedList<>(List.of(20, 30));
+-
+# addFirst(e) and addLast(e): put in at the front or the end. Return nothing || addFirst(e) aur addLast(e): aage ya peeche daalte hain. Kuch return nahi karte
+! list.addFirst(10);
+! list.addLast(40);
+? list
+-
+# getFirst() and getLast(): only look, return the element || getFirst() aur getLast(): sirf dekhte hain, element return karte hain
+? list.getFirst() + " " + list.getLast()
+# removeFirst() and removeLast(): take it out and return it || removeFirst() aur removeLast(): nikaal kar wahi return karte hain
+? list.removeFirst() + " " + list.removeLast()
+? list
+-
+# peekFirst() / pollFirst(): the same, but null instead of an exception || peekFirst() / pollFirst(): same kaam, par exception ki jagah null
+! list.clear();
+? list.peekFirst()
+? list.pollFirst()
+T NoSuchElementException | list.getFirst();
+@@ ListIteratorMethods | ListIterator: both ways || ListIterator: dono taraf
+~ Only lists have it: `listIterator()`. || Sirf lists ke paas hota hai: `listIterator()`.
+%import java.util.*;
+! List<String> days = new ArrayList<>(List.of("Mon", "Wed"));
+! ListIterator<String> it = days.listIterator();
+-
+# next(): returns the element and moves right || next(): element return karta hai aur right badhta hai
+? it.next()
+# nextIndex(): index of the element that next() would give || nextIndex(): next() jo element dega uska index
+? it.nextIndex()
+# add(e): inserts right here. Returns nothing || add(e): theek yahin daalta hai. Kuch return nahi karta
+! it.add("Tue");
+? days
+# hasPrevious(): is there an element on the left? || hasPrevious(): left me koi element hai?
+? it.hasPrevious()
+# previous(): returns the element on the left and moves left || previous(): left ka element return karta hai aur left badhta hai
+? it.previous()
+# set(e): replaces the last returned element. Returns nothing || set(e): jo last element mila use replace karta hai. Kuch return nahi karta
+! it.set("TUE");
+? days
+@@ StackMethods | Vector and Stack (old classes) || Vector aur Stack (purani classes)
+~ For new code take `ArrayDeque`. You still see these in old code. || Naye code me `ArrayDeque` lo. Ye purane code me ab bhi dikhte hain.
+%import java.util.*;
+! Stack<String> plates = new Stack<>();
+# push(e): puts it on top and returns that same element || push(e): upar rakhta hai aur wahi element return karta hai
+? plates.push("red")
+! plates.push("blue");
+# peek(): shows the top one, does not remove it || peek(): upar wala dikhata hai, hatata nahi
+? plates.peek()
+# search(o): distance from the top, starting at 1, or -1 || search(o): upar se kitni door, 1 se ginti, nahi mila to -1
+? plates.search("red")
+? plates.search("green")
+# pop(): takes the top one out and returns it || pop(): upar wala nikaal kar return karta hai
+? plates.pop()
+? plates.pop()
+# empty(): true if nothing is left || empty(): kuch na bacha ho to true
+? plates.empty()
+T EmptyStackException | plates.pop();
+-
+# Vector: like ArrayList, but every method is synchronized || Vector: ArrayList jaisa, par har method synchronized
+! Vector<Integer> v = new Vector<>(List.of(1, 2, 3));
+# elementAt(i): the old name of get(i) || elementAt(i): get(i) ka purana naam
+? v.elementAt(0)

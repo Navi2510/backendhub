@@ -1,0 +1,36 @@
+[
+ {
+  "h": {
+   "en": "AtomicInteger: which value comes back?",
+   "hi": "AtomicInteger: kaunsi value wapas aati hai?"
+  },
+  "body": {
+   "en": "Name starts with `get`: the **old** value comes back. Name ends with `Get`: the **new** one.",
+   "hi": "Naam `get` se shuru ho to **purani** value wapas aati hai. Naam `Get` pe khatam ho to **nayi**."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.concurrent.atomic.*;\n\npublic class AtomicIntegerMethods {\n    public static void main(String[] args) throws Exception {\n        AtomicInteger n = new AtomicInteger(10);\n\n        // getAndIncrement(): returns 10, then it is 11 (like n++)\n        System.out.println(n.getAndIncrement());  // 10\n        // incrementAndGet(): first 12, returns 12 (like ++n)\n        System.out.println(n.incrementAndGet());  // 12\n        // decrementAndGet(): one less, new value\n        System.out.println(n.decrementAndGet());  // 11\n        // addAndGet(x): new value. getAndAdd(x): old value\n        System.out.println(n.addAndGet(9));       // 20\n        System.out.println(n.getAndAdd(5));       // 20\n        // get(): only reads\n        System.out.println(n.get());              // 25\n\n        // set(x): stores. Returns nothing. getAndSet(x): returns the old value\n        n.set(3);\n        System.out.println(n.getAndSet(8));           // 3\n        // compareAndSet(expected, new): true if it was the expected value\n        System.out.println(n.compareAndSet(8, 100));  // true\n        // it is 100 now, not 8: nothing changes, false\n        System.out.println(n.compareAndSet(8, 200));  // false\n\n        // updateAndGet(f): new value with your own rule\n        System.out.println(n.updateAndGet(x -> x / 2));         // 50\n        // accumulateAndGet(x, f): old value and x go into f\n        System.out.println(n.accumulateAndGet(70, Math::max));  // 70\n    }\n}",
+    "hi": "import java.util.concurrent.atomic.*;\n\npublic class AtomicIntegerMethods {\n    public static void main(String[] args) throws Exception {\n        AtomicInteger n = new AtomicInteger(10);\n\n        // getAndIncrement(): 10 deta hai, phir 11 ho jaata hai (n++ jaisa)\n        System.out.println(n.getAndIncrement());  // 10\n        // incrementAndGet(): pehle 12, phir 12 deta hai (++n jaisa)\n        System.out.println(n.incrementAndGet());  // 12\n        // decrementAndGet(): ek kam, nayi value\n        System.out.println(n.decrementAndGet());  // 11\n        // addAndGet(x): nayi value. getAndAdd(x): purani value\n        System.out.println(n.addAndGet(9));       // 20\n        System.out.println(n.getAndAdd(5));       // 20\n        // get(): sirf padhta hai\n        System.out.println(n.get());              // 25\n\n        // set(x): store karta hai, kuch return nahi. getAndSet(x): purani value deta hai\n        n.set(3);\n        System.out.println(n.getAndSet(8));           // 3\n        // compareAndSet(expected, new): value expected wali thi to true\n        System.out.println(n.compareAndSet(8, 100));  // true\n        // ab 100 hai, 8 nahi: kuch nahi badla, false\n        System.out.println(n.compareAndSet(8, 200));  // false\n\n        // updateAndGet(f): apne rule se nayi value\n        System.out.println(n.updateAndGet(x -> x / 2));         // 50\n        // accumulateAndGet(x, f): purani value aur x, dono f me jaate hain\n        System.out.println(n.accumulateAndGet(70, Math::max));  // 70\n    }\n}"
+   }
+  },
+  "output": "10\n12\n11\n20\n20\n25\n3\ntrue\nfalse\n50\n70"
+ },
+ {
+  "h": {
+   "en": "AtomicBoolean, AtomicReference and LongAdder",
+   "hi": "AtomicBoolean, AtomicReference aur LongAdder"
+  },
+  "body": {
+   "en": "`AtomicLong` has the same methods as `AtomicInteger`.",
+   "hi": "`AtomicLong` ke methods `AtomicInteger` wale hi hain."
+  },
+  "code": {
+   "java": {
+    "en": "import java.util.concurrent.atomic.*;\n\npublic class OtherAtomics {\n    public static void main(String[] args) throws Exception {\n        AtomicBoolean started = new AtomicBoolean(false);\n        // only the first caller gets true: good for \"do it once\"\n        System.out.println(started.compareAndSet(false, true));  // true\n        System.out.println(started.compareAndSet(false, true));  // false\n        System.out.println(started.get());                       // true\n\n        AtomicReference<String> owner = new AtomicReference<>(\"nobody\");\n        // compareAndSet compares with ==, not with equals()\n        System.out.println(owner.compareAndSet(\"nobody\", \"Isha\"));  // true\n        System.out.println(owner.compareAndSet(\"nobody\", \"Om\"));    // false\n        // getAndSet(x): stores x and returns the old object\n        System.out.println(owner.getAndSet(\"Tara\"));                // Isha\n        System.out.println(owner.get());                            // Tara\n\n        LongAdder clicks = new LongAdder();\n        // increment() and add(x): return nothing\n        clicks.increment();\n        clicks.add(9);\n        // sum(): the total. sumThenReset(): the total, then back to 0\n        System.out.println(clicks.sum());           // 10\n        System.out.println(clicks.sumThenReset());  // 10\n        System.out.println(clicks.sum());           // 0\n    }\n}",
+    "hi": "import java.util.concurrent.atomic.*;\n\npublic class OtherAtomics {\n    public static void main(String[] args) throws Exception {\n        AtomicBoolean started = new AtomicBoolean(false);\n        // sirf pehle wale ko true milta hai: \"ek hi baar karo\" ke liye achha\n        System.out.println(started.compareAndSet(false, true));  // true\n        System.out.println(started.compareAndSet(false, true));  // false\n        System.out.println(started.get());                       // true\n\n        AtomicReference<String> owner = new AtomicReference<>(\"nobody\");\n        // compareAndSet == se compare karta hai, equals() se nahi\n        System.out.println(owner.compareAndSet(\"nobody\", \"Isha\"));  // true\n        System.out.println(owner.compareAndSet(\"nobody\", \"Om\"));    // false\n        // getAndSet(x): x store karta hai aur purana object deta hai\n        System.out.println(owner.getAndSet(\"Tara\"));                // Isha\n        System.out.println(owner.get());                            // Tara\n\n        LongAdder clicks = new LongAdder();\n        // increment() aur add(x): kuch return nahi karte\n        clicks.increment();\n        clicks.add(9);\n        // sum(): total. sumThenReset(): total, phir wapas 0\n        System.out.println(clicks.sum());           // 10\n        System.out.println(clicks.sumThenReset());  // 10\n        System.out.println(clicks.sum());           // 0\n    }\n}"
+   }
+  },
+  "output": "true\nfalse\ntrue\ntrue\nfalse\nIsha\nTara\n10\n10\n0"
+ }
+]

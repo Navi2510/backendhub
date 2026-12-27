@@ -1,0 +1,21 @@
+@@ AtomicArrays | AtomicIntegerArray and AtomicStampedReference || AtomicIntegerArray aur AtomicStampedReference
+~ An array with atomic places, and a reference with a version number. || Array jiski har jagah atomic hai, aur reference jiske saath version number hai.
+%import java.util.concurrent.atomic.*;
+! AtomicIntegerArray a = new AtomicIntegerArray(3);
+# the first argument is always the index || pehla argument hamesha index hota hai
+? a.incrementAndGet(0)
+? a.getAndAdd(1, 5)
+? a.compareAndSet(1, 5, 50)
+? a.compareAndSet(1, 5, 60)
+# length() and get(i) || length() aur get(i)
+? a.length() + " " + a.get(1)
+? a
+-
+! AtomicStampedReference<String> page = new AtomicStampedReference<>("draft", 1);
+# getReference(): the object.  getStamp(): the version || getReference(): object.  getStamp(): version
+? page.getReference() + " v" + page.getStamp()
+# compareAndSet(old, new, old stamp, new stamp): both must fit || compareAndSet(old, new, old stamp, new stamp): dono match hone chahiye
+? page.compareAndSet("draft", "final", 1, 2)
+# the object fits, the version does not: false || object match karta hai, version nahi: false
+? page.compareAndSet("final", "hacked", 1, 3)
+? page.getReference() + " v" + page.getStamp()

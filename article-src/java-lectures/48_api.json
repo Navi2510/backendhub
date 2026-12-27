@@ -1,0 +1,19 @@
+[
+ {
+  "h": {
+   "en": "Runnable and Thread: making, starting and states",
+   "hi": "Runnable aur Thread: banana, start karna aur states"
+  },
+  "body": {
+   "en": "`Runnable` is the work, `Thread` is the worker.",
+   "hi": "`Runnable` kaam hai, `Thread` kaam karne wala."
+  },
+  "code": {
+   "java": {
+    "en": "public class ThreadMaking {\n    public static void main(String[] args) throws Exception {\n        // Runnable has one method: run(). It takes nothing and returns nothing\n        Runnable work = () -> System.out.println(\"working in \" + Thread.currentThread().getName());\n        // new Thread(work, name): made, but not running yet\n        Thread t = new Thread(work, \"T-1\");\n\n        // getName(): the name. getState(): one of six states\n        System.out.println(t.getName());   // T-1\n        System.out.println(t.getState());  // NEW\n        // run(): a normal call, no new thread. Returns nothing\n        t.run();\n        // start(): a new thread that calls run(). Returns nothing\n        t.start();\n        // join(): main waits until t is finished\n        t.join();\n        System.out.println(t.getState());  // TERMINATED\n        // starting a second time is not allowed\n        try {\n            t.start();\n        } catch (IllegalThreadStateException ex) {\n            System.out.println(\"IllegalThreadStateException\");\n        }\n    }\n}",
+    "hi": "public class ThreadMaking {\n    public static void main(String[] args) throws Exception {\n        // Runnable me ek method hai: run(). Kuch leta nahi, kuch deta nahi\n        Runnable work = () -> System.out.println(\"working in \" + Thread.currentThread().getName());\n        // new Thread(work, name): ban gaya, par abhi chala nahi\n        Thread t = new Thread(work, \"T-1\");\n\n        // getName(): naam. getState(): chhe me se ek state\n        System.out.println(t.getName());   // T-1\n        System.out.println(t.getState());  // NEW\n        // run(): normal call, naya thread nahi banta. Kuch return nahi karta\n        t.run();\n        // start(): naya thread jo run() call karta hai. Kuch return nahi karta\n        t.start();\n        // join(): main tab tak wait karta hai jab tak t khatam na ho\n        t.join();\n        System.out.println(t.getState());  // TERMINATED\n        // doosri baar start karna allowed nahi\n        try {\n            t.start();\n        } catch (IllegalThreadStateException ex) {\n            System.out.println(\"IllegalThreadStateException\");\n        }\n    }\n}"
+   }
+  },
+  "output": "T-1\nNEW\nworking in main\nworking in T-1\nTERMINATED\nIllegalThreadStateException"
+ }
+]

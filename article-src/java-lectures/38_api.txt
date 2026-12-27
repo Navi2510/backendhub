@@ -1,0 +1,93 @@
+@@ FunctionMethods | Function, BiFunction, UnaryOperator and BinaryOperator || Function, BiFunction, UnaryOperator aur BinaryOperator
+~ Something goes in, something comes out. || Kuch andar jaata hai, kuch bahar aata hai.
+%import java.util.function.*;
+# apply(t): runs the lambda and returns its result || apply(t): lambda chalata hai aur uska result deta hai
+! Function<String, Integer> length = s -> s.length();
+? length.apply("notebook")
+-
+! Function<Integer, Integer> plusOne = x -> x + 1;
+! Function<Integer, Integer> tenTimes = x -> x * 10;
+# andThen(g): first this one, then g. Returns a new Function || andThen(g): pehle ye, phir g. Naya Function deta hai
+? plusOne.andThen(tenTimes).apply(4)
+# compose(g): first g, then this one || compose(g): pehle g, phir ye
+? plusOne.compose(tenTimes).apply(4)
+# identity(): returns what it gets || identity(): jo mila wahi wapas
+? Function.<String>identity().apply("same")
+-
+# BiFunction: two inputs, one result || BiFunction: do inputs, ek result
+! BiFunction<String, Integer, String> repeat = (s, n) -> s.repeat(n);
+? repeat.apply("ha", 3)
+# UnaryOperator: input and result have the same type || UnaryOperator: input aur result ka type same
+! UnaryOperator<String> shout = s -> s.toUpperCase() + "!";
+? shout.apply("go")
+# BinaryOperator: two of the same type, result too || BinaryOperator: do same type ke, result bhi wahi type
+! BinaryOperator<Integer> bigger = BinaryOperator.maxBy(Integer::compare);
+? bigger.apply(8, 5)
+@@ PredicateMethods | Predicate and BiPredicate: true or false || Predicate aur BiPredicate: true ya false
+~ A question with yes or no. || Aisa sawaal jiska jawab haan ya na hai.
+%import java.util.function.*;
+! Predicate<Integer> even = x -> x % 2 == 0;
+! Predicate<Integer> big = x -> x > 100;
+-
+# test(t): runs the check and returns true or false || test(t): check chalata hai aur true ya false deta hai
+? even.test(8)
+? even.test(7)
+# and(other): both must be true || and(other): dono true hone chahiye
+? even.and(big).test(8)
+# or(other): one is enough || or(other): ek bhi true ho to kaafi hai
+? even.or(big).test(8)
+# negate(): turns the answer around || negate(): jawab ulta kar deta hai
+? even.negate().test(8)
+# not(p): the same as negate(), good with a method reference || not(p): negate() jaisa hi, method reference ke saath achha
+? Predicate.not(String::isEmpty).test("text")
+# isEqual(x): checks with equals(), safe for null || isEqual(x): equals() se check, null pe bhi safe
+? Predicate.isEqual("yes").test(null)
+-
+# BiPredicate: two inputs || BiPredicate: do inputs
+! BiPredicate<String, Integer> longer = (s, n) -> s.length() > n;
+? longer.test("mango", 3)
+@@ ConsumerSupplier | Consumer, BiConsumer and Supplier || Consumer, BiConsumer aur Supplier
+~ A `Consumer` takes and returns nothing. A `Supplier` takes nothing and returns something. || `Consumer` leta hai, deta kuch nahi. `Supplier` leta kuch nahi, par deta hai.
+%import java.util.*;
+%import java.util.function.*;
+! List<String> log = new ArrayList<>();
+# accept(t): does the action. Returns nothing || accept(t): kaam karta hai. Kuch return nahi karta
+! Consumer<String> save = s -> log.add(s);
+! save.accept("start");
+? log
+# andThen(next): both actions, one after the other || andThen(next): dono kaam, ek ke baad ek
+! save.andThen(s -> System.out.println("saved " + s)).accept("stop");
+? log
+-
+# BiConsumer: two inputs, no result || BiConsumer: do inputs, koi result nahi
+! BiConsumer<String, Integer> bill = (item, price) -> System.out.println(item + " Rs " + price);
+! bill.accept("Tea", 15);
+-
+# get(): runs the lambda and returns its value || get(): lambda chalata hai aur uski value deta hai
+! Supplier<List<String>> maker = ArrayList::new;
+? maker.get()
+# every call runs it again: two different objects || har call pe dobara chalta hai: do alag objects
+? maker.get() == maker.get()
+@@ PrimitiveFunctions | The primitive versions || Primitive versions
+~ No boxing. Look at the name of the method, it tells the type. || Boxing nahi hoti. Method ka naam dekho, wahi type batata hai.
+%import java.util.function.*;
+# IntPredicate: test(int) returns a boolean || IntPredicate: test(int) boolean deta hai
+! IntPredicate adult = age -> age >= 18;
+? adult.test(17)
+# IntFunction: int in, any object out || IntFunction: int andar, koi bhi object bahar
+! IntFunction<String> stars = n -> "*".repeat(n);
+? stars.apply(4)
+# ToIntFunction: object in, applyAsInt returns an int || ToIntFunction: object andar, applyAsInt int deta hai
+! ToIntFunction<String> size = String::length;
+? size.applyAsInt("river")
+# IntUnaryOperator and IntBinaryOperator: int in, int out || IntUnaryOperator aur IntBinaryOperator: int andar, int bahar
+! IntUnaryOperator half = x -> x / 2;
+! IntBinaryOperator times = (a, b) -> a * b;
+? half.applyAsInt(9)
+? times.applyAsInt(6, 7)
+# IntToDoubleFunction: int in, double out || IntToDoubleFunction: int andar, double bahar
+! IntToDoubleFunction root = x -> Math.sqrt(x);
+? root.applyAsDouble(49)
+# BooleanSupplier: getAsBoolean() returns true or false || BooleanSupplier: getAsBoolean() true ya false deta hai
+! BooleanSupplier ready = () -> true;
+? ready.getAsBoolean()

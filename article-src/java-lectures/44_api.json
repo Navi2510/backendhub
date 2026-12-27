@@ -1,0 +1,19 @@
+[
+ {
+  "h": {
+   "en": "Throwable: the methods of every exception",
+   "hi": "Throwable: har exception ke methods"
+  },
+  "body": {
+   "en": "`Exception` and `Error` get all of these from `Throwable`.",
+   "hi": "`Exception` aur `Error` ko ye sab `Throwable` se milte hain."
+  },
+  "code": {
+   "java": {
+    "en": "public class ThrowableMethods {\n    public static void main(String[] args) throws Exception {\n        Exception reason = new IllegalArgumentException(\"price is negative\");\n        Exception e = new RuntimeException(\"order failed\", reason);\n\n        // getMessage(): the text from the constructor, or null\n        System.out.println(e.getMessage());                        // order failed\n        System.out.println(new Exception().getMessage());          // null\n        // getCause(): the exception behind it, or null\n        System.out.println(e.getCause().getMessage());             // price is negative\n        System.out.println(reason.getCause());                     // null\n        // toString(): class name and message\n        System.out.println(reason.toString());\n        // => java.lang.IllegalArgumentException: price is negative\n        // getStackTrace(): an array, place 0 is where it was made\n        System.out.println(e.getStackTrace()[0].getMethodName());  // main\n\n        // addSuppressed(x): keeps a second exception. Returns nothing\n        e.addSuppressed(new IllegalStateException(\"close failed\"));\n        // getSuppressed(): an array of them\n        System.out.println(e.getSuppressed().length);           // 1\n        System.out.println(e.getSuppressed()[0].getMessage());  // close failed\n    }\n}",
+    "hi": "public class ThrowableMethods {\n    public static void main(String[] args) throws Exception {\n        Exception reason = new IllegalArgumentException(\"price is negative\");\n        Exception e = new RuntimeException(\"order failed\", reason);\n\n        // getMessage(): constructor wala text, ya null\n        System.out.println(e.getMessage());                        // order failed\n        System.out.println(new Exception().getMessage());          // null\n        // getCause(): iske peeche wali exception, ya null\n        System.out.println(e.getCause().getMessage());             // price is negative\n        System.out.println(reason.getCause());                     // null\n        // toString(): class ka naam aur message\n        System.out.println(reason.toString());\n        // => java.lang.IllegalArgumentException: price is negative\n        // getStackTrace(): array, jagah 0 pe wo method jahan ye bani\n        System.out.println(e.getStackTrace()[0].getMethodName());  // main\n\n        // addSuppressed(x): doosri exception saath rakhta hai. Kuch return nahi karta\n        e.addSuppressed(new IllegalStateException(\"close failed\"));\n        // getSuppressed(): unka array\n        System.out.println(e.getSuppressed().length);           // 1\n        System.out.println(e.getSuppressed()[0].getMessage());  // close failed\n    }\n}"
+   }
+  },
+  "output": "order failed\nnull\nprice is negative\nnull\njava.lang.IllegalArgumentException: price is negative\nmain\n1\nclose failed"
+ }
+]

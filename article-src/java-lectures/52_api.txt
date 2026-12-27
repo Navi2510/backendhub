@@ -1,0 +1,25 @@
+@@ WaitNotifyMethods | wait(), notify() and notifyAll() on one object || wait(), notify() aur notifyAll() ek object pe
+~ They belong to `Object`, so every object has them. || Ye `Object` ke methods hain, isliye har object ke paas hote hain.
+%decl static boolean ready = false;
+! Object lock = new Object();
+! Thread cook = new Thread(() -> {
+!     synchronized (lock) {
+!         ready = true;
+!         System.out.println("food is ready");
+!         // notifyAll(): wakes all who wait on lock. notify() wakes only one || notifyAll(): lock pe wait karne wale sabko jagata hai. notify() sirf ek ko
+!         lock.notifyAll();
+!     }
+! });
+-
+! synchronized (lock) {
+!     cook.start();
+!     // wait(): gives the lock back and sleeps until it is woken || wait(): lock chhod deta hai aur jagaye jaane tak sota hai
+!     while (!ready) lock.wait();
+!     System.out.println("now I eat");
+!     // wait(ms): wakes up by itself after that time. Returns nothing || wait(ms): itne time baad khud jaag jaata hai. Kuch return nahi karta
+!     lock.wait(50);
+! }
+# Thread.holdsLock(o): does this thread have the lock? true or false || Thread.holdsLock(o): kya is thread ke paas lock hai? true ya false
+? Thread.holdsLock(lock)
+# without the lock all three give an exception || lock ke bina teeno exception dete hain
+T IllegalMonitorStateException | lock.notifyAll();

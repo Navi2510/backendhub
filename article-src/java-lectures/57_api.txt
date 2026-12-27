@@ -1,0 +1,93 @@
+@@ CompletableFutureMethods | CompletableFuture: every important method || CompletableFuture: har important method
+~ Every `then...` method returns a new `CompletableFuture`. `join()` waits for the result. || Har `then...` method naya `CompletableFuture` deta hai. `join()` result ka wait karta hai.
+%import java.util.concurrent.*;
+# supplyAsync(supplier): runs in another thread, with a result || supplyAsync(supplier): doosre thread me chalta hai, result ke saath
+! CompletableFuture<Integer> price = CompletableFuture.supplyAsync(() -> 200);
+# runAsync(runnable): without a result, join() returns null || runAsync(runnable): bina result ke, join() null deta hai
+? CompletableFuture.runAsync(() -> { }).join()
+-
+# thenApply(f): changes the result || thenApply(f): result ko badalta hai
+? price.thenApply(p -> p + 50).join()
+# thenAccept(action): uses the result, gives no new one || thenAccept(action): result use karta hai, naya nahi deta
+! price.thenAccept(p -> System.out.println("price " + p)).join();
+# thenRun(action): does not even see the result || thenRun(action): result dekhta bhi nahi
+! price.thenRun(() -> System.out.println("finished")).join();
+# thenCompose(f): f itself returns a CompletableFuture, one after the other || thenCompose(f): f khud CompletableFuture deta hai, ek ke baad ek
+? price.thenCompose(p -> CompletableFuture.supplyAsync(() -> p * 2)).join()
+# thenCombine(other, f): two results become one || thenCombine(other, f): do results se ek banta hai
+? price.thenCombine(CompletableFuture.supplyAsync(() -> 30), Integer::sum).join()
+-
+! CompletableFuture<Integer> broken = CompletableFuture.supplyAsync(() -> 1 / 0);
+# exceptionally(f): a value instead of the error || exceptionally(f): error ki jagah ek value
+? broken.exceptionally(e -> 0).join()
+# handle((r, e) -> ...): always runs, one of the two is null || handle((r, e) -> ...): hamesha chalta hai, dono me se ek null hota hai
+? broken.handle((r, e) -> e == null ? "ok" : "failed").join()
+? price.handle((r, e) -> e == null ? "ok" : "failed").join()
+# isCompletedExceptionally(): true if it ended with an error || isCompletedExceptionally(): error se khatam hua to true
+? broken.isCompletedExceptionally()
+T CompletionException | broken.join();
+-
+# allOf(...): waits for all, returns no values || allOf(...): sabka wait, values nahi deta
+? CompletableFuture.allOf(price).join()
+# anyOf(...): the result of the first one that is finished || anyOf(...): jo sabse pehle khatam ho uska result
+? CompletableFuture.anyOf(price, new CompletableFuture<>()).join()
+# complete(x): finish it by hand. true if it was still open || complete(x): haath se pura karo. Abhi khula tha to true
+! CompletableFuture<String> manual = new CompletableFuture<>();
+? manual.complete("done")
+? manual.complete("again")
+# getNow(x): the result, or x if it is not there yet || getNow(x): result, abhi na ho to x
+? manual.getNow("not yet")
+? new CompletableFuture<String>().getNow("not yet")
+@@ ForkJoinMethods | ForkJoinPool and RecursiveTask || ForkJoinPool aur RecursiveTask
+~ `RecursiveTask` returns a result, `RecursiveAction` does not. || `RecursiveTask` result deta hai, `RecursiveAction` nahi.
+%import java.util.concurrent.*;
+%decl // the largest number of an array, found by splitting || array ka sabse bada number, tod-tod kar
+%decl static class MaxTask extends RecursiveTask<Integer> {
+%decl     final int[] a;
+%decl     final int from, to;
+%decl     MaxTask(int[] a, int from, int to) { this.a = a; this.from = from; this.to = to; }
+%decl 
+%decl     // compute(): the work. Its return value is the result || compute(): asli kaam. Iski return value hi result hai
+%decl     protected Integer compute() {
+%decl         if (to - from == 1) return a[from];
+%decl         int mid = (from + to) / 2;
+%decl         MaxTask left = new MaxTask(a, from, mid);
+%decl         MaxTask right = new MaxTask(a, mid, to);
+%decl         left.fork();                // another thread may take it || koi aur thread le sakta hai
+%decl         int r = right.compute();    // this half I do myself || ye half main khud karta hoon
+%decl         int l = left.join();        // wait for the other half || doosre half ka wait
+%decl         return Math.max(l, r);
+%decl     }
+%decl }
+! int[] a = {14, 3, 88, 41};
+! ForkJoinPool pool = new ForkJoinPool(2);
+# invoke(task): starts, waits and returns the result || invoke(task): start karta hai, wait karta hai aur result deta hai
+? pool.invoke(new MaxTask(a, 0, a.length))
+# submit(task): returns at once, join() gives the result || submit(task): turant wapas aata hai, join() result deta hai
+? pool.submit(new MaxTask(a, 0, 2)).join()
+# getParallelism(): how many threads it aims for || getParallelism(): kitne threads ka target hai
+? pool.getParallelism()
+! pool.shutdown();
+@@ ThreadLocalVirtual | ThreadLocal and virtual threads || ThreadLocal aur virtual threads
+~ A `ThreadLocal` gives every thread its own copy. || `ThreadLocal` har thread ko apni alag copy deta hai.
+%import java.util.concurrent.*;
+# withInitial(supplier): the first value for every thread || withInitial(supplier): har thread ki pehli value
+! ThreadLocal<Integer> count = ThreadLocal.withInitial(() -> 0);
+# get(): the value of this thread.  set(x): returns nothing || get(): is thread ki value.  set(x): kuch return nahi karta
+? count.get()
+! count.set(5);
+? count.get()
+! Thread t = new Thread(() -> System.out.println("other thread: " + count.get()));
+! t.start();
+! t.join();
+# remove(): clears it, the next get() starts again || remove(): saaf karta hai, agla get() phir shuru se
+! count.remove();
+? count.get()
+-
+# startVirtualThread(task): makes and starts it, returns the Thread || startVirtualThread(task): banata aur start karta hai, Thread deta hai
+! Thread v = Thread.startVirtualThread(() -> System.out.println("light thread"));
+! v.join();
+? v.isVirtual() + " " + v.isDaemon()
+# ofVirtual().unstarted(task): made, you start it later || ofVirtual().unstarted(task): ban gaya, start baad me karoge
+! Thread later = Thread.ofVirtual().name("later").unstarted(() -> { });
+? later.getState()

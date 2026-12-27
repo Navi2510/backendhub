@@ -1,0 +1,78 @@
+@@ QueueMethods2 | Queue: one group gives an exception, one gives null || Queue: ek group exception deta hai, ek null
+~ First in, first out. || Jo pehle aaya wo pehle jayega.
+%import java.util.*;
+! Queue<String> line = new ArrayDeque<>();
+-
+# offer(e): goes to the end. Returns true, or false if there is no room || offer(e): end me lagta hai. true deta hai, jagah na ho to false
+? line.offer("Asha")
+# add(e): the same, but no room means an exception || add(e): same kaam, par jagah na ho to exception
+? line.add("Ravi")
+-
+# peek(): shows the first one, does not remove it || peek(): sabse aage wala dikhata hai, hatata nahi
+? line.peek()
+# element(): the same as peek(), but an exception if empty || element(): peek() jaisa, par khali ho to exception
+? line.element()
+# poll(): takes the first one out and returns it || poll(): sabse aage wala nikaal kar return karta hai
+? line.poll()
+# remove(): the same as poll(), but an exception if empty || remove(): poll() jaisa, par khali ho to exception
+? line.remove()
+-
+# now it is empty: these two give null || ab khali hai: ye dono null dete hain
+? line.peek()
+? line.poll()
+# and these two give an exception || aur ye dono exception dete hain
+T NoSuchElementException | line.element();
+T NoSuchElementException | line.remove();
+@@ DequeMethods | Deque and ArrayDeque: both ends, and a stack || Deque aur ArrayDeque: dono ends, aur stack
+~ A `Deque` can work as a queue and as a stack. || `Deque` queue bhi ban sakta hai aur stack bhi.
+%import java.util.*;
+! Deque<Integer> d = new ArrayDeque<>();
+# offerFirst(e) and offerLast(e): put in at one end. Return true || offerFirst(e) aur offerLast(e): ek end pe daalte hain. true dete hain
+? d.offerFirst(2)
+? d.offerLast(3)
+# addFirst(e) and addLast(e): the same, but return nothing || addFirst(e) aur addLast(e): same kaam, par kuch return nahi karte
+! d.addFirst(1);
+? d
+-
+# peekFirst() and peekLast(): only look, null if empty || peekFirst() aur peekLast(): sirf dekhte hain, khali ho to null
+? d.peekFirst() + " " + d.peekLast()
+# pollFirst() and pollLast(): take out and return, null if empty || pollFirst() aur pollLast(): nikaal kar return, khali ho to null
+? d.pollFirst() + " " + d.pollLast()
+? d
+-
+# as a stack. push(e): on top (the front). Returns nothing || stack ki tarah. push(e): upar (aage) rakhta hai. Kuch return nahi karta
+! d.push(8);
+! d.push(9);
+? d
+# pop(): takes the top one out and returns it || pop(): upar wala nikaal kar return karta hai
+? d.pop()
+# descendingIterator(): walks from the end to the front || descendingIterator(): end se aage ki taraf chalta hai
+? d.descendingIterator().next()
+# ArrayDeque does not take null || ArrayDeque null nahi leta
+T NullPointerException | d.offer(null);
+@@ PriorityQueueMethods | PriorityQueue: the smallest comes first || PriorityQueue: sabse chhota pehle
+~ `peek` and `poll` always give the element with the highest priority. || `peek` aur `poll` hamesha sabse zyada priority wala element dete hain.
+%import java.util.*;
+! PriorityQueue<Integer> pq = new PriorityQueue<>();
+# offer(e): puts it in at its place in the heap. Returns true || offer(e): heap me uski jagah pe daalta hai. true deta hai
+? pq.offer(30)
+? pq.offer(10)
+? pq.offer(20)
+-
+# peek(): the smallest one, stays in || peek(): sabse chhota, andar hi rehta hai
+? pq.peek()
+# poll(): takes the smallest out and returns it || poll(): sabse chhota nikaal kar return karta hai
+? pq.poll()
+? pq.poll()
+# contains(o) and remove(o): true or false, both are slow, O(n) || contains(o) aur remove(o): true ya false, dono slow hain, O(n)
+? pq.contains(99)
+? pq.remove(30)
+# empty: null || khali: null
+? pq.poll()
+-
+# with a Comparator: the longest word first || Comparator ke saath: sabse lamba word pehle
+! PriorityQueue<String> words = new PriorityQueue<>((a, b) -> b.length() - a.length());
+? words.addAll(List.of("tea", "banana", "kiwi"))
+? words.poll()
+# comparator(): the rule in use, null means natural order || comparator(): kaunsa rule chal raha hai, null matlab natural order
+? pq.comparator()

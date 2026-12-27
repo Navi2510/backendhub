@@ -1,0 +1,19 @@
+@@ ThreadMaking | Runnable and Thread: making, starting and states || Runnable aur Thread: banana, start karna aur states
+~ `Runnable` is the work, `Thread` is the worker. || `Runnable` kaam hai, `Thread` kaam karne wala.
+# Runnable has one method: run(). It takes nothing and returns nothing || Runnable me ek method hai: run(). Kuch leta nahi, kuch deta nahi
+! Runnable work = () -> System.out.println("working in " + Thread.currentThread().getName());
+# new Thread(work, name): made, but not running yet || new Thread(work, name): ban gaya, par abhi chala nahi
+! Thread t = new Thread(work, "T-1");
+-
+# getName(): the name.  getState(): one of six states || getName(): naam.  getState(): chhe me se ek state
+? t.getName()
+? t.getState()
+# run(): a normal call, no new thread. Returns nothing || run(): normal call, naya thread nahi banta. Kuch return nahi karta
+! t.run();
+# start(): a new thread that calls run(). Returns nothing || start(): naya thread jo run() call karta hai. Kuch return nahi karta
+! t.start();
+# join(): main waits until t is finished || join(): main tab tak wait karta hai jab tak t khatam na ho
+! t.join();
+? t.getState()
+# starting a second time is not allowed || doosri baar start karna allowed nahi
+T IllegalThreadStateException | t.start();

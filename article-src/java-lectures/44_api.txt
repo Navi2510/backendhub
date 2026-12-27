@@ -1,0 +1,21 @@
+@@ ThrowableMethods | Throwable: the methods of every exception || Throwable: har exception ke methods
+~ `Exception` and `Error` get all of these from `Throwable`. || `Exception` aur `Error` ko ye sab `Throwable` se milte hain.
+! Exception reason = new IllegalArgumentException("price is negative");
+! Exception e = new RuntimeException("order failed", reason);
+-
+# getMessage(): the text from the constructor, or null || getMessage(): constructor wala text, ya null
+? e.getMessage()
+? new Exception().getMessage()
+# getCause(): the exception behind it, or null || getCause(): iske peeche wali exception, ya null
+? e.getCause().getMessage()
+? reason.getCause()
+# toString(): class name and message || toString(): class ka naam aur message
+? reason.toString()
+# getStackTrace(): an array, place 0 is where it was made || getStackTrace(): array, jagah 0 pe wo method jahan ye bani
+? e.getStackTrace()[0].getMethodName()
+-
+# addSuppressed(x): keeps a second exception. Returns nothing || addSuppressed(x): doosri exception saath rakhta hai. Kuch return nahi karta
+! e.addSuppressed(new IllegalStateException("close failed"));
+# getSuppressed(): an array of them || getSuppressed(): unka array
+? e.getSuppressed().length
+? e.getSuppressed()[0].getMessage()

@@ -400,7 +400,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=2"></script>
-<script src="data/java.js?v=76"></script>
+<script src="data/java.js?v=77"></script>
 <script src="data/springboot.js?v=60"></script>
 <script src="data/modules.js?v=9"></script>
 <script>
@@ -886,12 +886,12 @@ function topicHtml(A){
   const li=t=>md(T(A.quick).slice(...t).map(x=>'- '+x).join('\n'));
   if(P){let k=0;const rng=P.map(p=>[k,k+=p.quick]);
     h+=`<nav class="ptoc" id="top" aria-label="${L('On this page','Is page pe')}"><h2>${L('On this page','Is page pe')}</h2><ol>`+P.map((p,i)=>`<li><a class="pt" href="#" data-jump="part${i}">${esc(p.title)}</a><div>${A.sections.map(sl).slice(p.at,P[i+1]?P[i+1].at:undefined).join('')}</div></li>`).join('')+`</ol><div class="end">${end}</div></nav>`;
-    h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${P.map((p,i)=>`<h3>${esc(p.title)}</h3>${li(rng[i])}`).join('')}</div>`}
+    h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${P.map((p,i)=>p.quick?`<h3>${esc(p.title)}</h3>${li(rng[i])}`:'').join('')}</div>`}
   else{h+=`<div class="toc">`+A.sections.map(sl).join('')+end+'</div>';
     if(A.quick)h+=`<div class="quick"><h2>⏱️ ${L('2-minute revision','2-minute revision')}</h2>${li([0])}</div>`}
   A.sections.forEach((x,i)=>{const pi=P?P.findIndex(p=>p.at===i):-1;if(pi>=0)h+=`<div class="part"><h2 id="part${pi}">${pi+1}. ${esc(P[pi].title)}</h2><a href="#" data-jump="top">↑ ${L('All topics','Saare topics')}</a></div>`;
     h+=`<h2 id="sec${i}">${esc(T(x.h))}${x.at?` <a class="at" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${L('Watch this part, from','Ye part video me dekho,')} ${x.at}">▶ ${x.at}</a>`:''}</h2>${x.fig?`<div class="fig">${x.fig}</div>`:''}${md(x.body)}`;
-    if(x.code){h+=`<div class="codetabs">`+['java','cpp'].filter(l=>x.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';const cl=x.code[codeLang]?codeLang:'java';h+=pre(x.code[cl],cl)}
+    if(x.code){h+=`<div class="codetabs">`+['java','cpp'].filter(l=>x.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';const cl=x.code[codeLang]?codeLang:'java';let src=T(x.code[cl]);if(typeof x.code[cl]!=='string'&&innerWidth<600)src=src.replace(/^ +(?=\S)/gm,m=>' '.repeat(m.length>>1)).replace(/ {3,}\/\//g,'  //');/* method examples: less indent on a phone */h+=pre(src,cl)}
     if(x.output)h+=`<div class="box ex"><b>Output</b><div class="io">${esc(x.output)}</div></div>`;
     if(x.dry)h+=`<h3>🔍 ${L('Dry Run','Dry Run')}</h3>`+dryHtml(x.dry)});
   if(A.ask)h+=`<h2 id="ask">${L('Check yourself','Khud ko check karo')}</h2>${md(A.ask)}`;

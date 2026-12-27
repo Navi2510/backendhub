@@ -1,0 +1,141 @@
+@@ TreeSetMethods | TreeSet: SortedSet and NavigableSet methods || TreeSet: SortedSet aur NavigableSet ke methods
+~ The elements are always sorted. || Elements hamesha sorted rehte hain.
+%import java.util.*;
+! TreeSet<Integer> marks = new TreeSet<>(List.of(70, 40, 90, 55));
+? marks
+# add(e): true if new, false if already there || add(e): naya ho to true, pehle se ho to false
+? marks.add(40)
+-
+# first() and last(): smallest and largest || first() aur last(): sabse chhota aur sabse bada
+? marks.first() + " " + marks.last()
+# lower(x): largest that is < x || lower(x): x se chhota, unme sabse bada
+? marks.lower(55)
+# floor(x): largest that is <= x || floor(x): x ke barabar ya chhota, unme sabse bada
+? marks.floor(55)
+# ceiling(x): smallest that is >= x || ceiling(x): x ke barabar ya bada, unme sabse chhota
+? marks.ceiling(56)
+# higher(x): smallest that is > x, or null if there is none || higher(x): x se bada, unme sabse chhota, na ho to null
+? marks.higher(90)
+-
+# headSet(x): all < x. The x itself is not included || headSet(x): x se chhote saare. x khud shamil nahi
+? marks.headSet(70)
+# headSet(x, true): now x is included || headSet(x, true): ab x bhi shamil
+? marks.headSet(70, true)
+# tailSet(x): all >= x || tailSet(x): x ke barabar ya bade saare
+? marks.tailSet(70)
+# subSet(a, b): from a up to b, b not included || subSet(a, b): a se b tak, b shamil nahi
+? marks.subSet(40, 70)
+# descendingSet(): the same set, seen backwards || descendingSet(): wahi set, ulta order me
+? marks.descendingSet()
+-
+# pollFirst() and pollLast(): take out and return, or null if empty || pollFirst() aur pollLast(): nikaal kar return, khali ho to null
+? marks.pollFirst() + " " + marks.pollLast()
+? marks
+# null cannot be compared || null compare nahi ho sakta
+T NullPointerException | marks.add(null);
+@@ MapSmartMethods | Map: putIfAbsent(), replace(), compute() and merge() || Map: putIfAbsent(), replace(), compute() aur merge()
+~ They save you an `if` with `containsKey`. || Inse `containsKey` wala `if` bach jaata hai.
+%import java.util.*;
+! Map<String, Integer> votes = new TreeMap<>(Map.of("A", 3, "B", 5));
+-
+# putIfAbsent, key is there: nothing changes, the present value comes back || putIfAbsent, key hai: kuch nahi badla, maujooda value milti hai
+? votes.putIfAbsent("A", 100)
+# key is new: stored, null comes back || key nayi hai: store hui, null milta hai
+? votes.putIfAbsent("C", 1)
+-
+# replace(key, value): only if the key is there. Returns the old value or null || replace(key, value): key ho tabhi. Purani value ya null deta hai
+? votes.replace("C", 2)
+? votes.replace("Z", 9)
+# replace(key, old, new): only if the old value fits. true or false || replace(key, old, new): purani value match kare tabhi. true ya false
+? votes.replace("C", 50, 3)
+# remove(key, value): only if both fit. true or false || remove(key, value): dono match karein tabhi. true ya false
+? votes.remove("C", 2)
+-
+# computeIfAbsent: key is missing, so the value is made, stored and returned || computeIfAbsent: key nahi hai, to value banti hai, store hoti hai aur return hoti hai
+? votes.computeIfAbsent("D", k -> 10)
+# computeIfPresent: key is there, new value stored and returned || computeIfPresent: key hai, nayi value store hoti hai aur return hoti hai
+? votes.computeIfPresent("A", (k, v) -> v + 1)
+# a result of null removes the key || result null aaya to key hi hat jaati hai
+? votes.computeIfPresent("D", (k, v) -> null)
+# compute: works in both cases, v is null if the key is missing || compute: dono cases me chalta hai, key na ho to v null hota hai
+? votes.compute("E", (k, v) -> v == null ? 1 : v + 1)
+# merge: missing key stores 1, else old and 1 are added. Returns the new value || merge: key na ho to 1 store, warna purani + 1. Nayi value deta hai
+? votes.merge("E", 1, Integer::sum)
+? votes.merge("F", 1, Integer::sum)
+? votes
+@@ MapWalk | Map: keySet(), values(), entrySet() and Entry || Map: keySet(), values(), entrySet() aur Entry
+~ Three views on one map. A change in the view changes the map too. || Ek hi map ke teen views. View me badlaav karo to map bhi badalta hai.
+%import java.util.*;
+! Map<Integer, String> seats = new TreeMap<>(Map.of(1, "Isha", 2, "Om", 3, "Tara"));
+-
+# keySet(): a Set of the keys || keySet(): keys ka Set
+? seats.keySet()
+# values(): a Collection of the values || values(): values ka Collection
+? seats.values()
+# entrySet(): a Set of Entry objects, each has a key and a value || entrySet(): Entry objects ka Set, har ek me key aur value
+! for (Map.Entry<Integer, String> e : seats.entrySet()) {
+!     // getKey() and getValue() read, setValue() changes the map || getKey() aur getValue() padhte hain, setValue() map badal deta hai
+!     if (e.getKey() == 2) e.setValue("Omkar");
+! }
+# forEach((k, v) -> ...): the short way || forEach((k, v) -> ...): chhota tareeka
+! seats.forEach((k, v) -> System.out.println(k + " = " + v));
+-
+# removing from the view removes from the map || view se hataya to map se bhi hat gaya
+? seats.keySet().remove(1)
+? seats
+# replaceAll: a new value for every key. Returns nothing || replaceAll: har key ki nayi value. Kuch return nahi karta
+! seats.replaceAll((k, v) -> v + k);
+? seats
+@@ TreeMapMethods | TreeMap: SortedMap and NavigableMap methods || TreeMap: SortedMap aur NavigableMap ke methods
+~ Sorted by key. The methods look like the ones of `TreeSet`. || Key ke hisaab se sorted. Methods `TreeSet` jaise hi hain.
+%import java.util.*;
+! TreeMap<Integer, String> bus = new TreeMap<>(Map.of(9, "Pune", 12, "Goa", 18, "Surat"));
+-
+# firstKey() and lastKey(): smallest and largest key || firstKey() aur lastKey(): sabse chhoti aur sabse badi key
+? bus.firstKey() + " " + bus.lastKey()
+# firstEntry(): key and value together || firstEntry(): key aur value saath me
+? bus.firstEntry()
+# floorKey(k): largest key <= k. Which bus left before 14? || floorKey(k): k ke barabar ya chhoti, sabse badi key. 14 se pehle kaunsi bus gayi?
+? bus.floorKey(14)
+# ceilingEntry(k): smallest key >= k, with its value. The next bus || ceilingEntry(k): k ke barabar ya badi, sabse chhoti key, value ke saath. Agli bus
+? bus.ceilingEntry(14)
+# higherKey(k): nothing is larger, so null || higherKey(k): isse badi koi nahi, isliye null
+? bus.higherKey(18)
+-
+# headMap(k): keys < k,  tailMap(k): keys >= k || headMap(k): k se chhoti keys,  tailMap(k): k ke barabar ya badi
+? bus.headMap(12)
+? bus.tailMap(12)
+# descendingMap(): the same map backwards || descendingMap(): wahi map ulta
+? bus.descendingMap()
+# pollFirstEntry(): takes the first pair out and returns it || pollFirstEntry(): pehla pair nikaal kar return karta hai
+? bus.pollFirstEntry()
+? bus
+@@ SpecialMaps | EnumMap, ConcurrentHashMap, WeakHashMap and Properties || EnumMap, ConcurrentHashMap, WeakHashMap aur Properties
+~ All except `Properties` text methods work like a normal `Map`. || `Properties` ke text methods ke alawa sab normal `Map` jaise chalte hain.
+%import java.util.*;
+%import java.util.concurrent.*;
+%decl enum Size { SMALL, MEDIUM, LARGE }
+# EnumMap: keys of one enum, always in the order of the enum || EnumMap: ek hi enum ki keys, hamesha enum ke order me
+! Map<Size, Integer> price = new EnumMap<>(Size.class);
+? price.put(Size.LARGE, 90)
+? price.put(Size.SMALL, 40)
+? price
+-
+# ConcurrentHashMap: safe for many threads, but no null || ConcurrentHashMap: kai threads ke liye safe, par null nahi chalta
+! ConcurrentHashMap<String, Integer> hits = new ConcurrentHashMap<>();
+? hits.merge("home", 1, Integer::sum)
+? hits.merge("home", 1, Integer::sum)
+T NullPointerException | hits.put(null, 1);
+-
+# Properties: text settings. getProperty gives the value, null or a default || Properties: text settings. getProperty value deta hai, null ya default
+! Properties p = new Properties();
+? p.setProperty("port", "8080")
+? p.getProperty("port")
+? p.getProperty("host")
+? p.getProperty("host", "localhost")
+-
+# WeakHashMap: a pair may vanish when nobody else holds the key || WeakHashMap: key ko koi aur na pakde ho to pair gayab ho sakta hai
+! Map<Object, String> cache = new WeakHashMap<>();
+! Object key = new Object();
+? cache.put(key, "data")
+? cache.get(key)

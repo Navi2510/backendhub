@@ -1,0 +1,52 @@
+@@ StreamMakers | Stream: all the ways to make one || Stream: banane ke saare tareeke
+~ Each of these returns a new `Stream`. Nothing runs until a terminal method such as `toList()` is called. || Inme se har ek naya `Stream` deta hai. Jab tak `toList()` jaisa terminal method na chale, kuch nahi chalta.
+%import java.util.*;
+%import java.util.stream.*;
+# collection.stream(): from a List or Set || collection.stream(): List ya Set se
+? List.of("a", "b").stream().toList()
+# Arrays.stream(array): from an array || Arrays.stream(array): array se
+? Arrays.stream(new String[]{"x", "y"}).toList()
+# Stream.of(values...): directly from values || Stream.of(values...): seedha values se
+? Stream.of(5, 6, 7).toList()
+# Stream.empty(): no elements || Stream.empty(): koi element nahi
+? Stream.empty().count()
+# Stream.ofNullable(x): one element, or none if x is null || Stream.ofNullable(x): ek element, x null ho to koi nahi
+? Stream.ofNullable(null).count()
+-
+# iterate(start, next): endless, so it needs limit() || iterate(start, next): kabhi khatam nahi hota, isliye limit() chahiye
+? Stream.iterate(1, x -> x * 2).limit(6).toList()
+# iterate(start, condition, next): stops by itself || iterate(start, condition, next): khud ruk jaata hai
+? Stream.iterate(1, x -> x < 50, x -> x * 3).toList()
+# generate(supplier): asks the supplier again and again || generate(supplier): supplier se baar baar maangta hai
+? Stream.generate(() -> "hi").limit(3).toList()
+# concat(a, b): first all of a, then all of b || concat(a, b): pehle a ke saare, phir b ke
+? Stream.concat(Stream.of(1, 2), Stream.of(3)).toList()
+# builder(): collect the elements one by one, then build() || builder(): elements ek-ek karke daalo, phir build()
+? Stream.builder().add("p").add("q").build().toList()
+@@ IntStreamMethods | IntStream: streams for numbers || IntStream: numbers ke liye stream
+~ `LongStream` and `DoubleStream` have the same methods. || `LongStream` aur `DoubleStream` me bhi yahi methods hain.
+%import java.util.*;
+%import java.util.stream.*;
+# range(a, b): b is not included || range(a, b): b shamil nahi
+? IntStream.range(1, 5).boxed().toList()
+# rangeClosed(a, b): b is included || rangeClosed(a, b): b bhi shamil
+? IntStream.rangeClosed(1, 5).boxed().toList()
+-
+# sum(): returns an int, 0 for an empty stream || sum(): int deta hai, khali stream pe 0
+? IntStream.of(4, 6, 10).sum()
+# average(): returns an OptionalDouble, because it may be empty || average(): OptionalDouble deta hai, kyunki stream khali ho sakti hai
+? IntStream.of(4, 6, 10).average()
+? IntStream.empty().average()
+# max() and min(): return an OptionalInt || max() aur min(): OptionalInt dete hain
+? IntStream.of(4, 6, 10).max().getAsInt()
+# summaryStatistics(): count, sum, min, average and max in one object || summaryStatistics(): count, sum, min, average aur max ek hi object me
+! IntSummaryStatistics s = IntStream.of(4, 6, 10).summaryStatistics();
+? s.getCount() + " " + s.getSum() + " " + s.getMin() + " " + s.getMax()
+-
+# mapToInt(f): Stream to IntStream.  mapToObj(f): back again || mapToInt(f): Stream se IntStream.  mapToObj(f): wapas
+? Stream.of("tea", "milk").mapToInt(String::length).sum()
+? IntStream.rangeClosed(1, 3).mapToObj(i -> "Row" + i).toList()
+# asDoubleStream(): the ints as double || asDoubleStream(): ints ko double bana deta hai
+? IntStream.of(1, 2).asDoubleStream().boxed().toList()
+# "text".chars(): an IntStream of the characters || "text".chars(): characters ka IntStream
+? "banana".chars().filter(c -> c == 'a').count()

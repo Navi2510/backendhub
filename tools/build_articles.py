@@ -62,6 +62,11 @@ def lectures(folder, mod, const):
                 a["id"] = f"{mod}-s{n}-t1-q1"
                 for it in a["sections"]:
                     if it.get("codeKey"): it["code"] = code_for(jl, it["codeKey"])
+                api = jl / f"{n:02d}_api.json"   # method examples, made by tools/java_methods.py: a last part before "Check yourself"
+                if api.exists():
+                    if "parts" not in a: raise SystemExit(f"{n}: method examples need a lecture with parts")
+                    a["parts"].append({"title": "All the methods in code", "at": len(a["sections"]), "quick": 0})
+                    a["sections"] += json.loads(api.read_text(encoding="utf-8"))
                 at = next((x["url"] for x in a["sections"] if x.get("url")), a["links"][0]["url"])
                 a = casing.walk(a)
                 (out / f"{a['id']}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
