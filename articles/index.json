@@ -531,7 +531,14 @@
   "java-s27-t1-q1",
   "java-s27-t1-q2",
   "java-s27-t1-q3",
-  "java-s27-t1-q4"
+  "java-s27-t1-q4",
+  "java-s28-t1-q1",
+  "java-s28-t1-q2",
+  "java-s28-t1-q3",
+  "java-s28-t1-q4",
+  "java-s29-t1-q1",
+  "java-s29-t1-q2",
+  "java-s29-t1-q3"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1065,6 +1072,13 @@
   "java-s27-t1-q1": "Type safety, upcasting and downcasting",
   "java-s27-t1-q2": "Generic classes: Box<T>",
   "java-s27-t1-q3": "Two type parameters, and generic methods",
-  "java-s27-t1-q4": "Bounded types: T extends Number"
+  "java-s27-t1-q4": "Bounded types: T extends Number",
+  "java-s28-t1-q1": "List<Dog> is not a List<Animal>",
+  "java-s28-t1-q2": "Wildcards: ? and ? extends",
+  "java-s28-t1-q3": "? super, and the PECS rule",
+  "java-s28-t1-q4": "Type erasure: the JVM does not know generics",
+  "java-s29-t1-q1": "Why data structures? And the dynamic array",
+  "java-s29-t1-q2": "Linked list",
+  "java-s29-t1-q3": "Set and map: finding things at once"
  }
 }
