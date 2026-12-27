@@ -517,7 +517,9 @@
   "springboot-s17-t1-q1",
   "springboot-s18-t1-q1",
   "springboot-s19-t1-q1",
-  "springboot-s20-t1-q1"
+  "springboot-s20-t1-q1",
+  "springboot-s21-t1-q1",
+  "springboot-s22-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1037,6 +1039,8 @@
   "springboot-s17-t1-q1": "Exception handling",
   "springboot-s18-t1-q1": "Configuration, YAML and profiles",
   "springboot-s19-t1-q1": "Filters",
-  "springboot-s20-t1-q1": "Filters, part 2"
+  "springboot-s20-t1-q1": "Filters, part 2",
+  "springboot-s21-t1-q1": "Interceptors",
+  "springboot-s22-t1-q1": "Introduction to Spring AOP"
  }
 }
