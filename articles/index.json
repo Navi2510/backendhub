@@ -458,7 +458,11 @@
   "java-s6-t1-q4",
   "java-s7-t1-q1",
   "java-s7-t1-q2",
-  "java-s7-t1-q3"
+  "java-s7-t1-q3",
+  "java-s8-t1-q1",
+  "java-s8-t1-q2",
+  "java-s8-t1-q3",
+  "java-s8-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -919,6 +923,10 @@
   "java-s6-t1-q4": "Logical operators, short circuit and precedence",
   "java-s7-t1-q1": "Flow of control: if, if-else and the ladder",
   "java-s7-t1-q2": "Switch statement",
-  "java-s7-t1-q3": "Switch vs if-else-if: what happens inside"
+  "java-s7-t1-q3": "Switch vs if-else-if: what happens inside",
+  "java-s8-t1-q1": "while and do-while loops",
+  "java-s8-t1-q2": "The for loop and its forms",
+  "java-s8-t1-q3": "Nested loops and patterns",
+  "java-s8-t1-q4": "Jump statements: break, continue and labels"
  }
 }
