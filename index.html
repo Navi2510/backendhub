@@ -147,108 +147,37 @@ body[data-mod=home] :is(.big,.pct,.revchip,.bar,#pend,#revf,#exp,#col){display:n
 .pf .sv{grid-column:1/-1;position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border-top:1px solid var(--line);margin:4px -32px 0;padding:16px 32px}
 .pf #pfmsg{flex:1 1 150px;color:var(--muted);font-size:14px;line-height:1.35}
 @media (max-width:640px){#dlg .in{padding:26px 20px 0}.auth{padding-bottom:24px}.pf .sv{margin-inline:-20px;padding-inline:20px}.pf #pfmsg{order:-1;flex-basis:100%}.pf #logout{margin-left:auto}}
-/* Home */
+/* Home: one screen, the six modules as cards */
 #hero{display:none;background:var(--hero);color:var(--heroInk)}
-body[data-mod=home] #hero{display:block}
-body[data-mod=home] header{display:none}
-body[data-mod=home] .wrap{max-width:1120px;display:flex;flex-direction:column;padding-top:0}
-body[data-mod=home] .sum{display:contents}
-body[data-mod=home] .tools{order:1;margin:-28px 0 0;position:relative;flex-wrap:nowrap}
-body[data-mod=home] .tools input{padding:16px 20px;font-size:17px;border-radius:12px;box-shadow:0 10px 28px rgba(15,33,69,.1)}
-body[data-mod=home] #list{order:2}
-body[data-mod=home] .sumrow{order:4;margin-top:12px}
-.heroin{max-width:1120px;margin:0 auto;padding:64px 16px 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
-.heroin h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.heroin>div>p{font-size:18px;line-height:1.55;color:var(--heroSoft);margin:22px 0 30px;max-width:46ch}
+body[data-mod=home] #hero{display:grid;align-items:center;min-height:calc(100vh - 69px)}
+body[data-mod=home] .wrap{display:none}
+.heroin{width:100%;max-width:1160px;margin:0 auto;padding:44px 32px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:center}
+.heroin h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,4.4vw,62px);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.heroin>div>p{font-size:18px;line-height:1.6;color:var(--heroSoft);margin:24px 0 34px;max-width:46ch}
 .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:500px}
 .cta a{display:block;padding:14px 18px;border-radius:11px;text-decoration:none;color:inherit;border:1px solid var(--heroLine)}
 .cta b{display:block;font-weight:600;font-size:17px}.cta span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--heroSoft)}
 .cta a.go{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}.cta a.go span{color:inherit}
 .cta a:hover{border-color:currentColor}
-.demo{background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden}
-.demo .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.demo .dh b{font:800 18px var(--display)}
-.demo .seg{border-color:var(--line)}.demo .seg button{padding:7px 11px}.demo .seg button[aria-pressed=true]{background:var(--sel);color:#fff}
-.demo .db{padding:18px 20px 20px}
-.demo .prob{margin:0 0 10px;font:500 14px var(--mono);color:var(--muted)}
-.demo svg{display:block;width:100%;height:112px}
-.demo .chk{font:500 15px var(--mono);background:var(--surface2);border-radius:7px;padding:10px 12px;min-height:40px;box-sizing:border-box}
-.demo .nt{min-height:26px;margin:10px 0 12px;font-size:16px}.demo .nt p{margin:0}
-.demo .df{display:flex;align-items:center;gap:10px}
-.demo .df span{color:var(--muted);font-size:14px;margin-right:auto}
-.demo .df button{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--body);cursor:pointer}
-.demo .df button.nx{background:var(--sel);border-color:var(--sel);color:#fff}
-.demo .df button:disabled{opacity:.45;cursor:default}
-:is(#hero,.home,#acct) :focus-visible,#acct:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.home h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:60px 0 8px}
-.home .lead{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:80ch}
-.steps button{flex:var(--n) 1 0;min-width:0;height:44px;padding:0;border:0;border-radius:5px;background:var(--track);overflow:hidden;cursor:pointer;position:relative}
-.steps button i{position:absolute;inset:auto 0 0 0;background:var(--tick)}
-.steps button:hover{box-shadow:0 0 0 2px var(--accent)}
-/* the six modules: two open ones with their full map, four that come later */
-.trk{background:var(--surface);border:1px solid var(--line);border-radius:18px;list-style:none;margin:0;padding:0}
-.trk>li{padding:30px 32px 32px}.trk>li+li{border-top:1px solid var(--line)}
-.mh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
-.mno{font:800 34px/1 var(--display);color:var(--accentInk)}
-.mh h3,.soon h3{font:800 34px/1.1 var(--display);letter-spacing:-.015em;margin:0}
-.mh p{grid-column:1/-1;margin:4px 0 0;font-size:17px;line-height:1.5;color:var(--muted)}
-.mh .open{padding:11px 20px;border-radius:9px;border:1px solid var(--accent);color:var(--accentInk);font-weight:600;font-size:16px;text-decoration:none}
-.mh .open:hover{background:var(--accent);color:var(--onAccent)}
-.cap{display:block;margin-top:12px;color:var(--muted);font-size:16px;min-height:24px}
-.steps{display:flex;gap:5px;margin-top:22px}
-.lecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;margin-top:24px}
-.lecs h4{margin:0 0 8px;font:600 16px var(--body)}
-.lecs div>div{display:flex;flex-wrap:wrap;gap:4px}
-.lecs a{width:25px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--track);color:var(--muted);font:600 13px var(--mono);text-decoration:none}
-.lecs a.on{background:var(--tick);color:#fff}.lecs a:hover{box-shadow:0 0 0 2px var(--accent)}:root[data-theme=dark] .lecs a.on{color:#06170d}
-.soon{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.soon li{display:flex;flex-direction:column;min-width:0}
-.soon svg{display:block;width:100%;height:auto;background:var(--surface2);border-radius:14px;margin-bottom:16px}
-.soon svg rect{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}.soon svg rect.k{fill:var(--accent)}
-.soon svg text{font:600 12px var(--body);fill:var(--ink);text-anchor:middle;dominant-baseline:central}.soon svg text.k{fill:var(--onAccent)}
-.soon svg path{fill:none;stroke:var(--accentInk);stroke-width:1.5}.soon svg path.h{fill:var(--accentInk);stroke:none}
-.soon h3{font-size:25px}.soon h3 span{color:var(--accentInk);margin-right:9px}
-.soon p{margin:7px 0 10px;font-size:16px;line-height:1.5;color:var(--muted)}
-.soon .st{margin-top:auto;font-weight:600;font-size:15px;color:var(--accentInk)}
-.gal .pic.fig{margin:0;padding:0;border:0;background:none}
-@media (max-width:860px){.gal .pic.fig{justify-content:flex-start}}
-@media (max-width:1000px){.soon,.lecs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.trk>li{padding:22px 18px 24px}.lecs{grid-template-columns:1fr}.lecs a{width:40px;height:40px}.cta,.soon{grid-template-columns:1fr}.soon{gap:32px}.soon svg{max-width:340px}.mh h3,.mno{font-size:28px}}
-.demo .cd{margin:0 0 14px;background:#0f1420;color:#dfe4ee;border-radius:9px;padding:9px 0;font:500 13px/1.72 var(--mono);overflow-x:auto}
-.cd span{display:block;white-space:pre;padding:0 14px;border-left:3px solid transparent}
-.cd span.on{background:var(--codeOn);border-left-color:var(--accent);color:#fff}
-.gal{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
-.gal .tabs{display:flex;flex-direction:column;border-right:1px solid var(--line)}
-.gal .tabs button{flex:1;text-align:left;padding:18px 22px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:600 17px/1.35 var(--body)}
-.gal .tabs button:last-child{border-bottom:0}
-.gal .tabs span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
-.gal .tabs button[aria-pressed=true]{background:var(--sel);color:#fff}.gal .tabs button[aria-pressed=true] span{color:inherit;opacity:.85}
-.gal .pv{padding:24px 28px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.gal .pic{height:300px;display:flex;align-items:center;justify-content:center}
-.gal .pic svg{width:auto;height:auto;max-width:100%;max-height:300px;zoom:1}
-.gal .pic .trees{margin:0;overflow:visible;width:100%;height:100%;justify-content:center;align-items:center}
-.gal .pic .trees>div{width:100%;height:100%}.gal .pic svg{width:100%;height:100%}
-.gal .chk{font:500 15px var(--mono);background:var(--surface2);border-radius:7px;padding:10px 12px}
-.gal .pv a{align-self:flex-start;font-weight:600;font-size:16px;color:var(--accentInk);padding:6px 0}
-.what{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin:34px 0 0}
-.what dt{font-weight:600;font-size:16px;border-top:2px solid var(--ink);padding-top:12px}.what dd{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.cards{list-style:none;margin:0;padding:0 0 36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards li{display:grid}.cards li:nth-child(even){position:relative;top:36px}
+.card{--k:#0f2145;--w:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:200px;box-sizing:border-box;border-radius:22px;padding:20px 22px;text-decoration:none;color:var(--k);transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,33,69,.2)}
+.card svg{display:block;width:100%;max-width:220px;height:74px}
+.card b{display:block;font:800 27px/1.1 var(--display)}.card span span{display:block;margin-top:6px;font-size:15px;line-height:1.4;text-wrap:balance}
+.card.dsa{background:var(--accent);color:var(--onAccent)}.card.java{background:#ffc62e}.card.springboot{background:#c4f1d1}.card.lld{background:#ffd0c0}.card.hld{background:var(--w)}.card.genai{background:#0f2145;color:#fff}
+:root[data-color=orange] .card.dsa{--l:#ffd3b0}.card.dsa{--l:#9cc0ff}
+:root[data-theme=dark] .card.genai{background:#2f4a94}:root[data-theme=dark][data-color=orange] .card.genai{background:#4a3629}
+#hero :focus-visible,#acct:focus-visible{outline:3px solid var(--heroInk);outline-offset:3px}
+/* laptop screens: all six cards fit without scrolling */
+@media (min-width:1001px) and (max-height:860px){.heroin{padding-block:26px}.cards{gap:14px}.card{min-height:170px;gap:8px;padding:16px 20px}.card svg{height:54px}.card b{font-size:25px}.card span span{margin-top:4px}}
+@media (max-width:1000px){.heroin{grid-template-columns:1fr;gap:40px;padding:40px 24px}.cards{max-width:620px}body[data-mod=home] #hero{min-height:0}}
+@media (max-width:640px){.heroin{padding:32px 16px}.cta{grid-template-columns:1fr}.cards{gap:12px;padding-bottom:24px}.cards li:nth-child(even){top:24px}.card{min-height:176px;padding:16px;border-radius:18px}.card svg{height:56px}.card b{font-size:22px}.card span span{font-size:14px}}
 @media (min-width:1000px){
- .navin,body[data-mod=home] .wrap{max-width:1160px;box-sizing:border-box;padding-inline:32px}
+ .navin{max-width:1160px;box-sizing:border-box;padding-inline:32px}
  .topnav{position:sticky;top:0}.navin{min-height:68px}#nav{gap:4px;margin-left:10px}
  .sum{top:68px}
- .heroin{max-width:1160px;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:80px;box-sizing:border-box;padding:72px 32px 80px}
- .heroin h1{font-size:clamp(46px,4.6vw,60px);line-height:1.04}
- .heroin>div>p{font-size:18px;line-height:1.6;margin:24px 0 34px}
- .demo{box-shadow:0 18px 44px rgba(15,33,69,.13)}.demo .dh{padding:13px 18px}.demo .db{padding:14px 18px 18px}.demo svg{height:96px}.demo .chk{font-size:14px;padding:8px 12px;min-height:0}.demo .nt{font-size:15px;margin:8px 0 10px}.demo .cd{font-size:12px;line-height:1.6;padding:7px 0}
- .steps button{height:84px;border-radius:7px}
- .home h2{font-size:38px;margin-top:104px}.home .lead{font-size:18px;margin-bottom:36px}
 }
-.steps button b{position:absolute;left:0;right:0;bottom:6px;font:600 13px var(--mono);color:var(--muted);text-align:center;pointer-events:none}
-.steps button.l b{bottom:auto;top:6px}.steps button.f b{color:#fff}:root[data-theme=dark] .steps button.f b{color:#06170d}
-@media (max-width:860px){.heroin{grid-template-columns:1fr;gap:36px;padding:40px 16px 44px}.demo .cd{display:none}
- .steps{flex-wrap:wrap}.steps button{flex:0 0 calc((100% - 32px)/9);height:40px}
- .gal{grid-template-columns:1fr}.gal .tabs{border-right:0;border-bottom:1px solid var(--line)}.gal .tabs button{padding:13px 18px}.gal .pv{padding:18px}.gal .pic{height:220px}.gal .pic svg{max-height:220px}
- .what{grid-template-columns:1fr;gap:16px}}
 div.stephd{box-sizing:border-box;cursor:default}
 @media (max-width:640px){#acct span{display:none}#acct{padding:6px 12px}#nav{order:3;flex-basis:100%;margin:0 -7px 8px}#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#nav a,#nav span{font-size:14px;padding:7px 6px;white-space:nowrap}}
 .notes .q,.notes .colhd{grid-template-columns:28px 1fr 60px 48px 44px 44px}
@@ -419,7 +348,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 <div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/dsa.js?v=1"></script>
-<script src="data/java.js?v=71"></script>
+<script src="data/java.js?v=72"></script>
 <script src="data/modules.js?v=6"></script>
 <script>
 
@@ -453,76 +382,31 @@ function setMod(id){
   document.title=cur?cur.name+' · BackendHub':'BackendHub';
   $('modT').textContent=cur?cur.title:'BackendHub';
   $('modP').textContent=cur?cur.desc:'Everything to become a full stack backend developer, in English and Hinglish';
-  $('q').placeholder=cur?cur.id==='dsa'?'Search questions…':'Search '+cur.name+'…':'Search every module…';
+  $('q').placeholder=cur?cur.id==='dsa'?'Search questions…':'Search '+cur.name+'…':'';
   $('nav').innerHTML=`<a href="#home"${cur?'':' aria-current="page"'}>Home</a>`+MODULES.map(x=>x.data?`<a href="#${x.id}"${x===cur?' aria-current="page"':''}>${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`).join('');
   render();scrollTo(0,0);
 }
-const pic=(label,boxes,arrows)=>`<svg viewBox="0 0 250 160" role="img" aria-label="${label}">`+arrows.map(([x1,y1,x2,y2])=>{const a=Math.atan2(y2-y1,x2-x1),p=(r,t)=>(x2-r*Math.cos(a+t)).toFixed(1)+' '+(y2-r*Math.sin(a+t)).toFixed(1);return `<path d="M${x1} ${y1}L${p(5,0)}"/><path class="h" d="M${x2} ${y2}L${p(8,.45)}L${p(8,-.45)}z"/>`}).join('')+boxes.map(([x,y,w,h,t,k])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"${k?' class="k"':''}/><text x="${x+w/2}" y="${y+h/2}"${k?' class="k"':''}>${t}</text>`).join('')+'</svg>';
-const PIC={
-  springboot:pic('A request goes from the controller to the service, the repository and the database',[[16,16,84,28,'Controller',1],[58,54,84,28,'Service'],[100,92,84,28,'Repository'],[156,128,78,22,'Database']],[[80,44,80,54],[122,82,122,92],[172,120,172,128]]),
-  lld:pic('Checkout uses the Payment interface; UPI and Card implement it',[[14,24,84,32,'Checkout'],[146,24,88,32,'Payment',1],[108,106,56,30,'UPI'],[178,106,56,30,'Card']],[[98,40,146,40],[136,106,172,56],[206,106,206,56]]),
-  hld:pic('A load balancer spreads the users over three servers, which share a database',[[12,64,46,32,'Users'],[84,44,34,72,'LB',1],[144,16,44,30,'S1'],[144,65,44,30,'S2'],[144,114,44,30,'S3'],[212,58,28,44,'DB']],[[58,80,84,80],[118,62,144,36],[118,80,144,80],[118,98,144,124],[188,34,214,58],[188,80,212,80],[188,126,214,102]]),
-  genai:pic('A question first finds matching notes; the question and the notes go to the LLM, which writes the answer',[[14,20,78,30,'Question'],[14,108,78,30,'Your notes'],[128,58,46,44,'LLM',1],[196,64,44,32,'Reply']],[[53,50,53,108],[92,38,128,66],[92,120,128,94],[174,80,196,80]])
+// one small picture and one line for each module; a module without data is not a link yet, same as in the top bar
+const CARDS={
+  dsa:['Solve the problem','<path d="M60 20L26 54M60 20L94 54" stroke="var(--l)" stroke-width="4"/><circle cx="60" cy="18" r="15" fill="#ffc62e"/><circle cx="24" cy="56" r="15" fill="#fff"/><circle cx="96" cy="56" r="15" fill="#fff"/><path d="M130 66V44M150 66V26M170 66V36M190 66V10" stroke="var(--l)" stroke-width="13"/>'],
+  java:['Know the language','<path d="M14 14H116M136 14H190M14 37H70M14 60H140" stroke="var(--k)" stroke-width="11" stroke-linecap="round"/><path d="M90 37H190" stroke="#fff" stroke-width="11" stroke-linecap="round"/>'],
+  springboot:['Build the API','<path d="M14 37H196M184 24l14 13-14 13" fill="none" stroke="var(--k)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="37" r="12" fill="var(--k)"/><rect x="52" y="17" width="40" height="40" rx="10" fill="#1b8f49"/><rect x="112" y="17" width="40" height="40" rx="10" fill="#1b8f49"/>'],
+  lld:['Design the classes','<path d="M90 24V40M36 50V40H144V50" fill="none" stroke="var(--k)" stroke-width="4"/><rect x="58" y="2" width="64" height="24" rx="7" fill="#d9431f"/><rect x="6" y="48" width="60" height="24" rx="7" fill="#fff"/><rect x="114" y="48" width="60" height="24" rx="7" fill="#fff"/>'],
+  hld:['Scale the system','<path d="M20 37H150M92 37L150 12M92 37L150 62" stroke="var(--k)" stroke-width="4" fill="none"/><circle cx="18" cy="37" r="12" fill="var(--k)"/><rect x="74" y="12" width="34" height="50" rx="10" fill="#1d56d8"/><rect x="146" y="2" width="36" height="20" rx="6" fill="#8db8ff"/><rect x="146" y="27" width="36" height="20" rx="6" fill="#8db8ff"/><rect x="146" y="52" width="36" height="20" rx="6" fill="#8db8ff"/>'],
+  genai:['Add an LLM to it','<rect x="70" y="2" width="112" height="30" rx="12" fill="#3f78f2"/><path d="M160 28l14 14v-14z" fill="#3f78f2"/><rect x="6" y="40" width="112" height="30" rx="12" fill="#ffc62e"/><path d="M84 17H168" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M22 55H48M60 55H100" stroke="#0f2145" stroke-width="5" stroke-linecap="round"/>']
 };
+$('hero').innerHTML='<div class="heroin"><div id="heroT"></div><ol class="cards" id="heroC"></ol></div>';
 function renderHome(){
-  const ql=query.trim().toLowerCase();
-  if(ql){
-    $('list').innerHTML=MODULES.filter(m=>m.data).map(m=>{
-      const rows=[...Object.values(m.pre).flatMap(p=>p.qs),...m.data.flatMap(s=>s.subs.flatMap(t=>t.qs))].filter(q=>hit(q,ql));
-      return rows.length?`<section class="step${m.id==='dsa'?'':' notes'}"><div class="stephd"><span class="t">${esc(m.name)}</span><span class="c">${rows.length}</span></div><div class="body">${rows.map((q,i)=>rowHtml(q,i+1)).join('')}</div></section>`:'';
-    }).join('')||'<div class="empty">Nothing found.</div>';return}
-  const dsa=MODULES[0],WORDS=['','One','Two','Three','Four','Five','Six','Seven','Eight'];
   // next = first pending one after the last one ticked, else the first pending one
   const nextOf=m=>{const l=m.data.flatMap(x=>x.subs.flatMap(t=>t.qs));let k=-1;l.forEach((q,i)=>{if(done.has(q[3]))k=i});return l.slice(k+1).find(q=>!done.has(q[3]))||l.find(q=>!done.has(q[3]))};
-  const arts=[...ARTS].filter(id=>dsa.all.has(id)).length;
   $('heroT').innerHTML=`<h1>Become a full stack backend developer</h1><p>One place to learn and revise DSA, Java, Spring Boot, LLD, HLD and GenAI. Every article goes step by step, in English and Hinglish.</p><div class="cta">`+
     MODULES.filter(m=>m.data).map((m,i)=>{const q=nextOf(m),c=count(done,m.main);
-      return `<a class="${i?'':'go'}" href="#${q&&ARTS.has(q[3])?'a/'+q[3]:m.id}"><b>${q?(c?'Continue ':'Start ')+esc(m.name):esc(m.name)+' is complete'}</b><span>${q?esc((m===dsa?'':'Lecture '+q[3].match(/\d+/)[0]+': ')+q[0]):'Open it to revise'}</span></a>`}).join('')+'</div>';
-  const strip=dsa.data.map((x,i)=>{const q=x.subs.flatMap(t=>t.qs),d=q.filter(y=>done.has(y[3])).length,t=esc(x.title.replace(/\s*\[.*$/,''))+', '+d+' of '+q.length+' done';
-    return `<button type="button" style="--n:${q.length}" data-go="${i}" class="${d/q.length>.3?'f':d?'l':''}" data-t="${t}" aria-label="${t}"><i style="height:${d/q.length*100}%"></i><b aria-hidden="true">${i+1}</b></button>`}).join('');
-  const byPart=m=>{const g=[];m.data.forEach((x,i)=>{const q=x.subs.flatMap(t=>t.qs)[0];if(!q)return;if(!g.length||g[g.length-1][0]!==x.part)g.push([x.part,'']);
-    g[g.length-1][1]+=`<a href="#a/${q[3]}"${done.has(q[3])?' class="on"':''} data-t="${esc(x.title)}${done.has(q[3])?', done':''}" aria-label="${esc(x.title)}${done.has(q[3])?', done':''}">${i+1}</a>`});
-    return g.map(x=>`<div><h4>${esc(x[0])}</h4><div>${x[1]}</div></div>`).join('')};
-  const live=MODULES.filter(m=>m.data),soon=MODULES.filter(m=>!m.data),no=m=>MODULES.indexOf(m)+1;
-  $('list').innerHTML=`<div class="home"><h2>${WORDS[MODULES.length]||MODULES.length} modules, in this order</h2><p class="lead">Start with problem solving, get solid in Java, learn to build and design real systems, then add AI to them.</p><ol class="trk">`+
-    live.map(m=>{const d=count(done,m.main),rv=count(rev,m.all);
-      return `<li><div class="mh"><span class="mno">${no(m)}</span><h3>${esc(m.name)}</h3><a class="open" href="#${m.id}">Open ${esc(m.name)}</a><p>${esc(m.about)}${m===dsa&&arts?` ${arts} articles are ready.`:''}</p></div>${m===dsa?`<div class="steps">${strip}</div>`:`<div class="lecs">${byPart(m)}</div>`}<span class="cap">${d} of ${m.main.size} done${rv?`, ${rv} marked for revision`:''}. ${m===dsa?'Each block is one step of the sheet; pick one to open it.':'Each number is one lecture; pick one to read it.'}</span></li>`}).join('')+
-    `</ol><ol class="soon" start="${live.length+1}">`+soon.map((m,i)=>`<li>${PIC[m.id]||''}<h3><span>${no(m)}</span>${esc(m.name)}</h3><p>${esc(m.about)}</p><span class="st">${i?'Later':'Up next'}</span></li>`).join('')+
-    `</ol><h2>See an idea, not just the code</h2><p class="lead">Every idea is drawn in its real shape: graphs, trees and linked lists in DSA, memory and threads in Java.</p><div class="gal" id="gal"></div><dl class="what">`+
-    [['The problem','Explained with examples before any code'],['Every approach','From brute force to optimal, with the thinking behind each'],['Dry run','A table and a picture for each step'],['Code','Java and C++, with time and space complexity'],['Common mistakes','What usually goes wrong, and the fix']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+`</dl></div>`;
-  drawGal();capText='';
+      return `<a class="${i?'':'go'}" href="#${q&&ARTS.has(q[3])?'a/'+q[3]:m.id}"><b>${q?(c?'Continue ':'Start ')+esc(m.name):esc(m.name)+' is complete'}</b><span>${q?esc((m.id==='dsa'?'':'Lecture '+q[3].match(/\d+/)[0]+': ')+q[0]):'Open it to revise'}</span></a>`}).join('')+'</div>';
+  const up=MODULES.find(m=>!m.data);
+  $('heroC').innerHTML=MODULES.map(m=>{const [line,pic]=CARDS[m.id]||['',''],tag=m.data?'a':'div';
+    return `<li><${tag} class="card ${m.id}"${m.data?` href="#${m.id}"`:''}><svg viewBox="0 0 220 74" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${pic}</svg><span><b>${esc(m.name)}</b><span>${line}. ${m.data?`${count(done,m.main)} of ${m.main.size} done`:m===up?'Up next':'Later'}</span></span></${tag}></li>`}).join('');
+  $('list').innerHTML='';
 }
-// pictures from real articles: [id, name, kind, step or section to show]
-const GAL=[['s15-t4-q3',"Dijkstra's Algorithm",'DSA: shortest path in a graph',4],['s14-t2-q3','Insert into a BST','DSA: walk down the tree',3],['s6-t3-q4','Detect a loop','DSA: slow and fast pointers',1],['java-s33-t1-q1','Inside a HashMap','Java: buckets with linked lists',4],['java-s56-t1-q1','Thread pool','Java: few threads, many tasks',1]];
-let galAt=0,galC={};
-async function drawGal(){
-  const el=$('gal');if(!el)return;const g=GAL[galAt];
-  if(!galC[g[0]])try{const A=await fetch(`articles/${g[0]}.json`).then(x=>x.json());galC[g[0]]=A.sections?{fig:A.sections[g[3]].fig}:A.approaches.find(x=>x.key==='optimal').dry.steps[g[3]]}catch(e){}
-  if(g!==GAL[galAt]||!$('gal'))return;const st=galC[g[0]];
-  $('gal').innerHTML=`<div class="tabs" role="group" aria-label="Example articles">`+GAL.map((x,i)=>`<button type="button" data-gal="${i}" aria-pressed="${i===galAt}">${x[1]}<span>${x[2]}</span></button>`).join('')+`</div><div class="pv">`+
-    (st?`<div class="pic${st.fig?' fig':''}">${st.fig?st.fig:st.trees?treesHtml(st.trees):st.mat?svgMatrix(st.mat):svgArrays(st.arrays)}</div>${st.check?`<div class="chk">${esc(st.check)}</div>`:''}`:'<p>The picture could not load. Open the article to see it.</p>')+`<a href="#a/${g[0]}">Read this article</a></div>`;
-}
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b){galAt=+b.dataset.gal;drawGal().then(()=>{const f=$('gal').querySelector(`[data-gal="${galAt}"]`);if(f)f.focus({preventScroll:true})})}});
-let capText='';
-const capOf=e=>{const b=e.target.closest('[data-t]');return b&&b.closest('li')&&[b,b.closest('li').querySelector('.cap')]};
-const capOn=e=>{const x=capOf(e);if(x&&x[1]){capText=capText||x[1].textContent;x[1].textContent=(x[0].dataset.go?'Step ':'')+x[0].dataset.t.replace(/^Step /,'')}},capOff=e=>{const x=capOf(e);if(x&&x[1]&&capText){x[1].textContent=capText;capText=''}};
-['mouseover','focusin'].forEach(v=>$('list').addEventListener(v,capOn));['mouseout','focusout'].forEach(v=>$('list').addEventListener(v,capOff));
-// hero demo: the real dry run of the Two Sum article, one step at a time
-let demo=null,demoAt=1,demoCode=[];
-function drawDemo(){
-  if(!demo)return;const st=demo[demoAt],last=demoAt===demo.length-1;
-  const ck=st.check||'',pat=/left\+\+/.test(ck)?/^\s+left\+\+/:/right--/.test(ck)?/^\s+right--/:(last||/✅/.test(ck))?/return/:/int left/;
-  $('heroD').innerHTML=`<div class="dh"><b>Two Sum</b><span class="seg" role="group" aria-label="Language"><button type="button" data-dl="en" aria-pressed="${artLang==='en'}">English</button><button type="button" data-dl="hi" aria-pressed="${artLang==='hi'}">Hinglish</button></span></div>`+
-    `<div class="db"><p class="prob">nums = [2, 6, 5, 8, 11], target = 14</p>${svgArrays(st.arrays)}<div class="chk">${esc(st.check||(last?'answer = [1, 3]':'sort the values first'))}</div><div class="nt" aria-live="polite">${md(st.note)}</div><div class="cd" aria-label="Java code">${demoCode.map(l=>`<span${pat.test(l)?' class="on"':''}>${esc(l)}</span>`).join('')}</div>`+
-    `<div class="df"><span>Step ${demoAt+1} of ${demo.length}</span><button type="button" data-dn="-1"${demoAt?'':' disabled'}>Back</button><button type="button" class="nx" data-dn="1">${last?'Start again':'Next step'}</button></div></div>`;
-}
-$('hero').innerHTML='<div class="heroin"><div id="heroT"></div><div class="demo" id="heroD" hidden></div></div>';
-fetch('articles/s3-t2-q1.json').then(x=>x.json()).then(A=>{const o=A.approaches.find(x=>x.key==='optimal'),c=o.code.java.split('\n'),i=c.findIndex(l=>/int left/.test(l)),k=c.findIndex((l,j)=>j>i&&/^ {8}\}/.test(l));demo=o.dry.steps;demoCode=c.slice(i,k+1).map(l=>l.replace(/\s*\/\/.*$/,'').slice(8));$('heroD').hidden=false;drawDemo()}).catch(()=>{});
-$('heroD').addEventListener('click',e=>{
-  const l=e.target.closest('[data-dl]'),b=e.target.closest('[data-dn]');if(!l&&!b)return;
-  if(l){artLang=l.dataset.dl;try{localStorage.setItem('a2z-lang',artLang)}catch(x){}}else demoAt=(demoAt+ +b.dataset.dn)%demo.length;
-  drawDemo();const k=l?`[data-dl=${l.dataset.dl}]`:`[data-dn="${b.dataset.dn}"]`,f=$('heroD').querySelector(k);if(f&&!f.disabled)f.focus();
-});
 // login and profile open in one popup card, on top of whatever page is open
 const dlg=$('dlg');
 function openDlg(v){
@@ -701,7 +585,6 @@ $('list').addEventListener('change',e=>{
 });
 $('list').addEventListener('click',e=>{
   const st=e.target.closest('.star');if(st){const id=st.dataset.rev;rev.has(id)?rev.delete(id):rev.add(id);changed();return}
-  const go=e.target.closest('[data-go]');if(go){location.hash='#dsa';setMod('dsa');openSteps=new Set([+go.dataset.go]);query='';render();const h=$('list').querySelector(`[data-step="${go.dataset.go}"]`);if(h)h.scrollIntoView({block:'center'});return}
   const b=e.target.closest('button.stephd');if(!b)return;const si=+b.dataset.step;
   openSteps.has(si)?openSteps.delete(si):openSteps.add(si);
   try{localStorage.setItem(openKey(),JSON.stringify([...openSteps]))}catch(e){}
