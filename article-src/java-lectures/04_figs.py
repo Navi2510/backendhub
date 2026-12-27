@@ -1,0 +1,26 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from fig import Fig
+FIG = {}
+def bits(f, y, s, label, on="k", x0=170):
+    f.text(150, y + 28, label, "x", "end")
+    for k, b in enumerate(s): f.box(x0 + k * 62, y, 50, 44, b, on if b == "1" else "")
+f = Fig(720, 300, "Two's complement of 42: write 42, flip every bit, add 1")
+for k, p in enumerate((128, 64, 32, 16, 8, 4, 2, 1)): f.text(195 + k * 62, 20, str(p))
+bits(f, 32, "00101010", "42"); bits(f, 122, "11010101", "1's complement"); bits(f, 212, "11010110", "2's complement", "a")
+f.arrow(690, 80, 690, 118).text(680, 104, "flip", "x", "end").arrow(690, 170, 690, 208).text(680, 194, "+ 1", "x", "end"); f.text(400, 285, "this is stored for -42", "x"); FIG["twos"] = f.svg()
+f = Fig(720, 160, "In a byte the leftmost bit is the most significant bit and tells the sign")
+for k, b in enumerate("11010110"): f.box(105 + k * 64, 50, 52, 46, b, "k" if k == 0 else "")
+f.text(131, 35, "MSB", "x").text(579, 35, "LSB", "x").text(131, 125, "1 = negative").text(131, 145, "0 = positive"); FIG["msb"] = f.svg()
+f = Fig(720, 170, "A float has 32 bits: 1 sign bit, 8 exponent bits, 23 mantissa bits")
+f.box(10, 45, 70, 60, "1 bit", "k").box(90, 45, 190, 60, "8 bits", "a").box(290, 45, 420, 60, "23 bits", "")
+f.text(45, 30, "sign", "x").text(185, 30, "exponent", "x").text(500, 30, "mantissa", "x").text(360, 145, "32 bits in total"); FIG["float"] = f.svg()
+f = Fig(720, 170, "8.125 stored in 32 bits")
+f.box(10, 45, 60, 60, "0", "k").box(80, 45, 180, 60, "10000010", "a").box(270, 45, 440, 60, "00000100000000000000000", "")
+f.text(40, 30, "sign", "x").text(170, 30, "exponent", "x").text(490, 30, "mantissa", "x").text(40, 135, "positive").text(170, 135, "130 = 3 + 127").text(490, 135, "the part after 1. , filled with 0s"); FIG["f8"] = f.svg()
+f = Fig(720, 170, "0.7 stored in 32 bits, cut after 23 mantissa bits")
+f.box(10, 45, 60, 60, "0", "k").box(80, 45, 180, 60, "01111110", "a").box(270, 45, 370, 60, "01100110011001100110011", "").box(650, 45, 60, 60, "0011…", "o")
+f.text(40, 30, "sign", "x").text(170, 30, "exponent", "x").text(455, 30, "mantissa", "x").text(170, 135, "126 = -1 + 127").text(455, 135, "only 23 bits fit").text(680, 135, "cut off", "x"); FIG["f7"] = f.svg()
+f = Fig(720, 230, "float and double layouts compared")
+f.text(10, 30, "float, 32 bits", "x", "start").box(10, 42, 40, 50, "1", "k").box(58, 42, 110, 50, "8", "a").box(176, 42, 230, 50, "23", "").text(430, 72, "bias 127", "", "start")
+f.text(10, 135, "double, 64 bits", "x", "start").box(10, 147, 40, 50, "1", "k").box(58, 147, 140, 50, "11", "a").box(206, 147, 400, 50, "52", "").text(620, 177, "bias 1023", "", "start"); FIG["fd"] = f.svg()

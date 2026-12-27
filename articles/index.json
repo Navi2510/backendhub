@@ -446,7 +446,10 @@
   "java-s2-t1-q1",
   "java-s2-t1-q2",
   "java-s3-t1-q1",
-  "java-s3-t1-q2"
+  "java-s3-t1-q2",
+  "java-s4-t1-q1",
+  "java-s4-t1-q2",
+  "java-s4-t1-q3"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -895,6 +898,9 @@
   "java-s2-t1-q1": "JVM, JRE and JDK",
   "java-s2-t1-q2": "Java editions and your first program",
   "java-s3-t1-q1": "Variables and data types",
-  "java-s3-t1-q2": "Variables in code: literals, number systems and keywords"
+  "java-s3-t1-q2": "Variables in code: literals, number systems and keywords",
+  "java-s4-t1-q1": "How negative numbers are stored: two's complement",
+  "java-s4-t1-q2": "How floating point numbers are stored",
+  "java-s4-t1-q3": "Why 0.7 is not exactly 0.7, the bias, and double"
  }
 }
