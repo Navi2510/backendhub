@@ -519,7 +519,10 @@
   "springboot-s19-t1-q1",
   "springboot-s20-t1-q1",
   "springboot-s21-t1-q1",
-  "springboot-s22-t1-q1"
+  "springboot-s22-t1-q1",
+  "springboot-s23-t1-q1",
+  "springboot-s24-t1-q1",
+  "springboot-s25-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1041,6 +1044,9 @@
   "springboot-s19-t1-q1": "Filters",
   "springboot-s20-t1-q1": "Filters, part 2",
   "springboot-s21-t1-q1": "Interceptors",
-  "springboot-s22-t1-q1": "Introduction to Spring AOP"
+  "springboot-s22-t1-q1": "Introduction to Spring AOP",
+  "springboot-s23-t1-q1": "Advice types",
+  "springboot-s24-t1-q1": "Pointcut expressions",
+  "springboot-s25-t1-q1": "Custom annotations and binding"
  }
 }
