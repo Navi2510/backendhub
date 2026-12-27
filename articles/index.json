@@ -507,7 +507,10 @@
   "springboot-s7-t1-q1",
   "springboot-s8-t1-q1",
   "springboot-s9-t1-q1",
-  "springboot-s10-t1-q1"
+  "springboot-s10-t1-q1",
+  "springboot-s11-t1-q1",
+  "springboot-s12-t1-q1",
+  "springboot-s13-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1017,6 +1020,9 @@
   "springboot-s7-t1-q1": "Bean lifecycle",
   "springboot-s8-t1-q1": "XML configuration",
   "springboot-s9-t1-q1": "@SpringBootApplication and auto configuration",
-  "springboot-s10-t1-q1": "application.properties, @Value and runners"
+  "springboot-s10-t1-q1": "application.properties, @Value and runners",
+  "springboot-s11-t1-q1": "CRUD project: API and layers",
+  "springboot-s12-t1-q1": "CRUD project with MySQL",
+  "springboot-s13-t1-q1": "Soft delete"
  }
 }
