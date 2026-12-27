@@ -537,7 +537,13 @@
   "springboot-s37-t1-q1",
   "springboot-s38-t1-q1",
   "springboot-s39-t1-q1",
-  "springboot-s40-t1-q1"
+  "springboot-s40-t1-q1",
+  "springboot-s41-t1-q1",
+  "springboot-s42-t1-q1",
+  "springboot-s43-t1-q1",
+  "springboot-s44-t1-q1",
+  "springboot-s45-t1-q1",
+  "springboot-s46-t1-q1"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1077,6 +1083,12 @@
   "springboot-s37-t1-q1": "Security internals and login flow",
   "springboot-s38-t1-q1": "JWT authentication",
   "springboot-s39-t1-q1": "OAuth 2.0, OIDC and Google login",
-  "springboot-s40-t1-q1": "Testing with JUnit and Mockito"
+  "springboot-s40-t1-q1": "Testing with JUnit and Mockito",
+  "springboot-s41-t1-q1": "GateKeeper 1: architecture",
+  "springboot-s42-t1-q1": "GateKeeper 2: API management and control plane",
+  "springboot-s43-t1-q1": "GateKeeper 3: login and organizations",
+  "springboot-s44-t1-q1": "GateKeeper 4: routes of the tenants",
+  "springboot-s45-t1-q1": "GateKeeper 5: Kafka and the route registry",
+  "springboot-s46-t1-q1": "GateKeeper 6: matching, rate limit, idempotency"
  }
 }

@@ -250,22 +250,22 @@
    {
     "n": 43,
     "video": "WraoofgLtBE",
-    "title": "GateKeeper 3"
+    "title": "GateKeeper 3: login and organizations"
    },
    {
     "n": 44,
     "video": "L9sz88b8kdM",
-    "title": "GateKeeper 4"
+    "title": "GateKeeper 4: routes of the tenants"
    },
    {
     "n": 45,
     "video": "Z_jSzbJ78FA",
-    "title": "GateKeeper 5"
+    "title": "GateKeeper 5: Kafka and the route registry"
    },
    {
     "n": 46,
     "video": "lRZghh2Ss5w",
-    "title": "GateKeeper 6"
+    "title": "GateKeeper 6: matching, rate limit, idempotency"
    }
   ]
  }
