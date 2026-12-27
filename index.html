@@ -229,6 +229,7 @@ div.stephd{box-sizing:border-box;cursor:default}
 .ghd{display:grid;gap:8px;align-items:center;padding:13px 14px;background:var(--head);color:var(--headInk)}
 .ghd h2{font:800 20px/1.25 var(--display);margin:0;min-width:0}.ghd small{margin-left:12px;font:500 14px var(--body);opacity:.85;white-space:nowrap}
 .ghd>span{font-size:13px;font-weight:600;text-align:center}
+.ghd{cursor:pointer;user-select:none}.ghd h2 button{all:unset;cursor:pointer}.ghd h2 button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}.ghd .chev{font-size:20px;line-height:1;transition:transform .2s}.shut .chev{transform:rotate(-90deg)}.shut .ghd>span:not(.chev){visibility:hidden}.shut{margin-top:14px}
 .grp .q{padding-block:12px}.grp .q .n{font-size:15px}.grp .nm{font-size:17px;font-weight:600}.grp .nm small{font-size:14px}.grp .nm a{all:unset;cursor:pointer}.grp .nm a:is(:hover,:focus-visible){text-decoration:underline;color:var(--accentInk)}
 @media (max-width:480px){.notes :is(.q,.ghd){grid-template-columns:22px 1fr 34px 34px 32px 30px;gap:6px}.ghd h2{font-size:18px}.ghd small{display:block;margin:2px 0 0}.ghd>span{font-size:11px}.grp .nm{font-size:16px}}
 .quick{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0}
@@ -423,12 +424,14 @@ const modOf=id=>MODULES.find(m=>m.all.has(id));
 const count=(set,ids)=>[...set].filter(x=>ids.has(x)).length;
 const hit=(q,s)=>(q[0]+' '+(q[5]||'')).toLowerCase().includes(s); // q[5]: the parts of a one-page lecture
 let cur=null; // open module, null = home
+let shutParts=new Set(); // closed groups of Java and Spring Boot, remembered in this browser
 const openKey=()=>cur.id==='dsa'?'a2z-open':'a2z-open-'+cur.id;
 function setMod(id){
   const m=MODULES.find(x=>x.id===id&&x.data)||null;
   if(m===cur&&document.body.dataset.mod)return;
   cur=m;query='';$('q').value='';
-  if(cur){openSteps=new Set([0]);try{const o=JSON.parse(localStorage.getItem(openKey())||'null');if(o)openSteps=new Set(o)}catch(e){}}
+  if(cur){openSteps=new Set([0]);try{const o=JSON.parse(localStorage.getItem(openKey())||'null');if(o)openSteps=new Set(o)}catch(e){}
+    shutParts=new Set();try{shutParts=new Set(JSON.parse(localStorage.getItem('a2z-shut-'+cur.id)||'[]'))}catch(e){}}
   document.body.dataset.mod=cur?cur.id:'home';
   document.title=cur?cur.name+' · BackendHub':'BackendHub';
   $('modT').textContent=cur?cur.title:'BackendHub';
@@ -510,7 +513,8 @@ function render(){
   if(!dsa){ // one page per lecture: one row per lecture, grouped only by subject
     const groups=[];DATA.forEach((s,si)=>{let g=groups[groups.length-1];if(!g||g.part!==s.part)groups.push(g={part:s.part,rows:[]});s.subs.forEach(t=>t.qs.forEach(q=>g.rows.push([q,si+1])))});
     groups.forEach(g=>{const rows=g.rows.filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||hit(q,ql)));if(!rows.length)return;
-      html+=`<section class="grp notes"><div class="ghd"><span></span><h2>${esc(g.part)}<small>${g.rows.filter(([q])=>done.has(q[3])).length} of ${g.rows.length} done</small></h2><span>Article</span><span>Video</span><span>Done</span><span>Rev</span></div>${rows.map(([q,n])=>rowHtml(q,n)).join('')}</section>`});
+      const op=ql||onlyPending||onlyRev||!shutParts.has(g.part); // while searching everything found is shown
+      html+=`<section class="grp notes${op?'':' shut'}"><div class="ghd" data-part="${esc(g.part)}"><span class="chev" aria-hidden="true">▾</span><h2><button type="button" aria-expanded="${!!op}">${esc(g.part)}</button><small>${g.rows.filter(([q])=>done.has(q[3])).length} of ${g.rows.length} done</small></h2><span>Article</span><span>Video</span><span>Done</span><span>Rev</span></div>${op?rows.map(([q,n])=>rowHtml(q,n)).join(''):''}</section>`});
   }else DATA.forEach((s,si)=>{
     if(s.part&&s.part!==part&&!ql&&!onlyPending&&!onlyRev){part=s.part;html+=`<h2 class="part">${esc(part)}</h2>`}
     if(!s.subs.length){if(!ql&&!onlyPending&&!onlyRev)html+=`<section class="step soon"><div class="stephd"><span class="t">${esc(s.title)}</span><span class="c">Coming soon</span></div></section>`;return}
@@ -667,6 +671,9 @@ $('list').addEventListener('change',e=>{
 });
 $('list').addEventListener('click',e=>{
   const st=e.target.closest('.star');if(st){const id=st.dataset.rev;rev.has(id)?rev.delete(id):rev.add(id);changed();return}
+  const gh=e.target.closest('.ghd');if(gh){if(query.trim()||onlyPending||onlyRev)return;const p=gh.dataset.part,key=!!e.target.closest('button');
+    shutParts.has(p)?shutParts.delete(p):shutParts.add(p);try{localStorage.setItem('a2z-shut-'+cur.id,JSON.stringify([...shutParts]))}catch(x){}
+    render();if(key)[...document.querySelectorAll('.ghd')].find(x=>x.dataset.part===p)?.querySelector('button').focus({preventScroll:true});return}
   const b=e.target.closest('button.stephd');if(!b)return;const si=+b.dataset.step;
   openSteps.has(si)?openSteps.delete(si):openSteps.add(si);
   try{localStorage.setItem(openKey(),JSON.stringify([...openSteps]))}catch(e){}
