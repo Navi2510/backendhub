@@ -519,7 +519,11 @@
   "java-s24-t1-q1",
   "java-s24-t1-q2",
   "java-s24-t1-q3",
-  "java-s24-t1-q4"
+  "java-s24-t1-q4",
+  "java-s25-t1-q1",
+  "java-s25-t1-q2",
+  "java-s25-t1-q3",
+  "java-s25-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1041,6 +1045,10 @@
   "java-s24-t1-q1": "Interfaces in depth: the contract",
   "java-s24-t1-q2": "default, static and private methods",
   "java-s24-t1-q3": "Diamond problem: how interfaces solve it",
-  "java-s24-t1-q4": "Interface or abstract class? Functional and marker interfaces"
+  "java-s24-t1-q4": "Interface or abstract class? Functional and marker interfaces",
+  "java-s25-t1-q1": "Strings, and why they never change",
+  "java-s25-t1-q2": "The string pool",
+  "java-s25-t1-q3": "Compile time or run time? The golden rule",
+  "java-s25-t1-q4": "Inside the String class"
  }
 }
