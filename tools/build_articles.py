@@ -12,6 +12,7 @@ import json, pathlib, runpy, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from hinglish import walk as hinglish_walk
 import topicmd
+import casing
 root = pathlib.Path(__file__).resolve().parent.parent
 src, out = root / "article-src", root / "articles"
 sys.path.insert(0, str(root / "tools"))
@@ -43,6 +44,7 @@ for d in sorted((p for p in src.iterdir() if p.is_dir() and not p.name.endswith(
             if key in dry and "dry" not in it:
                 it["dry"] = dry[key]
     hinglish_walk(a)                                   # natural spoken Hinglish
+    a = casing.walk(a)                                 # capital and small letters
     (out / f"{d.name}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ids.append(d.name); titles[d.name] = a["title"]
 # Lecture modules: article-src/<folder>/plan.json lists all lectures; NN.md holds the topics of lecture NN
@@ -52,17 +54,19 @@ def lectures(folder, mod, const):
     for sec in json.loads((jl / "plan.json").read_text(encoding="utf-8")):
         for lec in sec["lectures"]:
             n, md, fg = lec["n"], jl / f"{lec['n']:02d}.md", jl / f"{lec['n']:02d}_figs.py"
-            step = {"title": f"Lecture {n}: {lec['title']}", "part": sec["title"], "subs": []}
+            ti = casing.walk({"title": lec["title"]})["title"]
+            step = {"title": f"Lecture {n}: {ti}", "part": casing.title(sec["title"]), "subs": []}
             if md.exists():
                 T = topicmd.lecture(md, runpy.run_path(str(fg))["FIG"] if fg.exists() else {}, n, lec["video"])
-                inside = " · ".join(a["title"] for a in T) if len(T) > 1 else ""; a = topicmd.one_page(T, lec["title"])
+                inside = " · ".join(casing.walk({"title": a["title"]})["title"] for a in T) if len(T) > 1 else ""; a = topicmd.one_page(T, lec["title"])
                 a["id"] = f"{mod}-s{n}-t1-q1"
                 for it in a["sections"]:
                     if it.get("codeKey"): it["code"] = code_for(jl, it["codeKey"])
                 at = next((x["url"] for x in a["sections"] if x.get("url")), a["links"][0]["url"])
+                a = casing.walk(a)
                 (out / f"{a['id']}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 ids.append(a["id"]); titles[a["id"]] = a["title"]   # no hinglish_walk: it turns "seedha" into "simple"
-                step["subs"].append({"title": lec["title"], "qs": [[a["title"], at] + ([inside] if inside else [])]})
+                step["subs"].append({"title": ti, "qs": [[a["title"], at] + ([inside] if inside else [])]})
             steps.append(step)
     (root / "data" / f"{mod}.js").write_text(f"// made by tools/build_articles.py from article-src/{folder}, do not edit by hand\nconst {const}=" + json.dumps(steps, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     for f in out.glob(f"{mod}-*.json"):
