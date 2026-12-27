@@ -515,7 +515,11 @@
   "java-s23-t1-q1",
   "java-s23-t1-q2",
   "java-s23-t1-q3",
-  "java-s23-t1-q4"
+  "java-s23-t1-q4",
+  "java-s24-t1-q1",
+  "java-s24-t1-q2",
+  "java-s24-t1-q3",
+  "java-s24-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1033,6 +1037,10 @@
   "java-s23-t1-q1": "Why do we need enums?",
   "java-s23-t1-q2": "Inside an enum: it is a class",
   "java-s23-t1-q3": "Enums with fields and methods",
-  "java-s23-t1-q4": "values, valueOf, name and ordinal"
+  "java-s23-t1-q4": "values, valueOf, name and ordinal",
+  "java-s24-t1-q1": "Interfaces in depth: the contract",
+  "java-s24-t1-q2": "default, static and private methods",
+  "java-s24-t1-q3": "Diamond problem: how interfaces solve it",
+  "java-s24-t1-q4": "Interface or abstract class? Functional and marker interfaces"
  }
 }
