@@ -536,7 +536,7 @@ function renderAuth(msg){
   if(user){a.innerHTML=`<span>☁️ ${esc(user.email||'Logged in')}</span><button id="logout" type="button">Logout</button>`;return}
   clearInterval(otpTick);
   if(otpFor){
-    a.innerHTML=`<div class="at"><h2>Enter the code</h2><button type="button" id="otpback">Change email</button></div><label for="otp">Code sent to ${esc(otpFor)}</label><form id="otpf"><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" required placeholder="Code from the email"><button type="submit">Verify</button></form><button type="button" id="otpre"></button><span id="authmsg" role="status">${esc(msg||'Not in your inbox? Check spam as well.')}</span>`;
+    a.innerHTML=`<div class="at"><h2>Enter the code</h2><button type="button" id="otpback">Change email</button></div><label for="otp">Code sent to ${esc(otpFor)}</label><form id="otpf"><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" required placeholder="6-digit code"><button type="submit">Verify</button></form><button type="button" id="otpre"></button><span id="authmsg" role="status">${esc(msg||'Not in your inbox? Check spam as well.')}</span>`;
     const t=()=>{const b=$('otpre');if(!b)return clearInterval(otpTick);const w=Math.ceil((otpAt+60000-Date.now())/1000);b.disabled=w>0;b.textContent=w>0?'Resend code in '+w+'s':'Resend code'};
     t();otpTick=setInterval(t,1000);return}
   const up=authMode==='signup';
