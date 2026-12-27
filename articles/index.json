@@ -523,7 +523,15 @@
   "java-s25-t1-q1",
   "java-s25-t1-q2",
   "java-s25-t1-q3",
-  "java-s25-t1-q4"
+  "java-s25-t1-q4",
+  "java-s26-t1-q1",
+  "java-s26-t1-q2",
+  "java-s26-t1-q3",
+  "java-s26-t1-q4",
+  "java-s27-t1-q1",
+  "java-s27-t1-q2",
+  "java-s27-t1-q3",
+  "java-s27-t1-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -1049,6 +1057,14 @@
   "java-s25-t1-q1": "Strings, and why they never change",
   "java-s25-t1-q2": "The string pool",
   "java-s25-t1-q3": "Compile time or run time? The golden rule",
-  "java-s25-t1-q4": "Inside the String class"
+  "java-s25-t1-q4": "Inside the String class",
+  "java-s26-t1-q1": "String methods you will use every day",
+  "java-s26-t1-q2": "split, join, format and intern",
+  "java-s26-t1-q3": "StringBuilder: a string that can change",
+  "java-s26-t1-q4": "StringBuffer, and which one to use",
+  "java-s27-t1-q1": "Type safety, upcasting and downcasting",
+  "java-s27-t1-q2": "Generic classes: Box<T>",
+  "java-s27-t1-q3": "Two type parameters, and generic methods",
+  "java-s27-t1-q4": "Bounded types: T extends Number"
  }
 }
