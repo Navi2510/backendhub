@@ -1,24 +1,39 @@
 class Solution {
 public:
-    long long helper(const string& s, int i, long long num, int sign) {
-        if (i == (int)s.size() || !isdigit(s[i])) return sign * num;   // base case: digit khatam → result
-        num = num * 10 + (s[i] - '0');                                 // ek digit jodo
-        if (sign * num > INT_MAX) return INT_MAX;                      // overflow → jaldi stop
-        if (sign * num < INT_MIN) return INT_MIN;
-        return helper(s, i + 1, num, sign);   // agla digit agli call
-    }
-
     int myAtoi(string s) {
-        int i = 0, n = s.size();
+        int n = s.size(), i = 0;
 
-        while (i < n && s[i] == ' ') i++;   // Step 1: aage ke spaces skip
+        // Step 1: leading spaces skip
+        while (i < n && s[i] == ' ') i++;
+
+        // Step 2: sign check
         int sign = 1;
-
-        if (i < n && (s[i] == '+' || s[i] == '-')) {   // Step 2: optional sign
-            sign = s[i] == '-' ? -1 : 1;               // "-" → -1
+        if (i < n && (s[i] == '+' || s[i] == '-')) {
+            if (s[i] == '-') sign = -1;
             i++;
         }
 
-        return (int)helper(s, i, 0, sign);   // Step 3: digits recursion se
+        // Step 3: digits ka kaam recursion karega
+        return solve(s, i, 0, sign);
+    }
+
+    int solve(const string& s, int i, int num, int sign) {
+        // base case 1: string khatam
+        if (i == (int)s.size()) return sign * num;
+
+        // base case 2: non-digit mila
+        char ch = s[i];
+        if (ch < '0' || ch > '9') return sign * num;
+
+        int digit = ch - '0';
+        int limit = INT_MAX / 10;
+
+        // base case 3: overflow hone wala hai
+        if (num > limit || (num == limit && digit > 7)) {
+            return sign == 1 ? INT_MAX : INT_MIN;
+        }
+
+        // ye digit jod do, baaki string agli call dekhegi
+        return solve(s, i + 1, num * 10 + digit, sign);
     }
 };

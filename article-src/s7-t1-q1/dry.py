@@ -16,30 +16,31 @@ DRY = {"brute": {"input": 's = "  -123x"', "steps": it}, "optimal": {"input": 's
 # ===== recursion-tree dry runs (rectree) =====
 from rectree import RT, board
 from treesim import lst
-try:
-    DRY
-except NameError:
-    DRY = {}
-def S(x): return "[" + ",".join(map(str, x)) + "]"
 
-s = "  -123x"; i0 = 5; sign = -1
-t = RT("helper(i, num) calls; label = num / return value")
+s = " -2147483649"; sign = -1; LIMIT = 2147483647 // 10
+R = lambda v: "INT_MIN" if v == -2147483648 else ("INT_MAX" if v == 2147483647 else str(v))
+t = RT("solve(i, num) calls; label = num / return value")
 def h(i, num):
     t.call(f"i{i}", lab=f"num {num}")
-    ch = s[i] if i < len(s) else "end"
-    if i == len(s) or not s[i].isdigit():
-        t.snap(f"helper(i={i}, num={num}): s[{i}] = {ch!r} is not a digit → base case, return sign·num = {sign * num}", en="Base case: stop at the first non-digit.", hi="Base case: pehle non-digit pe ruko.", title=f"base i={i}",
-               arrays=[lst(list(s), "s", ptr={"i": i}, hl=[i] if i < len(s) else None)], vars={"i": i, "num": num, "sign": sign})
+    if i == len(s):
+        t.snap(f"solve(i={i}, num={num}): i == n → base case 1, return sign·num = {sign * num}", en="String over.", hi="String khatam.", title=f"base 1", arrays=[lst(list(s), "s", ptr={"i": i - 1})], vars={"i": i, "num": num})
         t.ret(f"ret {sign * num}"); return sign * num
-    nn = num * 10 + int(s[i])
-    t.snap(f"helper(i={i}, num={num}): digit {s[i]} → num = {num}·10 + {s[i]} = {nn}, call helper({i + 1}, {nn})", en="Add one digit, recurse on the next index.", hi="Ek digit jodo, agle index pe recursion.", title=f"digit {s[i]}",
-           arrays=[lst(list(s), "s", ptr={"i": i}, hl=[i])], vars={"i": i, "num": num, "sign": sign, "new num": nn})
+    ch = s[i]
+    if not ch.isdigit():
+        t.snap(f"solve(i={i}, num={num}): '{ch}' is not a digit → base case 2, return {sign * num}", en="First non-digit stops it.", hi="Pehla non-digit rok deta.", title="base 2", arrays=[lst(list(s), "s", ptr={"i": i}, hl=[i])], vars={"i": i, "num": num})
+        t.ret(f"ret {sign * num}"); return sign * num
+    d = int(ch)
+    if num > LIMIT or (num == LIMIT and d > 7):
+        r = 2147483647 if sign == 1 else -2147483648
+        why = f"num {num} > limit {LIMIT}" if num > LIMIT else f"num == limit {LIMIT} and digit {d} > 7"
+        t.snap(f"solve(i={i}, num={num}): {why} → num·10 + {d} = {num * 10 + d} won't fit → base case 3, return {r}", en="Overflow caught BEFORE multiplying.", hi="Multiply se PEHLE overflow pakda.", title="base 3: overflow", arrays=[lst(list(s), "s", ptr={"i": i}, hl=[i])], vars={"i": i, "num": num, "digit": d, "limit": LIMIT, "sign": sign})
+        t.ret(f"ret {R(r)}"); return r
+    nn = num * 10 + d
+    t.snap(f"solve(i={i}, num={num}): digit {d}, num ≤ limit → safe; call solve({i + 1}, {num}·10 + {d} = {nn})", en="Check first, then add the digit in the next call.", hi="Pehle check, phir digit agli call me.", title=f"digit {d}", arrays=[lst(list(s), "s", ptr={"i": i}, hl=[i])], vars={"i": i, "num": num, "digit": d, "limit": LIMIT})
     r = h(i + 1, nn)
-    t.label(f"ret {r}")
-    t.snap(f"back in helper(i={i}): child returned {r} → return {r}", en="The answer passes up unchanged.", hi="Answer bina badle upar jaata.", title=f"return {r}",
-           arrays=[lst(list(s), "s", ptr={"i": i})], vars={"i": i, "num": num, "return": r})
-    t.ret(f"ret {r}"); return r
-t.snap("spaces skipped (i = 2), sign '-' read (sign = −1, i = 3), now call helper(3, 0)", en="Pre-processing before the recursion.", hi="Recursion se pehle tayaari.", title="setup", arrays=[lst(list(s), "s", ptr={"i": 3})], vars={"i": 3, "sign": -1}, cur=None)
-res = h(3, 0)
-t.snap("helper(3, 0) returned −123", en="Answer −123.", hi="Answer −123.", final=True, vars={"answer": res}, cur=None)
-DRY["optimal"] = {"input": 's = "  -123x"', "steps": t.steps()}
+    t.label(f"ret {R(r)}")
+    t.ret(f"ret {R(r)}"); return r
+t.snap("skip 1 space (i = 1), '-' → sign = −1, i = 2; call solve(2, 0)", en="Pre-processing before the recursion.", hi="Recursion se pehle tayaari.", title="setup", arrays=[lst(list(s), "s", ptr={"i": 2})], vars={"i": 2, "sign": -1}, cur=None)
+res = h(2, 0)
+t.snap(f"every call just passes {res} up → answer INT_MIN", en="Clamped to INT_MIN.", hi="INT_MIN pe clamp.", final=True, vars={"answer": res}, cur=None)
+DRY["optimal"] = {"input": 's = " -2147483649"', "steps": t.steps()}
