@@ -43,4 +43,18 @@ def h(i, num):
 t.snap("skip 1 space (i = 1), '-' → sign = −1, i = 2; call solve(2, 0)", en="Pre-processing before the recursion.", hi="Recursion se pehle tayaari.", title="setup", arrays=[lst(list(s), "s", ptr={"i": 2})], vars={"i": 2, "sign": -1}, cur=None)
 res = h(2, 0)
 t.snap(f"every call just passes {res} up → answer INT_MIN", en="Clamped to INT_MIN.", hi="INT_MIN pe clamp.", final=True, vars={"answer": res}, cur=None)
-DRY["optimal"] = {"input": 's = " -2147483649"', "steps": t.steps()}
+DRY["better"] = {"input": 's = " -2147483649"', "steps": t.steps()}
+
+# ===== optimal: iterative int with pre-check =====
+S2 = list("-91283472332"); LIM = 214748364
+st = [step(arrays=[arr(S2, "s", ptr={"i": 0}, hl=[0])], vars={"sign": -1, "i": 1, "num": 0, "limit": LIM}, check="no spaces; '-' → sign = −1, i = 1", en="Sign read.", hi="Sign padha.", title="prefix")]
+num = 0
+for i in range(1, len(S2)):
+    d = int(S2[i])
+    if num > LIM or (num == LIM and d > 7):
+        st.append(step(arrays=[arr(S2, "s", ptr={"i": i}, hl=[i], ok=list(range(1, i)))], vars={"i": i, "digit": d, "num": num, "limit": LIM}, check=f"check: num {num} > limit {LIM} → num·10 + {d} would overflow → return INT_MIN", en="Caught BEFORE multiplying.", hi="Multiply se PEHLE pakda.", title=f"digit {d}: overflow"))
+        break
+    st.append(step(arrays=[arr(S2, "s", ptr={"i": i}, ok=list(range(1, i + 1)))], vars={"i": i, "digit": d, "num": num * 10 + d}, changed=["num"], check=f"check: {num} ≤ {LIM} → safe; num = {num}·10 + {d} = {num * 10 + d}", en="Check, then add.", hi="Check, phir jodo.", title=f"digit {d}"))
+    num = num * 10 + d
+st.append(step(vars={"answer": -2147483648}, final=True, check="answer = INT_MIN = −2147483648", en="Clamped.", hi="Clamp."))
+DRY["optimal"] = {"input": 's = "-91283472332"', "steps": st}

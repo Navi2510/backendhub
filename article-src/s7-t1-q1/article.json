@@ -49,12 +49,12 @@
    "key": "brute",
    "level": "brute",
    "name": {
-    "en": "Iterative parsing",
-    "hi": "Iterative parsing"
+    "en": "Iterative parsing (long + check after)",
+    "hi": "Iterative parsing (long + baad me check)"
    },
    "short": {
-    "en": "Loop",
-    "hi": "Loop"
+    "en": "Loop, long",
+    "hi": "Loop, long"
    },
    "intuition": {
     "en": "Walk the string once with an index: skip spaces, read the sign, then loop over digits doing `num = num * 10 + digit`. Use a `long` and check after every digit whether `sign * num` crossed a limit — if yes, return the limit immediately.",
@@ -139,8 +139,8 @@
    }
   },
   {
-   "key": "optimal",
-   "level": "optimal",
+   "key": "better",
+   "level": "better",
    "name": {
     "en": "Recursive digit reading (int + overflow pre-check)",
     "hi": "Recursive digit reading (int + overflow pre-check)"
@@ -234,6 +234,109 @@
      ]
     }
    }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Iterative, int only (overflow check before multiplying)",
+    "hi": "Iterative, sirf int (multiply se pehle overflow check)"
+   },
+   "short": {
+    "en": "Loop, int",
+    "hi": "Loop, int"
+   },
+   "intuition": {
+    "en": "This is the best version: the loop from the first approach plus the overflow check from the recursive one. Before `num = num * 10 + digit`, ask whether the result would pass 2147483647: it will exactly when `num > INT_MAX / 10`, or `num == INT_MAX / 10` and `digit > 7`. If so, return the limit for this sign. Because we never multiply unless it's safe, `num` stays a plain `int` — no `long`, no recursion stack, O(1) extra space.",
+    "hi": "Ye sabse best version hai: pehle approach ka loop + recursive wala overflow check. `num = num * 10 + digit` se pehle poochho: result 2147483647 cross karega? Tab hi karega jab `num > INT_MAX / 10`, ya `num == INT_MAX / 10` aur `digit > 7`. Aisa ho to sign ke hisaab se limit return. Safe na ho to multiply hi nahi karte, isliye `num` simple `int` rehta — na `long`, na recursion stack, O(1) extra space."
+   },
+   "algo": {
+    "en": [
+     "Skip leading spaces.",
+     "Read `+` / `-` into `sign`.",
+     "`num = 0`, `limit = INT_MAX / 10` (214748364).",
+     "While `s[i]` is a digit:",
+     "    `num > limit` or (`num == limit` and `digit > 7`) → return INT_MAX / INT_MIN by sign.",
+     "    `num = num * 10 + digit`, `i++`.",
+     "Return `sign * num`."
+    ],
+    "hi": [
+     "Aage ke spaces skip.",
+     "`+` / `-` se `sign`.",
+     "`num = 0`, `limit = INT_MAX / 10` (214748364).",
+     "Jab tak `s[i]` digit:",
+     "    `num > limit` ya (`num == limit` aur `digit > 7`) → sign ke hisaab se INT_MAX / INT_MIN.",
+     "    `num = num * 10 + digit`, `i++`.",
+     "`sign * num` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Loop over digits, check overflow BEFORE multiplying → int is enough, O(1) space.",
+    "hi": "Digits pe loop, multiply se PEHLE overflow check → int kaafi, O(1) space."
+   },
+   "pseudo": "function myAtoi(s):\n    i = 0; skip leading spaces\n    sign = 1; if s[i] is '+' or '-': set sign, i++\n    num = 0; limit = INT_MAX / 10          # 214748364\n    while i < n and s[i] is a digit:\n        digit = s[i] - '0'\n        if num > limit or (num == limit and digit > 7):\n            return sign == 1 ? INT_MAX : INT_MIN\n        num = num * 10 + digit\n        i++\n    return sign * num",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each character is looked at once (spaces, sign, digits).",
+     "hi": "Har character ek baar (spaces, sign, digits)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Only a few int variables — no long, no recursion stack.",
+     "hi": "Sirf kuch int variables — na long, na recursion stack."
+    }
+   },
+   "formula": {
+    "en": "**Three versions side by side** (all give the same answers):\n\n| | num type | overflow check | time | extra space |\n|---|---|---|---|---|\n| Iterative (brute) | `long` | after multiplying | O(n) | O(1) |\n| Recursive (better) | `int` | before multiplying | O(n) | O(n) stack |\n| **Iterative int (optimal)** | `int` | before multiplying | O(n) | **O(1)** |\n\n**The check in numbers** (limit = 214748364, INT_MAX = 214748364·10 + 7):\n\n| num | digit | num·10 + digit | action |\n|---|---|---|---|\n| 214748364 | 7 | 2147483647 | ✅ multiply, it fits exactly |\n| 214748364 | 8 | 2147483648 | ❌ return the limit |\n| 912834723 | 3 | 9128347233 | ❌ num > limit → return the limit |",
+    "hi": "**Teeno versions saath me** (sab same answer dete):\n\n| | num type | overflow check | time | extra space |\n|---|---|---|---|---|\n| Iterative (brute) | `long` | multiply ke baad | O(n) | O(1) |\n| Recursive (better) | `int` | multiply se pehle | O(n) | O(n) stack |\n| **Iterative int (optimal)** | `int` | multiply se pehle | O(n) | **O(1)** |\n\n**Check numbers me** (limit = 214748364, INT_MAX = 214748364·10 + 7):\n\n| num | digit | num·10 + digit | action |\n|---|---|---|---|\n| 214748364 | 7 | 2147483647 | ✅ multiply, exactly fit |\n| 214748364 | 8 | 2147483648 | ❌ limit return |\n| 912834723 | 3 | 9128347233 | ❌ num > limit → limit return |"
+   },
+   "approachBox": {
+    "en": {
+     "title": "loop + check before multiply",
+     "steps": [
+      [
+       "SPACES",
+       "skip leading spaces"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "CHECK",
+       "num > limit or (num == limit, digit > 7) → clamp"
+      ],
+      [
+       "ADD",
+       "num = num·10 + digit"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "loop + multiply se pehle check",
+     "steps": [
+      [
+       "SPACES",
+       "spaces skip"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "CHECK",
+       "num > limit ya (num == limit, digit > 7) → clamp"
+      ],
+      [
+       "ADD",
+       "num = num·10 + digit"
+      ]
+     ]
+    }
+   }
   }
  ],
  "compare": true,
@@ -273,12 +376,14 @@
   "en": [
    "Order: spaces → sign → digits.",
    "Clamp as soon as the value crosses a limit.",
-   "Recursive version: i and num become parameters; three base cases = end, non-digit, overflow (checked before multiplying)."
+   "Recursive version: i and num become parameters; three base cases = end, non-digit, overflow (checked before multiplying).",
+   "Best version: iterative with int, overflow checked before multiplying — O(n) time, O(1) space."
   ],
   "hi": [
    "Order: spaces → sign → digits.",
    "Value limit cross kare to turant clamp.",
-   "Recursive version: i aur num parameters; teen base cases = end, non-digit, overflow (multiply se pehle check)."
+   "Recursive version: i aur num parameters; teen base cases = end, non-digit, overflow (multiply se pehle check).",
+   "Best version: int wala iterative, multiply se pehle overflow check — O(n) time, O(1) space."
   ]
  },
  "firstPrinciples": {

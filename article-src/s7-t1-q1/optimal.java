@@ -14,27 +14,23 @@ class Solution {
             i++;
         }
 
-        // Step 3: digits ka kaam recursion karega
-        return solve(s, i, 0, sign);
-    }
+        int num = 0;
+        int limit = Integer.MAX_VALUE / 10;   // 214748364
 
-    private int solve(String s, int i, int num, int sign) {
-        // base case 1: string khatam
-        if (i == s.length()) return sign * num;
+        // Step 3: digits padho
+        while (i < n && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
 
-        // base case 2: non-digit mila
-        char ch = s.charAt(i);
-        if (ch < '0' || ch > '9') return sign * num;
+            // multiply karne se PEHLE overflow check
+            if (num > limit || (num == limit && digit > 7)) {
+                return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            }
 
-        int digit = ch - '0';
-        int limit = Integer.MAX_VALUE / 10;
-
-        // base case 3: overflow hone wala hai
-        if (num > limit || (num == limit && digit > 7)) {
-            return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            num = num * 10 + digit;
+            i++;
         }
 
-        // ye digit jod do, baaki string agli call dekhegi
-        return solve(s, i + 1, num * 10 + digit, sign);
+        // Step 4: sign lagao
+        return sign * num;
     }
 }
