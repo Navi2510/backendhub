@@ -363,7 +363,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .apphd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;color:#fff;background:var(--muted)}
 .tag.brute{background:#c2410c}.tag.better{background:#2563eb}.tag.optimal{background:#15803d}
-.drylbl{font-weight:700;margin:14px 0 4px;font-size:14px}.dryt td,.dryt th{font-size:13.5px;padding:6px 8px}.dryt tr.fin td{background:var(--doneBg)}
+.drylbl{font-weight:700;margin:14px 0 4px;font-size:14px}.dryt td,.dryt th{font-size:13.5px;padding:6px 8px}.dryt tr.dfin td{background:var(--doneBg)}.dryt th:first-child,.dryt td:first-child{width:1%;white-space:nowrap;text-align:center}.dryt th:last-child,.dryt td:last-child{min-width:150px}.dryt code{white-space:pre-wrap;word-break:break-word}
 .ascii{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;line-height:1.4}
 .lk{stroke:#64748b;stroke-width:1.6;fill:none}.lk.cy{stroke:#dc2626;stroke-dasharray:4 3}.nl{font:12px ui-monospace,monospace;fill:#94a3b8;dominant-baseline:middle}
 .fp li .ascii{margin:6px 0}
@@ -833,7 +833,7 @@ function dryTable(d){
   let h=`<div style="overflow-x:auto"><table class="tbl dryt"><tr><th>#</th>`+(hasP?`<th>${L('Pointers','Pointers')}</th>`:'')+(arrCh?`<th>${L('Array','Array')}</th>`:'')+(hasC?`<th>${st.some(x=>x.mem)?'Code':'Check'}</th>`:'')+(hasV?`<th>${L('State','State')}</th>`:'')+`<th>${L('What happens','Kya hua')}</th></tr>`;
   st.forEach((x,k)=>{const ar=x.arrays||[];
     const ps=ar.flatMap(a=>Object.entries(a.ptr||{}).map(([n,i])=>`${n}=${a.noix?a.vals[i]:i}`)).join(', ');
-    h+=`<tr${x.final?' class="fin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+(a.link?(a.vals.length?a.vals.join(a.link==='d'?' ⇄ ':' → ')+(a.cycle!=null?' ↺(back to index '+a.cycle+')':' → '+(a.end||'null')):(a.end||'null')):'['+a.vals.join(', ')+']')).join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
+    h+=`<tr${x.final?' class="dfin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+(a.link?(a.vals.length?a.vals.join(a.link==='d'?' ⇄ ':' → ')+(a.cycle!=null?' ↺(back to index '+a.cycle+')':' → '+(a.end||'null')):(a.end||'null')):'['+a.vals.join(', ')+']')).join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
   return h+'</table></div>';
 }
 // stack / heap picture: {stack:[[name,value]],heap:[{at,type,fields}]}
