@@ -21,19 +21,19 @@ except NameError:
 def S(x): return "[" + ",".join(map(str, x)) + "]"
 
 st = [3, 1, 2]
-t = RT("S = sortStack, I x = insertSorted(x); label = stack after the call (bottom → top)")
+t = RT("S = sortStack, I x = insert(x); label = stack after the call (bottom → top)")
 def ins(x):
     t.call(f"I{x}")
     if not st or st[-1] <= x:
         why = "empty" if not st else f"top {st[-1]} ≤ {x}"
         st.append(x)
-        t.snap(f"insertSorted({x}): {why} → push {x}", en="Insert here.", hi="Yahin insert.", title=f"push {x}", arrays=[lst(st, "stack (bottom → top)", hl=[len(st) - 1])], vars={"x": x})
+        t.snap(f"insert({x}): {why} → push {x}", en="Insert here.", hi="Yahin insert.", title=f"push {x}", arrays=[lst(st, "stack (bottom → top)", hl=[len(st) - 1])], vars={"x": x})
         t.ret(S(st)); return
     top = st.pop()
-    t.snap(f"insertSorted({x}): top {top} > {x} → pop {top}, insert {x} lower", en="Hold the bigger top aside.", hi="Bada top side me rakho.", title=f"hold {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"x": x, "top": top})
+    t.snap(f"insert({x}): top {top} > {x} → pop {top}, insert {x} lower", en="Hold the bigger top aside.", hi="Bada top side me rakho.", title=f"hold {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"x": x, "top": top})
     ins(x)
     st.append(top)
-    t.snap(f"back in insertSorted({x}): push held {top} back on top", en="Put the held top back.", hi="Held top wapas.", title=f"push {top}", arrays=[lst(st, "stack (bottom → top)", hl=[len(st) - 1])], vars={"x": x, "top": top})
+    t.snap(f"back in insert({x}): push held {top} back on top", en="Put the held top back.", hi="Held top wapas.", title=f"push {top}", arrays=[lst(st, "stack (bottom → top)", hl=[len(st) - 1])], vars={"x": x, "top": top})
     t.ret(S(st))
 def srt():
     t.call("S")
@@ -43,7 +43,7 @@ def srt():
     top = st.pop()
     t.snap(f"sortStack: pop {top}, sort the rest {S(st)} first", en="Take the top out, recurse.", hi="Top nikaalo, recursion.", title=f"pop {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"top": top})
     srt()
-    t.snap(f"back in sortStack: rest sorted {S(st)} → insertSorted({top})", en="Insert the held value in order.", hi="Held value order me daalo.", title=f"insert {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"top": top})
+    t.snap(f"back in sortStack: rest sorted {S(st)} → insert({top})", en="Insert the held value in order.", hi="Held value order me daalo.", title=f"insert {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"top": top})
     ins(top)
     t.ret(S(st))
 srt()
