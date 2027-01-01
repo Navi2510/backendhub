@@ -2,12 +2,21 @@ import java.util.*;
 
 class Solution {
     static final long MOD = 1_000_000_007L;
+
+    // iterative fast power: odd → ek x ans me, even → x square, n aadha
     private long power(long x, long n) {
-        if (n == 0) return 1;          // fast power: base case
-        long half = power(x, n / 2);   // aadha power ek baar
-        long res = half * half % MOD;
-        if (n % 2 == 1) res = res * x % MOD;   // odd → ek extra x
-        return res;
+        long ans = 1;
+        x %= MOD;
+        while (n > 0) {
+            if (n % 2 == 1) {
+                ans = ans * x % MOD;
+                n = n - 1;
+            } else {
+                x = x * x % MOD;
+                n = n / 2;
+            }
+        }
+        return ans;
     }
 
     public int countGoodNumbers(long n) {

@@ -11,7 +11,7 @@ o = [step(vars={"even": 3, "odd": 2}, check="even = (5+1)/2 = 3, odd = 5/2 = 2",
      rec(["p(4,2)", "p(4,1)"], vars={"ret": 4}, check="p(4,1) = 4", en="Now 4^2.", hi="Ab 4^2.", title="4^2"),
      rec(["p(4,2)"], vars={"ret": 16}, check="even: 4·4 = 16", en="4^2", hi="4^2", title="return"),
      step(vars={"answer": 2000}, final=True, check="125 · 16 % MOD = 2000", en="Same answer in O(log n).", hi="Same answer O(log n) me.")]
-DRY = {"brute": {"input": "n = 5", "steps": b}, "optimal": {"input": "n = 5", "steps": o}}
+DRY = {"brute": {"input": "n = 5", "steps": b}}
 
 # ===== recursion-tree dry runs (rectree) =====
 from rectree import RT, board
@@ -38,4 +38,26 @@ def pw(x, n):
 t.snap("n = 5 → even indices (0,2,4) = 3, odd indices (1,3) = 2 → answer = 5³ · 4²", en="Split into two powers.", hi="Do powers me baanto.", title="setup", vars={"n": 5, "even": 3, "odd": 2}, cur=None)
 a = pw(5, 3); b = pw(4, 2)
 t.snap(f"5³ · 4² = {a} · {b} = {a * b % MOD}", en="Multiply the two results.", hi="Dono results multiply.", final=True, vars={"answer": a * b % MOD}, cur=None)
-DRY["optimal"] = {"input": "n = 5", "steps": t.steps()}
+DRY["better"] = {"input": "n = 5", "steps": t.steps()}
+
+# ===== optimal (iterative power) and pair =====
+def loop(x, n, tag, st):
+    ans = 1
+    st.append(step(vars={"x": x, "n": n, "ans": ans}, check=f"power({x}, {n}) starts: ans = 1", en="Loop starts.", hi="Loop shuru.", title=f"{tag}: start"))
+    while n > 0:
+        if n % 2 == 1:
+            ans = ans * x % MOD; n -= 1
+            st.append(step(vars={"x": x, "n": n, "ans": ans}, changed=["ans", "n"], check=f"n odd → ans = ans·x = {ans}, n = {n}", en="Take one x.", hi="Ek x lo.", title=f"{tag}: odd"))
+        else:
+            x = x * x % MOD; n //= 2
+            st.append(step(vars={"x": x, "n": n, "ans": ans}, changed=["x", "n"], check=f"n even → x = x² = {x}, n = {n}", en="Square, halve.", hi="Square, aadha.", title=f"{tag}: even"))
+    return ans
+st = [step(vars={"n": 5, "even": 3, "odd": 2}, check="even = (5+1)/2 = 3, odd = 5/2 = 2", en="Count positions.", hi="Positions gino.", title="split")]
+p5 = loop(5, 3, "5³", st); p4 = loop(4, 2, "4²", st)
+st.append(step(vars={"answer": p5 * p4 % MOD}, final=True, check=f"{p5} · {p4} % MOD = {p5 * p4 % MOD}", en="Multiply the two powers.", hi="Dono powers multiply.", title="answer"))
+DRY["optimal"] = {"input": "n = 5", "steps": st}
+sp = [step(vars={"n": 5, "pairs": 2, "leftover": "yes (index 4)"}, check="pairs (0,1), (2,3) → n/2 = 2; index 4 left alone", en="Group into pairs of 20.", hi="20 ke pairs me group.", title="pairs")]
+r = loop(20, 2, "20²", sp)
+sp.append(step(vars={"ans": r, "n odd": "yes"}, check=f"n = 5 is odd → ans = {r} × 5 = {r * 5 % MOD}", en="Leftover even index.", hi="Bacha even index.", title="×5"))
+sp.append(step(vars={"answer": r * 5 % MOD}, final=True, check="20² × 5 = 2000", en="Same answer, one power.", hi="Same answer, ek power.", title="answer"))
+DRY["pair"] = {"input": "n = 5", "steps": sp}

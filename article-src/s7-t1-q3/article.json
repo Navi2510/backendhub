@@ -113,15 +113,15 @@
    }
   },
   {
-   "key": "optimal",
-   "level": "optimal",
+   "key": "better",
+   "level": "better",
    "name": {
-    "en": "Optimal — fast power with mod",
-    "hi": "Optimal — mod ke saath fast power"
+    "en": "Better — fast power (recursive)",
+    "hi": "Better — fast power (recursive)"
    },
    "short": {
-    "en": "O(log n)",
-    "hi": "O(log n)"
+    "en": "O(log n), stack",
+    "hi": "O(log n), stack"
    },
    "intuition": {
     "en": "The product is just 5^even · 4^odd where even = ⌈n/2⌉ and odd = ⌊n/2⌋. Compute both powers with recursive binary exponentiation (as in Pow(x, n)), taking `% MOD` at every multiplication.",
@@ -160,8 +160,8 @@
    "sc": {
     "v": "O(log n)",
     "why": {
-     "en": "Recursion depth.",
-     "hi": "Recursion depth."
+     "en": "Recursion depth ≈ log₂ n for each power.",
+     "hi": "Har power ke liye recursion depth ≈ log₂ n."
     }
    },
    "formula": {
@@ -192,6 +192,184 @@
       [
        "POWER",
        "5^even × 4^odd mod"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — fast power (iterative)",
+    "hi": "Optimal — fast power (iterative)"
+   },
+   "short": {
+    "en": "O(log n), O(1)",
+    "hi": "O(log n), O(1)"
+   },
+   "intuition": {
+    "en": "Same formula 5^even × 4^odd, but each power is computed with the loop from Pow(x, n): if n is odd put one x into `ans`, if n is even square x and halve n — taking `% MOD` after every multiplication. No recursion, so no stack.",
+    "hi": "Wahi formula 5^even × 4^odd, par har power Pow(x, n) wale loop se: n odd → ek x `ans` me, n even → x square, n aadha — har multiplication ke baad `% MOD`. Recursion nahi, to stack nahi."
+   },
+   "algo": {
+    "en": [
+     "`even = (n + 1) / 2`, `odd = n / 2`.",
+     "Return `power(5, even) * power(4, odd) % MOD`.",
+     "`power(x, n)`:",
+     "    `ans = 1`, `x %= MOD`.",
+     "    While `n > 0`:",
+     "        n odd → `ans = ans * x % MOD`, `n−−`.",
+     "        n even → `x = x * x % MOD`, `n /= 2`."
+    ],
+    "hi": [
+     "`even = (n + 1) / 2`, `odd = n / 2`.",
+     "`power(5, even) * power(4, odd) % MOD` return.",
+     "`power(x, n)`:",
+     "    `ans = 1`, `x %= MOD`.",
+     "    Jab tak `n > 0`:",
+     "        n odd → `ans = ans * x % MOD`, `n−−`.",
+     "        n even → `x = x * x % MOD`, `n /= 2`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Two powers with the Pow(x, n) loop, % MOD every time.",
+    "hi": "Pow(x, n) wale loop se do powers, har baar % MOD."
+   },
+   "pseudo": "function power(x, n):\n    ans = 1\n    while n > 0:\n        if n is odd: ans = ans * x % MOD; n = n - 1\n        else: x = x * x % MOD; n = n / 2\n    return ans\n\nfunction countGoodNumbers(n):\n    even = (n + 1) / 2; odd = n / 2\n    return power(5, even) * power(4, odd) % MOD",
+   "tc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "Each power loop halves n at least every two steps.",
+     "hi": "Har power loop me har do steps me n kam se kam aadha."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few long variables.",
+     "hi": "Kuch long variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two powers, loop",
+     "steps": [
+      [
+       "SPLIT",
+       "even = (n+1)/2, odd = n/2"
+      ],
+      [
+       "POWER",
+       "odd → ans·x, even → x², n/2 (mod)"
+      ],
+      [
+       "MULTIPLY",
+       "5^even · 4^odd % MOD"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do powers, loop",
+     "steps": [
+      [
+       "SPLIT",
+       "even = (n+1)/2, odd = n/2"
+      ],
+      [
+       "POWER",
+       "odd → ans·x, even → x², n/2 (mod)"
+      ],
+      [
+       "MULTIPLY",
+       "5^even · 4^odd % MOD"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "pair",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — one power of 20 (pairs)",
+    "hi": "Optimal — 20 ki ek power (pairs)"
+   },
+   "short": {
+    "en": "20^(n/2)",
+    "hi": "20^(n/2)"
+   },
+   "intuition": {
+    "en": "Group the indices in pairs: (0, 1), (2, 3), (4, 5), … Each pair is one even index and one odd index → 5 × 4 = **20** choices. There are n/2 full pairs, so the count is 20^(n/2). If n is odd, one even index is left alone at the end → multiply by 5. One fast power instead of two.",
+    "hi": "Indices ko pairs me baanto: (0, 1), (2, 3), (4, 5), … Har pair me ek even aur ek odd index → 5 × 4 = **20** choices. n/2 poore pairs, to count = 20^(n/2). n odd ho to end me ek even index akela bachta → ×5. Do ki jagah ek fast power."
+   },
+   "algo": {
+    "en": [
+     "`ans = power(20, n / 2)`.",
+     "If n is odd → `ans = ans * 5 % MOD`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`ans = power(20, n / 2)`.",
+     "n odd → `ans = ans * 5 % MOD`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Every (even, odd) pair gives 20 → 20^(n/2), ×5 if n is odd.",
+    "hi": "Har (even, odd) pair 20 deta → 20^(n/2), n odd ho to ×5."
+   },
+   "pseudo": "function power(x, n):\n    ans = 1\n    while n > 0:\n        if n is odd: ans = ans * x % MOD; n = n - 1\n        else: x = x * x % MOD; n = n / 2\n    return ans\n\nfunction countGoodNumbers(n):\n    ans = power(20, n / 2)\n    if n is odd: ans = ans * 5 % MOD\n    return ans",
+   "tc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "One power loop on n/2.",
+     "hi": "n/2 pe ek power loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "formula": {
+    "en": "**Same answer as 5^even × 4^odd**, just grouped differently:\n\n| n | 5^even × 4^odd | 20^(n/2) × (5 if odd) |\n|---|---|---|\n| 1 | 5¹ × 4⁰ = 5 | 20⁰ × 5 = 5 |\n| 4 | 5² × 4² = 400 | 20² = 400 |\n| 5 | 5³ × 4² = 2000 | 20² × 5 = 2000 |\n| 6 | 5³ × 4³ = 8000 | 20³ = 8000 |",
+    "hi": "**5^even × 4^odd jaisa hi answer**, bas alag group kiya:\n\n| n | 5^even × 4^odd | 20^(n/2) × (odd ho to 5) |\n|---|---|---|\n| 1 | 5¹ × 4⁰ = 5 | 20⁰ × 5 = 5 |\n| 4 | 5² × 4² = 400 | 20² = 400 |\n| 5 | 5³ × 4² = 2000 | 20² × 5 = 2000 |\n| 6 | 5³ × 4³ = 8000 | 20³ = 8000 |"
+   },
+   "approachBox": {
+    "en": {
+     "title": "pairs of 20",
+     "steps": [
+      [
+       "PAIR",
+       "(even, odd) = 5 × 4 = 20"
+      ],
+      [
+       "POWER",
+       "20^(n/2)"
+      ],
+      [
+       "LEFTOVER",
+       "n odd → × 5"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "20 ke pairs",
+     "steps": [
+      [
+       "PAIR",
+       "(even, odd) = 5 × 4 = 20"
+      ],
+      [
+       "POWER",
+       "20^(n/2)"
+      ],
+      [
+       "LEFTOVER",
+       "n odd → × 5"
       ]
      ]
     }
@@ -233,14 +411,16 @@
  ],
  "keyPoints": {
   "en": [
-   "Count = 5^⌈n/2⌉ · 4^⌊n/2⌋.",
-   "Fast power, mod at every multiplication.",
-   "O(log n) handles n = 10¹⁵."
+   "Each position is independent → multiply the choices: 5 for even indices, 4 for odd.",
+   "Answer = 5^((n+1)/2) × 4^(n/2) % MOD — fast power (recursive or iterative), O(log n).",
+   "Shortcut: 20^(n/2), × 5 if n is odd — one power only.",
+   "Take % MOD after every multiplication and use long."
   ],
   "hi": [
-   "Count = 5^⌈n/2⌉ · 4^⌊n/2⌋.",
-   "Fast power, har multiplication pe mod.",
-   "O(log n) n = 10¹⁵ handle karta."
+   "Har position independent → choices multiply: even index pe 5, odd pe 4.",
+   "Answer = 5^((n+1)/2) × 4^(n/2) % MOD — fast power (recursive ya iterative), O(log n).",
+   "Shortcut: 20^(n/2), n odd ho to × 5 — sirf ek power.",
+   "Har multiplication ke baad % MOD aur long use karo."
   ]
  },
  "firstPrinciples": {

@@ -1,12 +1,21 @@
 class Solution {
 public:
-    const long long MOD = 1e9 + 7;
+    const long long MOD = 1000000007LL;
+
+    // iterative fast power: odd → ek x ans me, even → x square, n aadha
     long long power(long long x, long long n) {
-        if (n == 0) return 1;               // fast power: base case
-        long long half = power(x, n / 2);   // aadha power ek baar
-        long long res = half * half % MOD;
-        if (n % 2 == 1) res = res * x % MOD;   // odd → ek extra x
-        return res;
+        long long ans = 1;
+        x %= MOD;
+        while (n > 0) {
+            if (n % 2 == 1) {
+                ans = ans * x % MOD;
+                n = n - 1;
+            } else {
+                x = x * x % MOD;
+                n = n / 2;
+            }
+        }
+        return ans;
     }
 
     int countGoodNumbers(long long n) {
