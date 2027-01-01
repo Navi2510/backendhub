@@ -11,30 +11,38 @@
   }
  ],
  "problem": {
-  "en": "A digit string is **good** if the digits at **even indices** (0, 2, 4, …) are **even** (0, 2, 4, 6, 8) and the digits at **odd indices** are **prime** (2, 3, 5, 7). Given `n` (up to 10¹⁵), count the good strings of length n (leading zeros allowed) and return the count modulo 10⁹ + 7.",
-  "hi": "Digit string **good** hai agar **even indices** (0, 2, 4, …) pe digits **even** (0, 2, 4, 6, 8) hon aur **odd indices** pe digits **prime** (2, 3, 5, 7) hon. `n` diya hai (10¹⁵ tak); length n ki good strings count karo (leading zeros allowed) aur count modulo 10⁹ + 7 return karo."
+  "en": "Count how many **good** digit strings of length `n` exist, modulo 10⁹ + 7 (`n` can be as large as 10¹⁵, leading zeros allowed). A string is good when:\n\n• every **even index** (0, 2, 4, …) has an **even digit**: 0, 2, 4, 6, 8\n• every **odd index** (1, 3, 5, …) has a **prime digit**: 2, 3, 5, 7",
+  "hi": "`n` length ki kitni **good** digit strings ban sakti hain, wo count karo, modulo 10⁹ + 7 (`n` 10¹⁵ tak ho sakta, leading zeros allowed). String good tab hai jab:\n\n• har **even index** (0, 2, 4, …) pe **even digit** ho: 0, 2, 4, 6, 8\n• har **odd index** (1, 3, 5, …) pe **prime digit** ho: 2, 3, 5, 7"
  },
  "examples": [
   {
    "input": "n = 1",
    "output": "5",
    "explain": {
-    "en": "Only index 0 (even): 5 choices — 0, 2, 4, 6, 8.",
-    "hi": "Sirf index 0 (even): 5 choices — 0, 2, 4, 6, 8."
+    "en": "Only index 0 (even) → 5 choices: 0, 2, 4, 6, 8.",
+    "hi": "Sirf index 0 (even) → 5 choices: 0, 2, 4, 6, 8."
    }
   },
   {
    "input": "n = 4",
    "output": "400",
    "explain": {
-    "en": "Indices 0, 2 have 5 choices each; indices 1, 3 have 4 each: 5·4·5·4 = 400.",
-    "hi": "Index 0, 2 pe 5-5 choices; index 1, 3 pe 4-4: 5·4·5·4 = 400."
+    "en": "5 × 4 × 5 × 4 = 400.",
+    "hi": "5 × 4 × 5 × 4 = 400."
+   }
+  },
+  {
+   "input": "n = 5",
+   "output": "2000",
+   "explain": {
+    "en": "5 × 4 × 5 × 4 × 5 = 2000.",
+    "hi": "5 × 4 × 5 × 4 × 5 = 2000."
    }
   }
  ],
  "understand": {
-  "en": "```\n index : 0  1  2  3  4\n type  : E  P  E  P  E\n choices 5 ×4 ×5 ×4 ×5  = 5^3 · 4^2\n even positions = ceil(n/2), odd positions = floor(n/2)\n```\nIntuition example: n = 5.",
-  "hi": "```\n index : 0  1  2  3  4\n type  : E  P  E  P  E\n choices 5 ×4 ×5 ×4 ×5  = 5^3 · 4^2\n even positions = ceil(n/2), odd positions = floor(n/2)\n```\nIntuition example: n = 5."
+  "en": "The rule depends on the **index**:\n\n```\nindex:    0      1      2      3      4\ntype:    even   odd    even   odd    even\ndigit:   even   prime  even   prime  even\noptions:  5      4      5      4      5\n```\n\n• Even index → even digit: `0, 2, 4, 6, 8` → **5 choices**\n• Odd index → prime digit: `2, 3, 5, 7` → **4 choices**\n\n```\n\"2582\" → 2 ✅  5 ✅  8 ✅  2 ✅  → good\n\"3245\" → index 0 has 3, not even ❌ → not good\n```\n\nEvery position is chosen independently, so just **multiply**:\n\n```\nn = 1 → 5                  = 5\nn = 4 → 5 × 4 × 5 × 4      = 400\nn = 5 → 5 × 4 × 5 × 4 × 5  = 2000\n```\n\nSo the formula is:\n\n```\nAnswer = 5^(even indices) × 4^(odd indices)   % (10^9 + 7)\n\neven indices = (n + 1) / 2      odd indices = n / 2\nn = 4 → 2 and 2   → 5² × 4² = 25 × 16 = 400\nn = 5 → 3 and 2   → 5³ × 4² = 125 × 16 = 2000\n```\n\nThis is just the **Pow(x, n)** question, with a mod 🔥",
+  "hi": "Rule index pe depend karta hai:\n\n```\nindex:    0      1      2      3      4\ntype:    even   odd    even   odd    even\ndigit:   even   prime  even   prime  even\noptions:  5      4      5      4      5\n```\n\n• Even index pe even digit: `0, 2, 4, 6, 8` → **5 choices**\n• Odd index pe prime digit: `2, 3, 5, 7` → **4 choices**\n\n```\n\"2582\" → 2 ✅  5 ✅  8 ✅  2 ✅  → good\n\"3245\" → index 0 pe 3 even nahi hai ❌ → good nahi\n```\n\nHar position ki choice independent hai, isliye bas **multiply** karo:\n\n```\nn = 1 → 5                  = 5\nn = 4 → 5 × 4 × 5 × 4      = 400\nn = 5 → 5 × 4 × 5 × 4 × 5  = 2000\n```\n\nTo formula:\n\n```\nAnswer = 5^(even indices) × 4^(odd indices)   % (10^9 + 7)\n\neven indices = (n + 1) / 2      odd indices = n / 2\nn = 4 → 2 aur 2   → 5² × 4² = 25 × 16 = 400\nn = 5 → 3 aur 2   → 5³ × 4² = 125 × 16 = 2000\n```\n\nYe **Pow(x, n)** wala hi question hai, bas mod ke saath 🔥"
  },
  "approaches": [
   {
@@ -236,7 +244,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "Take **n = 4**.\n1. **What do we want?** Count digit strings of length 4 where even indices (0, 2) hold an even digit (0, 2, 4, 6, 8 → 5 choices) and odd indices (1, 3) hold a prime (2, 3, 5, 7 → 4 choices) → 5 × 4 × 5 × 4 = 400.\n2. **Brute:** multiply 5, 4, 5, 4, … one index at a time (mod 10⁹+7) → O(n). n can be 10¹⁵ → too slow.\n3. **Unused fact:** the product is just 5^(even count) × 4^(odd count). For n = 4: even positions = (4 + 1)/2 = 2, odd = 4/2 = 2 → 5² × 4² = 25 × 16 = 400.\n4. **Fast power (like Pow(x, n)) with mod:** each power in O(log n).\n5. **Cost:** O(log n).",
-  "hi": "**n = 4** lete hain.\n1. **Chahiye kya?** Length 4 ki digit strings gino jahan even indices (0, 2) pe even digit (0, 2, 4, 6, 8 → 5 choices) aur odd indices (1, 3) pe prime (2, 3, 5, 7 → 4 choices) → 5 × 4 × 5 × 4 = 400.\n2. **Brute:** ek-ek index pe 5, 4, 5, 4, … multiply (mod 10⁹+7) → O(n). n 10¹⁵ tak → bahut slow.\n3. **Jo fact use nahi kiya:** product bas 5^(even count) × 4^(odd count). n = 4: even positions = (4 + 1)/2 = 2, odd = 4/2 = 2 → 5² × 4² = 25 × 16 = 400.\n4. **Fast power (Pow(x, n) jaisa) mod ke saath:** har power O(log n).\n5. **Cost:** O(log n)."
+  "en": "Take **n = 5**.\n1. **What do we want?** The number of strings `E P E P E` (E = even digit, P = prime digit).\n2. **Count choices per position:** E has 5, P has 4 → 5 × 4 × 5 × 4 × 5 = 2000.\n3. **Brute:** multiply position by position → O(n). But n can be 10¹⁵, far too slow.\n4. **Group the same numbers:** three 5s and two 4s → 5³ × 4² — two powers.\n5. **Fast power (Pow(x, n)) with % MOD** → each power in O(log n).",
+  "hi": "**n = 5** lo.\n1. **Chahiye kya?** `E P E P E` jaisi strings ki ginti (E = even digit, P = prime digit).\n2. **Har position ki choices:** E ke 5, P ke 4 → 5 × 4 × 5 × 4 × 5 = 2000.\n3. **Brute:** ek-ek position multiply → O(n). Par n 10¹⁵ tak, bahut slow.\n4. **Same numbers group karo:** teen 5 aur do 4 → 5³ × 4² — bas do powers.\n5. **Fast power (Pow(x, n)) % MOD ke saath** → har power O(log n)."
  }
 }
