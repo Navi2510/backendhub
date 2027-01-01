@@ -741,7 +741,7 @@ function svgArrays(arrs){
   const H=34,G=4,LW=arrs.some(a=>a.name)?Math.max(46,8+7*Math.max(...arrs.map(a=>(a.name||'').length))):6;let y=0,body='',w=0;
   arrs.forEach(a=>{
     const C=Math.max(H,12+9*Math.max(1,...a.vals.map(x=>String(x).length)));
-    const v=a.vals,ptr=a.ptr||{},hlS=new Set(a.hl||[]),ok=new Set(a.ok||[]),dim=new Set(a.dim||[]);
+    const emp=!a.link&&(a.vals.length===0||(a.vals.length===1&&a.vals[0]==='∅')),v=emp?[]:a.vals,ptr=a.ptr||{},hlS=new Set(a.hl||[]),ok=new Set(a.ok||[]),dim=new Set(a.dim||[]);
     const lk=a.link,G2=lk?30:G,cyc=(a.cycle!=null&&a.cycle>=0)?a.cycle:-1,endTxt=lk?(cyc>=0?'':(a.end||'null')):'';
     w=Math.max(w,LW+v.length*(C+G2)+(endTxt?40:0));
     y+=12;
@@ -754,6 +754,7 @@ function svgArrays(arrs){
       if(cyc>=0&&v.length){const xa=LW+(v.length-1)*(C+G2)+C/2,xb=LW+cyc*(C+G2)+C/2,yb=y+H;body+=`<path class="lk cy" d="M${xa} ${yb} L${xa} ${yb+12} L${xb} ${yb+12} L${xb} ${yb+3}" marker-end="url(#ah)"/>`}}
     v.forEach((x,i)=>{const cx=LW+i*(C+G2);
       body+=`${a.noix?'':`<text class="ix" x="${cx+C/2}" y="${y-3}">${i}</text>`}<rect class="cell${hlS.has(i)?' hl':ok.has(i)?' ok':''}${dim.has(i)?' dim':''}" x="${cx}" y="${y}" width="${C}" height="${H}" rx="6"/><text class="cv" x="${cx+C/2}" y="${y+H/2}">${esc(String(x))}</text>`});
+    if(emp){body+=`<text class="cv" x="${LW+14}" y="${y+H/2}">[ ]</text>`;w=Math.max(w,LW+40)}
     y+=H+(cyc>=0?14:0);
     const ps={};Object.entries(ptr).forEach(([k,i])=>{(ps[i]=ps[i]||[]).push(k)});
     const ks=Object.keys(ps);
@@ -833,7 +834,7 @@ function dryTable(d){
   let h=`<div style="overflow-x:auto"><table class="tbl dryt"><tr><th>#</th>`+(hasP?`<th>${L('Pointers','Pointers')}</th>`:'')+(arrCh?`<th>${L('Array','Array')}</th>`:'')+(hasC?`<th>${st.some(x=>x.mem)?'Code':'Check'}</th>`:'')+(hasV?`<th>${L('State','State')}</th>`:'')+`<th>${L('What happens','Kya hua')}</th></tr>`;
   st.forEach((x,k)=>{const ar=x.arrays||[];
     const ps=ar.flatMap(a=>Object.entries(a.ptr||{}).map(([n,i])=>`${n}=${a.noix?a.vals[i]:i}`)).join(', ');
-    h+=`<tr${x.final?' class="dfin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+(a.link?(a.vals.length?a.vals.join(a.link==='d'?' ⇄ ':' → ')+(a.cycle!=null?' ↺(back to index '+a.cycle+')':' → '+(a.end||'null')):(a.end||'null')):'['+a.vals.join(', ')+']')).join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
+    h+=`<tr${x.final?' class="dfin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+(a.link?(a.vals.length?a.vals.join(a.link==='d'?' ⇄ ':' → ')+(a.cycle!=null?' ↺(back to index '+a.cycle+')':' → '+(a.end||'null')):(a.end||'null')):((a.vals.length===0||(a.vals.length===1&&a.vals[0]==='∅'))?'[ ]':'['+a.vals.join(', ')+']'))).join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
   return h+'</table></div>';
 }
 // stack / heap picture: {stack:[[name,value]],heap:[{at,type,fields}]}
