@@ -22,18 +22,33 @@ except NameError:
     DRY = {}
 def S(x): return "[" + ",".join(map(str, x)) + "]"
 
-t = RT("power(x, n) calls; label = return value")
+t = RT("solve(x, n) calls; label = return value")
 X = 2
 def pw(n):
     t.call(f"n{n}")
     if n == 0:
-        t.snap(f"power(2, 0): n == 0 → return 1", en="Base case x⁰ = 1.", hi="Base case x⁰ = 1.", title="base", vars={"x": X, "n": n})
+        t.snap(f"solve(2, 0): n == 0 → return 1", en="Base case x⁰ = 1.", hi="Base case x⁰ = 1.", title="base", vars={"x": X, "n": n})
         t.ret("ret 1"); return 1
-    t.snap(f"power(2, {n}): need half = power(2, {n} / 2 = {n // 2})", en="Go down with n / 2.", hi="n / 2 ke saath neeche.", title=f"call n={n}", vars={"x": X, "n": n, "n / 2": n // 2})
+    t.snap(f"solve(2, {n}): need half = solve(2, {n} / 2 = {n // 2})", en="Go down with n / 2.", hi="n / 2 ke saath neeche.", title=f"call n={n}", vars={"x": X, "n": n, "n / 2": n // 2})
     half = pw(n // 2)
     r = half * half * (X if n % 2 else 1)
-    t.snap(f"back in power(2, {n}): half = {half}; n {'odd' if n % 2 else 'even'} → " + (f"{half}·{half}·2 = {r}" if n % 2 else f"{half}·{half} = {r}"), en="Square the half (one extra x if n is odd).", hi="Half ka square (n odd ho to ek extra x).", title=f"return {r}", vars={"x": X, "n": n, "half": half, "return": r})
+    t.snap(f"back in solve(2, {n}): half = {half}; n {'odd' if n % 2 else 'even'} → " + (f"{half}·{half}·2 = {r}" if n % 2 else f"{half}·{half} = {r}"), en="Square the half (one extra x if n is odd).", hi="Half ka square (n odd ho to ek extra x).", title=f"return {r}", vars={"x": X, "n": n, "half": half, "return": r})
     t.ret(f"ret {r}"); return r
 r = pw(10)
-t.snap("power(2, 10) = 1024 after only 5 calls", en="log₂(10) + 1 calls instead of 10 multiplications.", hi="10 multiplications ki jagah log₂(10) + 1 calls.", final=True, vars={"answer": r}, cur=None)
-DRY["optimal"] = {"input": "x = 2, n = 10", "steps": t.steps()}
+t.snap("solve(2, 10) = 1024 after only 5 calls", en="log₂(10) + 1 calls instead of 10 multiplications.", hi="10 multiplications ki jagah log₂(10) + 1 calls.", final=True, vars={"answer": r}, cur=None)
+DRY["better"] = {"input": "x = 2, n = 10", "steps": t.steps()}
+
+# ===== optimal: iterative binary exponentiation =====
+from dryhelp import step
+ans, x, N = 1.0, 2.0, 10
+fm = lambda v: str(int(v)) if v == int(v) else str(v)
+st = [step(vars={"ans": 1, "x": 2, "N": 10}, check="N = |n| = 10, ans = 1", en="Start: ans · x^N = 1024.", hi="Shuru: ans · x^N = 1024.", title="start")]
+while N > 0:
+    if N % 2 == 1:
+        ans *= x; N -= 1
+        st.append(step(vars={"ans": fm(ans), "x": fm(x), "N": N, "ans·x^N": fm(ans * x ** N)}, changed=["ans", "N"], check=f"N odd → ans = ans·x = {fm(ans)}, N = {N}", en="Move one x into the answer.", hi="Ek x answer me.", title="odd"))
+    else:
+        x *= x; N //= 2
+        st.append(step(vars={"ans": fm(ans), "x": fm(x), "N": N, "ans·x^N": fm(ans * x ** N)}, changed=["x", "N"], check=f"N even → x = x² = {fm(x)}, N = N/2 = {N}", en="Square the base, halve the power.", hi="Base square, power aadhi.", title="even"))
+st.append(step(vars={"answer": fm(ans)}, final=True, check="N = 0 → n ≥ 0, return ans = 1024 (6 steps instead of 10 multiplications)", en="Done.", hi="Done."))
+DRY["optimal"] = {"input": "x = 2, n = 10", "steps": st}

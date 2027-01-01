@@ -115,35 +115,37 @@
    }
   },
   {
-   "key": "optimal",
-   "level": "optimal",
+   "key": "better",
+   "level": "better",
    "name": {
-    "en": "Optimal — binary exponentiation (recursive)",
-    "hi": "Optimal — binary exponentiation (recursive)"
+    "en": "Better — binary exponentiation (recursive)",
+    "hi": "Better — binary exponentiation (recursive)"
    },
    "short": {
     "en": "O(log n)",
     "hi": "O(log n)"
    },
    "intuition": {
-    "en": "xⁿ = (x^(n/2))² when n is even and (x^(n/2))² · x when n is odd. So compute `half = power(x, n/2)` **once**, square it, and multiply by x if n is odd. Each call halves n, so there are only about log₂ n calls.",
-    "hi": "n even ho to xⁿ = (x^(n/2))², odd ho to (x^(n/2))² · x. To `half = power(x, n/2)` **ek baar** nikalo, square karo, aur n odd ho to x se multiply. Har call n aadha karti, to sirf lagbhag log₂ n calls."
+    "en": "xⁿ = (x^(n/2))² when n is even and (x^(n/2))² · x when n is odd. Make the power positive first (`N = |n|` as a long), compute `half = solve(x, N/2)` **once**, square it, and multiply by x if N is odd. Each call halves N, so there are only about log₂ N calls. For a negative n, take the reciprocal **at the end**: `1.0 / ans`.",
+    "hi": "n even ho to xⁿ = (x^(n/2))², odd ho to (x^(n/2))² · x. Pehle power positive karo (`N = |n|`, long me), `half = solve(x, N/2)` **ek baar** nikalo, square karo, aur N odd ho to x se multiply. Har call N aadha karti, to sirf lagbhag log₂ N calls. n negative ho to reciprocal **end me** lo: `1.0 / ans`."
    },
    "algo": {
     "en": [
-     "`N = (long) n`; if `N < 0`: `x = 1/x`, `N = −N`.",
-     "Return `power(x, N)`:",
-     "    If `N == 0` → return 1.",
-     "    `half = power(x, N / 2)`.",
-     "    If N even → return `half * half`.",
+     "`N = (long) n`; if `N < 0`: `N = −N`.",
+     "`ans = solve(x, N)`; return `n < 0 ? 1.0 / ans : ans`.",
+     "`solve(x, n)`:",
+     "    If `n == 0` → return 1.",
+     "    `half = solve(x, n / 2)`.",
+     "    n even → return `half * half`.",
      "    Else → return `half * half * x`."
     ],
     "hi": [
-     "`N = (long) n`; `N < 0`: `x = 1/x`, `N = −N`.",
-     "`power(x, N)` return:",
-     "    `N == 0` → 1 return.",
-     "    `half = power(x, N / 2)`.",
-     "    N even → `half * half` return.",
+     "`N = (long) n`; `N < 0`: `N = −N`.",
+     "`ans = solve(x, N)`; `n < 0 ? 1.0 / ans : ans` return.",
+     "`solve(x, n)`:",
+     "    `n == 0` → 1 return.",
+     "    `half = solve(x, n / 2)`.",
+     "    n even → `half * half` return.",
      "    Warna → `half * half * x` return."
     ]
    },
@@ -151,7 +153,7 @@
     "en": "Square the half; extra x when odd.",
     "hi": "Half ka square; odd ho to extra x."
    },
-   "pseudo": "function power(x, N):\n    if N == 0: return 1\n    half = power(x, N / 2)\n    if N % 2 == 0: return half * half\n    return half * half * x\n\nfunction myPow(x, n):\n    N = long(n)\n    if N < 0: x = 1 / x; N = -N\n    return power(x, N)",
+   "pseudo": "function solve(x, n):\n    if n == 0: return 1\n    half = solve(x, n / 2)\n    if n % 2 == 0: return half * half\n    return half * half * x\n\nfunction myPow(x, n):\n    N = long(n); if N < 0: N = -N\n    ans = solve(x, N)\n    return n < 0 ? 1 / ans : ans",
    "tc": {
     "v": "O(log n)",
     "why": {
@@ -167,8 +169,8 @@
     }
    },
    "formula": {
-    "en": "**Derivation:** for even n, xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). For odd n, n = 2·⌊n/2⌋ + 1, so xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` gives ⌊n/2⌋ in both cases.\n\n**Why log n:** n → n/2 → n/4 → … → 0 takes ⌊log₂ n⌋ + 1 steps. For n = 2³¹ − 1 that is 31 calls instead of 2 billion multiplications.\n\n**Important:** call `power(x, n/2)` once and reuse it. Writing `power(x, n/2) * power(x, n/2)` makes two calls each time → back to O(n).",
-    "hi": "**Derivation:** even n pe xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). Odd n pe n = 2·⌊n/2⌋ + 1, to xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` dono cases me ⌊n/2⌋ deta.\n\n**log n kyun:** n → n/2 → n/4 → … → 0 me ⌊log₂ n⌋ + 1 steps. n = 2³¹ − 1 pe 2 billion multiplications ki jagah 31 calls.\n\n**Important:** `power(x, n/2)` ek baar call karke reuse karo. `power(x, n/2) * power(x, n/2)` likhne se har baar do calls → wapas O(n)."
+    "en": "**Derivation:** for even n, xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). For odd n, n = 2·⌊n/2⌋ + 1, so xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` gives ⌊n/2⌋ in both cases.\n\n**Why log n:** n → n/2 → n/4 → … → 0 takes ⌊log₂ n⌋ + 1 steps. For n = 2³¹ − 1 that is 31 calls instead of 2 billion multiplications.\n\n**Important:** call `solve(x, n/2)` once and reuse it. Writing `solve(x, n/2) * solve(x, n/2)` makes two calls each time → back to O(n).\n\n**Why `1.0 / ans` at the end and not `x = 1/x` at the start:** `1/x` is already rounded, and that tiny error gets multiplied ~|n| times. For x = 1.00001, n = −2147483648 that adds up to an error of about 3.5·10⁻⁵ — enough to fail LeetCode. Computing xᴺ first and dividing once keeps just one rounding.",
+    "hi": "**Derivation:** even n pe xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). Odd n pe n = 2·⌊n/2⌋ + 1, to xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` dono cases me ⌊n/2⌋ deta.\n\n**log n kyun:** n → n/2 → n/4 → … → 0 me ⌊log₂ n⌋ + 1 steps. n = 2³¹ − 1 pe 2 billion multiplications ki jagah 31 calls.\n\n**Important:** `solve(x, n/2)` ek baar call karke reuse karo. `solve(x, n/2) * solve(x, n/2)` likhne se har baar do calls → wapas O(n).\n\n**`x = 1/x` shuru me nahi, `1.0 / ans` end me kyun:** `1/x` pehle se rounded hota, aur wo chhota error ~|n| baar multiply hota. x = 1.00001, n = −2147483648 pe ye lagbhag 3.5·10⁻⁵ error ban jaata — LeetCode fail. Pehle xᴺ nikaalke ek baar divide karo to sirf ek rounding."
    },
    "approachBox": {
     "en": {
@@ -180,11 +182,15 @@
       ],
       [
        "HALF",
-       "half = pow(x, n/2)"
+       "half = solve(x, n/2)"
       ],
       [
        "COMBINE",
        "even → half², odd → half²·x"
+      ],
+      [
+       "SIGN",
+       "n < 0 → 1 / ans"
       ]
      ]
     },
@@ -197,11 +203,108 @@
       ],
       [
        "HALF",
-       "half = pow(x, n/2)"
+       "half = solve(x, n/2)"
       ],
       [
        "COMBINE",
        "even → half², odd → half²·x"
+      ],
+      [
+       "SIGN",
+       "n < 0 → 1 / ans"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — binary exponentiation (iterative)",
+    "hi": "Optimal — binary exponentiation (iterative)"
+   },
+   "short": {
+    "en": "O(log n), O(1)",
+    "hi": "O(log n), O(1)"
+   },
+   "intuition": {
+    "en": "Same idea without recursion. Keep `ans = 1` and shrink N: if N is **odd**, move one x into the answer (`ans *= x`, `N -= 1`); if N is **even**, square the base and halve the power (`x = x * x`, `N /= 2`) — because x^N = (x²)^(N/2). The value `ans · x^N` never changes, and N reaches 0 in at most about 2·log₂ N steps, so at the end `ans` is the answer. No call stack → O(1) space.",
+    "hi": "Wahi idea, bina recursion. `ans = 1` rakho aur N chhota karo: N **odd** → ek x answer me (`ans *= x`, `N -= 1`); N **even** → base ka square, power aadhi (`x = x * x`, `N /= 2`) — kyunki x^N = (x²)^(N/2). `ans · x^N` ki value kabhi nahi badalti, aur N lagbhag 2·log₂ N steps me 0 ho jaata, to end me `ans` hi answer. Call stack nahi → O(1) space."
+   },
+   "algo": {
+    "en": [
+     "`N = (long) n`; if `N < 0`: `N = −N`.",
+     "`ans = 1.0`.",
+     "While `N > 0`:",
+     "    N odd → `ans = ans * x`, `N = N − 1`.",
+     "    N even → `x = x * x`, `N = N / 2`.",
+     "Return `n < 0 ? 1.0 / ans : ans`."
+    ],
+    "hi": [
+     "`N = (long) n`; `N < 0`: `N = −N`.",
+     "`ans = 1.0`.",
+     "Jab tak `N > 0`:",
+     "    N odd → `ans = ans * x`, `N = N − 1`.",
+     "    N even → `x = x * x`, `N = N / 2`.",
+     "`n < 0 ? 1.0 / ans : ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Odd → take one x into ans; even → square x, halve N.",
+    "hi": "Odd → ek x ans me; even → x square, N aadha."
+   },
+   "pseudo": "function myPow(x, n):\n    N = long(n); if N < 0: N = -N\n    ans = 1\n    while N > 0:\n        if N % 2 == 1: ans = ans * x; N = N - 1\n        else: x = x * x; N = N / 2\n    return n < 0 ? 1 / ans : ans",
+   "tc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "Every two steps at least halve N (odd → even → half).",
+     "hi": "Har do steps me N kam se kam aadha (odd → even → aadha)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Just ans, x and N — no recursion stack.",
+     "hi": "Sirf ans, x aur N — recursion stack nahi."
+    }
+   },
+   "formula": {
+    "en": "**Why it works — the invariant `ans · x^N` stays the same** (x = 2, n = 10, target 1024):\n\n| step | ans | x | N | ans · x^N |\n|---|---|---|---|---|\n| start | 1 | 2 | 10 | 1 · 2¹⁰ = 1024 |\n| even | 1 | 4 | 5 | 1 · 4⁵ = 1024 |\n| odd | 4 | 4 | 4 | 4 · 4⁴ = 1024 |\n| even | 4 | 16 | 2 | 4 · 16² = 1024 |\n| even | 4 | 256 | 1 | 4 · 256 = 1024 |\n| odd | 1024 | 256 | 0 | 1024 · 1 = 1024 |\n\n**Recursive vs iterative:** same O(log n) time; the recursive one keeps ~log₂ n frames on the stack (O(log n) space), the loop keeps three variables (O(1)).",
+    "hi": "**Kyun chalta — `ans · x^N` hamesha same rehta** (x = 2, n = 10, target 1024):\n\n| step | ans | x | N | ans · x^N |\n|---|---|---|---|---|\n| start | 1 | 2 | 10 | 1 · 2¹⁰ = 1024 |\n| even | 1 | 4 | 5 | 1 · 4⁵ = 1024 |\n| odd | 4 | 4 | 4 | 4 · 4⁴ = 1024 |\n| even | 4 | 16 | 2 | 4 · 16² = 1024 |\n| even | 4 | 256 | 1 | 4 · 256 = 1024 |\n| odd | 1024 | 256 | 0 | 1024 · 1 = 1024 |\n\n**Recursive vs iterative:** dono O(log n) time; recursive stack pe ~log₂ n frames rakhta (O(log n) space), loop sirf teen variables (O(1))."
+   },
+   "approachBox": {
+    "en": {
+     "title": "odd → take x, even → square",
+     "steps": [
+      [
+       "ODD",
+       "ans *= x, N −= 1"
+      ],
+      [
+       "EVEN",
+       "x = x², N /= 2"
+      ],
+      [
+       "SIGN",
+       "n < 0 → 1 / ans"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "odd → x lo, even → square",
+     "steps": [
+      [
+       "ODD",
+       "ans *= x, N −= 1"
+      ],
+      [
+       "EVEN",
+       "x = x², N /= 2"
+      ],
+      [
+       "SIGN",
+       "n < 0 → 1 / ans"
       ]
      ]
     }
@@ -222,8 +325,8 @@
   },
   {
    "m": {
-    "en": "Calling power(x, n/2) twice",
-    "hi": "power(x, n/2) do baar call"
+    "en": "Calling solve(x, n/2) twice",
+    "hi": "solve(x, n/2) do baar call"
    },
    "f": {
     "en": "Doubles the calls at each level → O(n). Store it in `half`.",
@@ -239,18 +342,28 @@
     "en": "2⁵ would come out as 2⁴.",
     "hi": "2⁵ ki jagah 2⁴ aayega."
    }
+  },
+  {
+   "m": {
+    "en": "`x = 1/x` before the loop for negative n",
+    "hi": "Negative n pe loop se pehle `x = 1/x`"
+   },
+   "f": {
+    "en": "The rounding error of 1/x gets multiplied up to 2³¹ times. Compute xᴺ first, then return 1.0 / ans.",
+    "hi": "1/x ka rounding error 2³¹ baar tak multiply hota. Pehle xᴺ, phir 1.0 / ans return."
+   }
   }
  ],
  "keyPoints": {
   "en": [
-   "Negative n → (1/x)^|n|, using long.",
-   "xⁿ = half² (even) or half² · x (odd).",
-   "O(log n) because n halves each call."
+   "Make the power positive with a long; take 1.0 / ans at the end for negative n.",
+   "xⁿ = half² (even) or half² · x (odd) — recursive, O(log n) time and space.",
+   "Best: iterative — odd → ans *= x, even → x = x², N /= 2 — O(log n) time, O(1) space."
   ],
   "hi": [
-   "Negative n → (1/x)^|n|, long ke saath.",
-   "xⁿ = half² (even) ya half² · x (odd).",
-   "O(log n) kyunki har call n aadha."
+   "Long ke saath power positive; negative n pe end me 1.0 / ans.",
+   "xⁿ = half² (even) ya half² · x (odd) — recursive, O(log n) time aur space.",
+   "Best: iterative — odd → ans *= x, even → x = x², N /= 2 — O(log n) time, O(1) space."
   ]
  },
  "firstPrinciples": {

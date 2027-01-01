@@ -1,20 +1,24 @@
 import java.util.*;
 
 class Solution {
-    private double power(double x, long n) {
-        if (n == 0) return 1;                 // base case: x^0 = 1
-        double half = power(x, n / 2);        // x^(n/2) sirf ek baar
-        if (n % 2 == 0) return half * half;   // even: (x^(n/2))^2
-        return half * half * x;               // odd: ek extra x
-    }
-
     public double myPow(double x, int n) {
-        long N = n;    // Step 1: long me
-        if (N < 0) {   // negative → (1/x)^n
-            x = 1 / x;
-            N = -N;
+        long N = n;   // long: -2^31 ko int me negate nahi kar sakte
+        if (N < 0) N = -N;   // Step 1: power positive karo (sign end me)
+
+        double ans = 1.0;
+
+        // Step 2: N ko 0 tak todte jao
+        while (N > 0) {
+            if (N % 2 == 1) {   // odd: ek x ans me daalo
+                ans = ans * x;
+                N = N - 1;
+            } else {            // even: x square, N aadha
+                x = x * x;
+                N = N / 2;
+            }
         }
 
-        return power(x, N);   // Step 2
+        // Step 3: negative power → 1 / ans
+        return n < 0 ? 1.0 / ans : ans;
     }
 }
