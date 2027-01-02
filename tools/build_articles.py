@@ -28,6 +28,18 @@ def code_for(d, key, need_java=True):
         raise SystemExit(f"{d.name}: missing {key}.java")
     return c
 
+def no_empty_symbol(items):
+    # ∅ stays only for empty arrays (viewer shows [ ]) and empty-prefix headers in string-DP grids;
+    # in checks, variable values and tree edge labels it becomes the word "empty"
+    fix = lambda t: t.replace("'∅'", "empty").replace("∅", "empty") if isinstance(t, str) else t
+    for it in items:
+        for st in (it.get("dry") or {}).get("steps", []):
+            if "check" in st: st["check"] = fix(st["check"])
+            if isinstance(st.get("vars"), dict): st["vars"] = {k: fix(v) for k, v in st["vars"].items()}
+            for t in st.get("trees") or []:
+                t["edges"] = [e[:2] + [fix(e[2])] + e[3:] if len(e) > 2 else e for e in t.get("edges") or []]
+
+
 ids, titles = [], {}
 for d in sorted((p for p in src.iterdir() if p.is_dir() and not p.name.endswith("-lectures")), key=lambda p: [int(x) if x.isdigit() else x for x in __import__("re").split(r"(\d+)", p.name)]):
     if not (d / "article.json").exists():
@@ -43,6 +55,7 @@ for d in sorted((p for p in src.iterdir() if p.is_dir() and not p.name.endswith(
             it["code"] = code_for(d, key)
             if key in dry and "dry" not in it:
                 it["dry"] = dry[key]
+    no_empty_symbol(items)                             # variables/checks say "empty", not ∅
     hinglish_walk(a)                                   # natural spoken Hinglish
     a = casing.walk(a)                                 # capital and small letters
     (out / f"{d.name}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
