@@ -71,3 +71,5 @@ def go(o, c, cur, edge):
 go(0, 0, "", None)
 t.snap("only valid prefixes were ever built", en="2 leaves, both valid.", hi="2 leaves, dono valid.", final=True, arrays=[lst(ans, "ans")], cur=None)
 DRY["optimal"] = {"input": "n = 2", "steps": t.steps()}
+
+DRY["string"] = DRY["optimal"]   # same recursion, same dry run

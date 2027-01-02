@@ -34,3 +34,5 @@ def go(i, cur, edge):
 go(0, "", None)
 t.snap("3 × 3 = 9 combinations", en="Done.", hi="Done.", final=True, arrays=[lst(ans, "ans")], cur=None)
 DRY["optimal"] = {"input": 'digits = "23"', "steps": t.steps()}
+
+DRY["string"] = DRY["optimal"]   # same recursion, same dry run

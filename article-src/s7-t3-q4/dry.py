@@ -40,3 +40,5 @@ t.snap("paths in sorted order", en="DR and RD.", hi="DR aur RD.", final=True, ar
 steps = t.steps()
 DRY["brute"] = {"input": "[[1,1],[1,1]] (four if-blocks)", "steps": steps}
 DRY["optimal"] = {"input": "[[1,1],[1,1]] (direction arrays)", "steps": steps}
+
+DRY["string"] = DRY["optimal"]   # same recursion, same dry run

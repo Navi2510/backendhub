@@ -38,3 +38,5 @@ t.snap("try every split and every operator; '*' uses value − last + last·cur"
 go(0, "", 0, 0, None)
 t.snap("only 2*3+4 = 10", en="Done.", hi="Done.", final=True, arrays=[lst(ans, "ans")], cur=None)
 DRY["optimal"] = {"input": 'num = "234", target = 10', "steps": t.steps()}
+
+DRY["sb"] = DRY["optimal"]   # same recursion, same dry run

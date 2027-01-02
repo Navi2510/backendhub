@@ -118,8 +118,8 @@
    "key": "optimal",
    "level": "optimal",
    "name": {
-    "en": "Optimal — only valid prefixes (open/close counts)",
-    "hi": "Optimal — sirf valid prefixes (open/close counts)"
+    "en": "Optimal — StringBuilder + backtracking",
+    "hi": "Optimal — StringBuilder + backtracking"
    },
    "short": {
     "en": "O(Catalan · n)",
@@ -196,6 +196,95 @@
       [
        "SAVE",
        "length 2n → save"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "string",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — String version (no undo)",
+    "hi": "Optimal — String version (undo nahi)"
+   },
+   "short": {
+    "en": "same logic, other string type",
+    "hi": "same logic, doosra string type"
+   },
+   "intuition": {
+    "en": "Exactly the same rules — add `(` while `open < n`, add `)` while `close < open`, save at length 2n — but the partial answer is a plain `String`. `str + \"(\"` creates a **new** string for the child call, so the caller's `str` is untouched and nothing has to be removed afterwards. That's why this code is shorter than the StringBuilder one.",
+    "hi": "Bilkul wahi rules — `open < n` tak `(` lagao, `close < open` tak `)` lagao, length 2n pe save — par partial answer simple `String` hai. `str + \"(\"` child call ke liye **nayi** string banata, to caller ka `str` waisa hi rehta aur baad me kuch hatana nahi padta. Isliye ye code StringBuilder wale se chhota hai."
+   },
+   "algo": {
+    "en": [
+     "`str.length() == 2n` → add `str`, return.",
+     "`open < n` → `generate(open + 1, close, str + \"(\")`.",
+     "`close < open` → `generate(open, close + 1, str + \")\")`.",
+     "Start with `generate(0, 0, \"\")`."
+    ],
+    "hi": [
+     "`str.length() == 2n` → `str` add, return.",
+     "`open < n` → `generate(open + 1, close, str + \"(\")`.",
+     "`close < open` → `generate(open, close + 1, str + \")\")`.",
+     "`generate(0, 0, \"\")` se shuru."
+    ]
+   },
+   "oneLiner": {
+    "en": "Same two rules, pass str + char — no undo.",
+    "hi": "Wahi do rules, str + char pass karo — undo nahi."
+   },
+   "pseudo": "generate(open, close, str):\n    if len(str) == 2n: add str; return\n    if open < n: generate(open + 1, close, str + '(')\n    if close < open: generate(open, close + 1, str + ')')\n\ngenerate(0, 0, \"\")",
+   "tc": {
+    "v": "O(Cₙ · n)",
+    "why": {
+     "en": "Cₙ valid strings, each built with O(n) string copies along its path (creating new strings costs a bit more than appending).",
+     "hi": "Cₙ valid strings, har ek O(n) copies se bani (nayi string banana append se thoda mehenga)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth 2n; each frame holds its own string of length ≤ 2n (O(n²) chars alive in the worst case).",
+     "hi": "Recursion depth 2n; har frame ki apni string ≤ 2n (worst case O(n²) chars ek saath)."
+    }
+   },
+   "formula": {
+    "en": "**String vs StringBuilder** — same recursion, same answers, same dry run:\n\n| | String (`str + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| what is passed | a **new** string for each call | **one** shared buffer |\n| undo after the call | not needed — the caller's `str` never changed | needed — otherwise the next branch sees the old char |\n| cost per call | O(length) to copy | O(1) append / remove |\n| code | shorter, easier to get right | a bit faster, needs care |\n\nFor interview-size inputs both pass; pick String when you want the simplest code, StringBuilder when the strings get long.",
+    "hi": "**String vs StringBuilder** — wahi recursion, wahi answers, wahi dry run:\n\n| | String (`str + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| kya pass hota | har call ko **nayi** string | **ek** shared buffer |\n| call ke baad undo | zaroorat nahi — caller ka `str` badla hi nahi | zaroori — warna agli branch ko purana char dikhega |\n| har call ka cost | copy ka O(length) | O(1) append / remove |\n| code | chhota, galti kam | thoda fast, dhyan chahiye |\n\nInterview size inputs pe dono pass; sabse simple code chahiye to String, lambi strings ho to StringBuilder."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pass a new string",
+     "steps": [
+      [
+       "BASE",
+       "length 2n → save"
+      ],
+      [
+       "OPEN",
+       "open < n → str + '('"
+      ],
+      [
+       "CLOSE",
+       "close < open → str + ')'"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nayi string pass",
+     "steps": [
+      [
+       "BASE",
+       "length 2n → save"
+      ],
+      [
+       "OPEN",
+       "open < n → str + '('"
+      ],
+      [
+       "CLOSE",
+       "close < open → str + ')'"
       ]
      ]
     }

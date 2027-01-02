@@ -41,8 +41,8 @@
    "key": "optimal",
    "level": "optimal",
    "name": {
-    "en": "One level per digit",
-    "hi": "Har digit ka ek level"
+    "en": "One level per digit — StringBuilder + backtracking",
+    "hi": "Har digit ek level — StringBuilder + backtracking"
    },
    "short": {
     "en": "O(4ⁿ · n)",
@@ -121,6 +121,93 @@
       [
        "RECURSE",
        "agla digit, phir undo"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "string",
+   "level": "optimal",
+   "name": {
+    "en": "String version (no undo)",
+    "hi": "String version (undo nahi)"
+   },
+   "short": {
+    "en": "same logic, other string type",
+    "hi": "same logic, doosra string type"
+   },
+   "intuition": {
+    "en": "One level per digit, exactly as before, but `cur` is a `String`: for every letter of the current digit call `solve(i + 1, cur + ch)`. Each call gets its own new string, so there's no `deleteCharAt` after the call.",
+    "hi": "Har digit ek level, pehle jaisa, par `cur` ek `String`: current digit ke har letter ke liye `solve(i + 1, cur + ch)`. Har call ko apni nayi string, to call ke baad `deleteCharAt` nahi."
+   },
+   "algo": {
+    "en": [
+     "`i == digits.length()` → add `cur`, return.",
+     "For each letter `ch` of digit `digits[i]`: `solve(i + 1, cur + ch)`.",
+     "Empty input → empty list."
+    ],
+    "hi": [
+     "`i == digits.length()` → `cur` add, return.",
+     "`digits[i]` ke har letter `ch`: `solve(i + 1, cur + ch)`.",
+     "Khaali input → khaali list."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each letter → solve(i + 1, cur + ch).",
+    "hi": "Har letter → solve(i + 1, cur + ch)."
+   },
+   "pseudo": "solve(i, cur):\n    if i == len(digits): add cur; return\n    for ch in MAP[digits[i]]:\n        solve(i + 1, cur + ch)",
+   "tc": {
+    "v": "O(4ⁿ · n)",
+    "why": {
+     "en": "Up to 4ⁿ combinations, each built with O(n) copies.",
+     "hi": "4ⁿ tak combinations, har ek O(n) copies se."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth n.",
+     "hi": "Recursion depth n."
+    }
+   },
+   "formula": {
+    "en": "**String vs StringBuilder** — same recursion, same answers, same dry run:\n\n| | String (`cur + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| what is passed | a **new** string for each call | **one** shared buffer |\n| undo after the call | not needed — the caller's `cur` never changed | needed — otherwise the next branch sees the old char |\n| cost per call | O(length) to copy | O(1) append / remove |\n| code | shorter, easier to get right | a bit faster, needs care |\n\nFor interview-size inputs both pass; pick String when you want the simplest code, StringBuilder when the strings get long.",
+    "hi": "**String vs StringBuilder** — wahi recursion, wahi answers, wahi dry run:\n\n| | String (`cur + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| kya pass hota | har call ko **nayi** string | **ek** shared buffer |\n| call ke baad undo | zaroorat nahi — caller ka `cur` badla hi nahi | zaroori — warna agli branch ko purana char dikhega |\n| har call ka cost | copy ka O(length) | O(1) append / remove |\n| code | chhota, galti kam | thoda fast, dhyan chahiye |\n\nInterview size inputs pe dono pass; sabse simple code chahiye to String, lambi strings ho to StringBuilder."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pass a new string",
+     "steps": [
+      [
+       "BASE",
+       "i == n → save"
+      ],
+      [
+       "LETTERS",
+       "each letter of digits[i]"
+      ],
+      [
+       "NEXT",
+       "solve(i + 1, cur + ch)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nayi string pass",
+     "steps": [
+      [
+       "BASE",
+       "i == n → save"
+      ],
+      [
+       "LETTERS",
+       "digits[i] ka har letter"
+      ],
+      [
+       "NEXT",
+       "solve(i + 1, cur + ch)"
       ]
      ]
     }

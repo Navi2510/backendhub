@@ -41,8 +41,8 @@
    "key": "optimal",
    "level": "optimal",
    "name": {
-    "en": "Backtracking with value and last operand",
-    "hi": "value aur last operand ke saath backtracking"
+    "en": "Backtracking — String expression",
+    "hi": "Backtracking — String expression"
    },
    "short": {
     "en": "O(n · 4ⁿ)",
@@ -125,6 +125,97 @@
       [
        "TIMES",
        "* → value − last + last·cur"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "sb",
+   "level": "optimal",
+   "name": {
+    "en": "Backtracking — StringBuilder expression",
+    "hi": "Backtracking — StringBuilder expression"
+   },
+   "short": {
+    "en": "same logic, other string type",
+    "hi": "same logic, doosra string type"
+   },
+   "intuition": {
+    "en": "Same search over numbers and operators, but the expression is one shared `StringBuilder`. Remember `len = expr.length()` when the call starts; after each branch (`+part`, `-part`, `*part`) cut it back with `expr.setLength(len)`. No new string is created per call, only one `toString()` when an answer is saved.",
+    "hi": "Numbers aur operators pe wahi search, par expression ek shared `StringBuilder`. Call shuru hote `len = expr.length()` yaad rakho; har branch (`+part`, `-part`, `*part`) ke baad `expr.setLength(len)` se wapas kaato. Har call pe nayi string nahi banti, sirf answer save karte waqt ek `toString()`."
+   },
+   "algo": {
+    "en": [
+     "`i == n` → if `value == target` add `expr.toString()`.",
+     "`len = expr.length()`.",
+     "For each next number `part = num[i..j]` (no leading zeros):",
+     "    first number → append part, recurse, `setLength(len)`.",
+     "    else for `+`, `-`, `*`: append op + part, recurse with the new value/last, `setLength(len)`."
+    ],
+    "hi": [
+     "`i == n` → `value == target` ho to `expr.toString()` add.",
+     "`len = expr.length()`.",
+     "Har agla number `part = num[i..j]` (leading zero nahi):",
+     "    pehla number → part append, recurse, `setLength(len)`.",
+     "    warna `+`, `-`, `*` ke liye: op + part append, nayi value/last ke saath recurse, `setLength(len)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Append op + part, recurse, setLength(len) to undo.",
+    "hi": "op + part append, recurse, setLength(len) se undo."
+   },
+   "pseudo": "solve(i, expr, value, last):\n    if i == n: if value == target: add expr; return\n    len = expr.length\n    for j in i..n-1 (stop at a leading zero):\n        part = num[i..j]; cur = int(part)\n        if i == 0: append part; solve(j+1, expr, cur, cur); setLength(len)\n        else:\n            append '+'+part; solve(j+1, expr, value+cur, cur); setLength(len)\n            append '-'+part; solve(j+1, expr, value-cur, -cur); setLength(len)\n            append '*'+part; solve(j+1, expr, value-last+last*cur, last*cur); setLength(len)",
+   "tc": {
+    "v": "O(4ⁿ · n)",
+    "why": {
+     "en": "Same search; appends are cheap, a copy is made only for saved answers.",
+     "hi": "Wahi search; append sasta, copy sirf saved answers ke liye."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth n plus one buffer of length ≤ 2n.",
+     "hi": "Recursion depth n + ek buffer ≤ 2n."
+    }
+   },
+   "formula": {
+    "en": "**String vs StringBuilder** — same recursion, same answers, same dry run:\n\n| | String (`expr + x`) | StringBuilder (append / setLength) |\n|---|---|---|\n| what is passed | a **new** string for each call | **one** shared buffer |\n| undo after the call | not needed — the caller's `expr` never changed | needed — otherwise the next branch sees the old char |\n| cost per call | O(length) to copy | O(1) append / remove |\n| code | shorter, easier to get right | a bit faster, needs care |\n\nFor interview-size inputs both pass; pick String when you want the simplest code, StringBuilder when the strings get long.",
+    "hi": "**String vs StringBuilder** — wahi recursion, wahi answers, wahi dry run:\n\n| | String (`expr + x`) | StringBuilder (append / setLength) |\n|---|---|---|\n| kya pass hota | har call ko **nayi** string | **ek** shared buffer |\n| call ke baad undo | zaroorat nahi — caller ka `expr` badla hi nahi | zaroori — warna agli branch ko purana char dikhega |\n| har call ka cost | copy ka O(length) | O(1) append / remove |\n| code | chhota, galti kam | thoda fast, dhyan chahiye |\n\nInterview size inputs pe dono pass; sabse simple code chahiye to String, lambi strings ho to StringBuilder."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one buffer, cut back",
+     "steps": [
+      [
+       "SAVE",
+       "len = expr.length()"
+      ],
+      [
+       "TRY",
+       "append op + part, recurse"
+      ],
+      [
+       "UNDO",
+       "expr.setLength(len)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek buffer, wapas kaato",
+     "steps": [
+      [
+       "SAVE",
+       "len = expr.length()"
+      ],
+      [
+       "TRY",
+       "op + part append, recurse"
+      ],
+      [
+       "UNDO",
+       "expr.setLength(len)"
       ]
      ]
     }

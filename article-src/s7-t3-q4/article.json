@@ -128,8 +128,8 @@
    "key": "optimal",
    "level": "optimal",
    "name": {
-    "en": "Direction arrays",
-    "hi": "Direction arrays"
+    "en": "Direction arrays — StringBuilder + backtracking",
+    "hi": "Direction arrays — StringBuilder + backtracking"
    },
    "short": {
     "en": "Same, cleaner",
@@ -206,6 +206,103 @@
       [
        "MOVE",
        "D L R U order me 4 arrays, unmark"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "string",
+   "level": "optimal",
+   "name": {
+    "en": "Direction arrays — String path (no undo)",
+    "hi": "Direction arrays — String path (undo nahi)"
+   },
+   "short": {
+    "en": "same logic, other string type",
+    "hi": "same logic, doosra string type"
+   },
+   "intuition": {
+    "en": "Same DFS with direction arrays, but the path is a `String`: `solve(nr, nc, path + DIR[k])`. The child gets its own path, so after the call only the visited mark has to be undone — the path needs no `deleteCharAt`.",
+    "hi": "Direction arrays wala wahi DFS, par path ek `String`: `solve(nr, nc, path + DIR[k])`. Child ko apna path milta, to call ke baad sirf visited mark undo — path ko `deleteCharAt` nahi chahiye."
+   },
+   "algo": {
+    "en": [
+     "At the exit → add `path`, return.",
+     "Mark `vis[r][c]`.",
+     "For each direction k (D, L, R, U): inside, open and unvisited → `solve(nr, nc, path + DIR[k])`.",
+     "Unmark `vis[r][c]`."
+    ],
+    "hi": [
+     "Exit pe → `path` add, return.",
+     "`vis[r][c]` mark.",
+     "Har direction k (D, L, R, U): andar, khula, unvisited → `solve(nr, nc, path + DIR[k])`.",
+     "`vis[r][c]` unmark."
+    ]
+   },
+   "oneLiner": {
+    "en": "DFS with path + dir — only vis needs undo.",
+    "hi": "path + dir ke saath DFS — sirf vis ka undo."
+   },
+   "pseudo": "solve(r, c, path):\n    if (r, c) is exit: add path; return\n    vis[r][c] = true\n    for k in D, L, R, U:\n        if next cell is inside, open, unvisited: solve(nr, nc, path + DIR[k])\n    vis[r][c] = false",
+   "tc": {
+    "v": "O(4^(n²) · n²)",
+    "why": {
+     "en": "Same search; each step copies the path (length ≤ n²).",
+     "hi": "Wahi search; har step path copy (length ≤ n²)."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "vis grid + recursion depth up to n².",
+     "hi": "vis grid + recursion depth n² tak."
+    }
+   },
+   "formula": {
+    "en": "**String vs StringBuilder** — same recursion, same answers, same dry run:\n\n| | String (`path + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| what is passed | a **new** string for each call | **one** shared buffer |\n| undo after the call | not needed — the caller's `path` never changed | needed — otherwise the next branch sees the old char |\n| cost per call | O(length) to copy | O(1) append / remove |\n| code | shorter, easier to get right | a bit faster, needs care |\n\nFor interview-size inputs both pass; pick String when you want the simplest code, StringBuilder when the strings get long.",
+    "hi": "**String vs StringBuilder** — wahi recursion, wahi answers, wahi dry run:\n\n| | String (`path + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| kya pass hota | har call ko **nayi** string | **ek** shared buffer |\n| call ke baad undo | zaroorat nahi — caller ka `path` badla hi nahi | zaroori — warna agli branch ko purana char dikhega |\n| har call ka cost | copy ka O(length) | O(1) append / remove |\n| code | chhota, galti kam | thoda fast, dhyan chahiye |\n\nInterview size inputs pe dono pass; sabse simple code chahiye to String, lambi strings ho to StringBuilder."
+   },
+   "approachBox": {
+    "en": {
+     "title": "path + dir, undo only vis",
+     "steps": [
+      [
+       "EXIT",
+       "save path"
+      ],
+      [
+       "MARK",
+       "vis[r][c] = true"
+      ],
+      [
+       "MOVE",
+       "solve(nr, nc, path + DIR[k])"
+      ],
+      [
+       "UNMARK",
+       "vis[r][c] = false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "path + dir, sirf vis undo",
+     "steps": [
+      [
+       "EXIT",
+       "path save"
+      ],
+      [
+       "MARK",
+       "vis[r][c] = true"
+      ],
+      [
+       "MOVE",
+       "solve(nr, nc, path + DIR[k])"
+      ],
+      [
+       "UNMARK",
+       "vis[r][c] = false"
       ]
      ]
     }

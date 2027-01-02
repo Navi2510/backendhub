@@ -45,3 +45,5 @@ def go(cur, edge):
 go("", None)
 t.snap("all strings without consecutive 1s", en=f"{len(ans)} strings.", hi=f"{len(ans)} strings.", final=True, arrays=[lst(ans, "ans")], cur=None)
 DRY["optimal"] = {"input": "n = 3", "steps": t.steps()}
+
+DRY["string"] = DRY["optimal"]   # same recursion, same dry run

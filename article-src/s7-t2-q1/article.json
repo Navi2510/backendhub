@@ -116,8 +116,8 @@
    "key": "optimal",
    "level": "optimal",
    "name": {
-    "en": "Optimal — recursion that never builds invalid strings",
-    "hi": "Optimal — recursion jo invalid strings banata hi nahi"
+    "en": "Optimal — StringBuilder + backtracking",
+    "hi": "Optimal — StringBuilder + backtracking"
    },
    "short": {
     "en": "O(n · valid count)",
@@ -196,6 +196,93 @@
       [
        "UNDO",
        "call ke baad hatao"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "string",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — String version (no undo)",
+    "hi": "Optimal — String version (undo nahi)"
+   },
+   "short": {
+    "en": "same logic, other string type",
+    "hi": "same logic, doosra string type"
+   },
+   "intuition": {
+    "en": "Same rule — `0` can always be added, `1` only at the start or after a `0` — but `cur` is a `String`. `cur + \"0\"` gives the child its own new string, so there's nothing to remove when the call returns.",
+    "hi": "Wahi rule — `0` hamesha lag sakta, `1` sirf shuru me ya `0` ke baad — par `cur` ek `String` hai. `cur + \"0\"` child ko apni nayi string deta, to call return hone pe kuch hatana nahi."
+   },
+   "algo": {
+    "en": [
+     "`cur.length() == n` → add `cur`, return.",
+     "Call with `cur + \"0\"`.",
+     "If `cur` is empty or ends with `0` → call with `cur + \"1\"`."
+    ],
+    "hi": [
+     "`cur.length() == n` → `cur` add, return.",
+     "`cur + \"0\"` ke saath call.",
+     "`cur` khaali ya `0` pe khatam → `cur + \"1\"` ke saath call."
+    ]
+   },
+   "oneLiner": {
+    "en": "0 always, 1 only after 0 — pass cur + char.",
+    "hi": "0 hamesha, 1 sirf 0 ke baad — cur + char pass."
+   },
+   "pseudo": "solve(cur):\n    if len(cur) == n: add cur; return\n    solve(cur + '0')\n    if cur is empty or cur ends with '0': solve(cur + '1')",
+   "tc": {
+    "v": "O(n · F(n+2))",
+    "why": {
+     "en": "F(n+2) valid strings (Fibonacci), each built with O(n) copies.",
+     "hi": "F(n+2) valid strings (Fibonacci), har ek O(n) copies se."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth n (each frame keeps its own short string).",
+     "hi": "Recursion depth n (har frame ki apni chhoti string)."
+    }
+   },
+   "formula": {
+    "en": "**String vs StringBuilder** — same recursion, same answers, same dry run:\n\n| | String (`cur + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| what is passed | a **new** string for each call | **one** shared buffer |\n| undo after the call | not needed — the caller's `cur` never changed | needed — otherwise the next branch sees the old char |\n| cost per call | O(length) to copy | O(1) append / remove |\n| code | shorter, easier to get right | a bit faster, needs care |\n\nFor interview-size inputs both pass; pick String when you want the simplest code, StringBuilder when the strings get long.",
+    "hi": "**String vs StringBuilder** — wahi recursion, wahi answers, wahi dry run:\n\n| | String (`cur + x`) | StringBuilder (append / deleteCharAt) |\n|---|---|---|\n| kya pass hota | har call ko **nayi** string | **ek** shared buffer |\n| call ke baad undo | zaroorat nahi — caller ka `cur` badla hi nahi | zaroori — warna agli branch ko purana char dikhega |\n| har call ka cost | copy ka O(length) | O(1) append / remove |\n| code | chhota, galti kam | thoda fast, dhyan chahiye |\n\nInterview size inputs pe dono pass; sabse simple code chahiye to String, lambi strings ho to StringBuilder."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pass a new string",
+     "steps": [
+      [
+       "BASE",
+       "length n → save"
+      ],
+      [
+       "ZERO",
+       "cur + '0'"
+      ],
+      [
+       "ONE",
+       "empty or last '0' → cur + '1'"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nayi string pass",
+     "steps": [
+      [
+       "BASE",
+       "length n → save"
+      ],
+      [
+       "ZERO",
+       "cur + '0'"
+      ],
+      [
+       "ONE",
+       "khaali ya last '0' → cur + '1'"
       ]
      ]
     }
